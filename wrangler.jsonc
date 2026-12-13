@@ -1,0 +1,14 @@
+{
+  // Static site on Cloudflare Workers static assets (REQUIREMENTS §11.2).
+  // Custom domains (masaril.dev, www.masaril.dev) are added later, after explicit confirmation.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "masaril-dev",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+}
