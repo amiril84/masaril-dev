@@ -11,10 +11,9 @@ import SectionHeading from './SectionHeading.astro';
   aria-labelledby="contact-title"
   class="container-page border-t border-rule pt-16 sm:pt-24"
 >
-  <SectionHeading number="07" label="Contact" title={profile.contact.title} id="contact-title" />
-  <div class="prose-measure" data-reveal>
-    <p class="text-[1.125rem] leading-relaxed sm:text-[1.25rem]">{profile.contact.body}</p>
-    <div class="mt-8 flex flex-wrap gap-3">
+  <SectionHeading number="08" label="Contact" title={profile.contact.title} id="contact-title" />
+  <div data-reveal>
+    <div class="flex flex-wrap gap-3">
       <EmailLink class="btn btn-primary">
         <Icon name="mail" /> Email me
       </EmailLink>
@@ -27,9 +26,6 @@ import SectionHeading from './SectionHeading.astro';
     </div>
     <p id="contact-email" class="mt-6 font-mono text-[0.875rem] text-muted">
       <EmailLink class="link" showAddress />
-    </p>
-    <p class="mt-6 border-l-2 border-accent pl-4 text-[0.9375rem] text-muted italic">
-      {profile.contact.cvNote}
     </p>
   </div>
 </section>

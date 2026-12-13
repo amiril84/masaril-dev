@@ -1,7 +1,7 @@
 /** Profile copy (REQUIREMENTS §6.2, §6.4, §8). */
 export const profile = {
   name: 'Amiril Muslimin',
-  headline: 'Senior Technical Program Manager · AI Infrastructure',
+  headline: 'Principal Program Manager · AI Infrastructure',
   positioning:
     'IT professional and AI advocate. I work in AI infrastructure, learn the stack from chip to token, and use AI to make work and everyday life a little easier. This is where I share what I build and write about technology, Islam and daily life.',
   location: 'Jakarta, Indonesia · APAC',
@@ -30,13 +30,34 @@ export const profile = {
       body: 'GenAI, automation and small AI-powered tools for work, learning, family and faith.',
     },
   ],
-  projectsIntro: {
-    title: "Things I've built",
-    body: "Small, real tools that use technology, often AI, to make something easier: learning, studying, practising and memorising. Most run on Cloudflare's edge and were built with help from Claude.",
+  services: {
+    title: 'How I can help',
+    items: [
+      {
+        title: 'Project & program management',
+        body: 'Planning and delivery of data center, AI infrastructure and software projects, from a single project to a multi-team program.',
+      },
+      {
+        title: 'Research',
+        body: 'Research and analysis on data center and AI infrastructure topics.',
+      },
+      {
+        title: 'BCP/DRP advisory',
+        body: 'Advice on business continuity planning (BCP) and disaster recovery planning (DRP).',
+      },
+      {
+        title: 'Claude AI workshops & consulting',
+        body: 'Hands-on workshops and consultation on using Claude AI in your work.',
+      },
+    ],
   },
-  workIntro: {
-    title: 'Selected professional work',
-    body: 'Delivered for clients and employers. Descriptions are anonymised.',
+  projectsIntro: {
+    title: 'Professional projects',
+    body: 'Programs and projects I led or delivered for employers and their clients. Client names at LKI are anonymised.',
+  },
+  portfolioIntro: {
+    title: "Things I've built with AI",
+    body: "My personal portfolio. Small, real things I've built, often with AI, to make something easier: learning, studying, practising and memorising. Most run on Cloudflare's edge and were built with help from Claude.",
   },
   writing: {
     title: 'Writing',
@@ -45,9 +66,7 @@ export const profile = {
     fallback: 'The blog is coming soon. Topics: data centers, AI, technology, Islam, travel and food.',
   },
   contact: {
-    title: "Let's talk",
-    body: "I'm open to technical program management roles in AI infrastructure, consulting engagements, and good conversations about data centers and AI. Email is the fastest way to reach me.",
-    cvNote: "Need my CV? Email me with the role or job description and I'll send a tailored version.",
+    title: 'Contact',
   },
   education: {
     school: 'Institut Teknologi Sepuluh Nopember (ITS), Surabaya',

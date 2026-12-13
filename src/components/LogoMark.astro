@@ -1,0 +1,91 @@
+---
+/**
+ * Circular logo. Uses src/assets/logos/<kind>/<id>.(svg|png|webp|jpg) when that file exists;
+ * otherwise a neutral monogram. Always decorative: the name is printed next to it as text.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  kind: 'companies' | 'certifications';
+  /** null = intentionally unnamed (current employer): an empty dashed circle. */
+  id: string | null;
+  monogram?: string;
+  size?: 'sm' | 'lg';
+  class?: string;
+}
+const { kind, id, monogram = '', size = 'sm', class: className } = Astro.props;
+
+const files = import.meta.glob<ImageMetadata>('../assets/logos/**/*.{svg,png,webp,jpg}', {
+  eager: true,
+  import: 'default',
+});
+const file = id
+  ? Object.entries(files).find(([path]) => path.replace(/\.[a-z]+$/, '').endsWith(`/${kind}/${id}`))?.[1]
+  : undefined;
+const lengthClass = monogram.length >= 4 ? 'mono-long' : monogram.length === 3 ? 'mono-3' : 'mono-short';
+---
+
+<span
+  class:list={['logo-mark', `logo-${size}`, file && 'has-file', !id && 'is-empty', className]}
+  aria-hidden="true"
+>
+  {file ? (
+    <Image src={file} alt="" width={size === 'lg' ? 192 : 96} class="logo-img" />
+  ) : (
+    id && <span class:list={['logo-mono', lengthClass]}>{monogram}</span>
+  )}
+</span>
+
+<style>
+  .logo-mark {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 999px;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .logo-sm {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 2.75rem;
+  }
+  .logo-lg {
+    width: 6rem;
+    height: 6rem;
+    font-size: 6rem;
+  }
+  /* Official logos are designed for a light background: keep a white disc in both themes. */
+  .has-file {
+    background: #fff;
+    padding: 16%;
+  }
+  .logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .is-empty {
+    border-style: dashed;
+    background: transparent;
+  }
+  .logo-mono {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+  .mono-short {
+    font-size: 0.4em;
+  }
+  .mono-3 {
+    font-size: 0.3em;
+  }
+  .mono-long {
+    font-size: 0.23em;
+  }
+</style>

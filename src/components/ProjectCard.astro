@@ -12,7 +12,7 @@ interface Props {
 }
 const { project, headingLevel = 'h3', showCategory = false } = Astro.props;
 const p = project.data;
-const href = projectPath(project);
+const href = p.caseStudy ? projectPath(project) : undefined;
 const appLink = cardAppLink(p);
 const Heading = headingLevel;
 const titleId = `card-${p.slug}`;
@@ -27,12 +27,20 @@ const titleId = `card-${p.slug}`;
   <div class="flex flex-1 flex-col gap-3 p-5 sm:p-6">
     <div class="flex flex-wrap items-center justify-between gap-2">
       {showCategory && <span class="section-label">{categoryMeta[p.category].group}</span>}
-      <StatusBadge visibility={p.visibility} id={p.slug} />
+      {p.comingSoon ? (
+        <span class="chip">Coming soon</span>
+      ) : (
+        <StatusBadge visibility={p.visibility} id={p.slug} />
+      )}
     </div>
     <Heading id={titleId} class="text-[1.375rem] leading-tight">
-      <a href={href} class="no-underline decoration-1 underline-offset-4 hover:underline">
-        {p.title}
-      </a>
+      {href ? (
+        <a href={href} class="no-underline decoration-1 underline-offset-4 hover:underline">
+          {p.title}
+        </a>
+      ) : (
+        p.title
+      )}
     </Heading>
     <p class="text-[0.9375rem] leading-relaxed text-muted">{p.oneLiner}</p>
     {p.disclaimer && (
@@ -46,9 +54,11 @@ const titleId = `card-${p.slug}`;
       </ul>
     )}
     <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-[0.9375rem]">
-      <a href={href} class="link font-medium" aria-label={`Read case study: ${p.title}`}>
-        Read case study <span aria-hidden="true">→</span>
-      </a>
+      {href && (
+        <a href={href} class="link font-medium" aria-label={`Read case study: ${p.title}`}>
+          Read case study <span aria-hidden="true">→</span>
+        </a>
+      )}
       {appLink && (
         <a
           href={appLink.href}

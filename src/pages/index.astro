@@ -2,10 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
-import ProjectsSection from '../components/ProjectsSection.astro';
-import WorkSection from '../components/WorkSection.astro';
+import Services from '../components/Services.astro';
+import ProfessionalProjects from '../components/ProfessionalProjects.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
 import Timeline from '../components/Timeline.astro';
-import Skills from '../components/Skills.astro';
+import Certifications from '../components/Certifications.astro';
 import WritingFeed from '../components/WritingFeed.astro';
 import Contact from '../components/Contact.astro';
 import { profile } from '../data/profile';
@@ -33,10 +34,11 @@ const personLd = {
   <Hero />
   <div class="flex flex-col gap-16 sm:gap-24">
     <About />
-    <ProjectsSection />
-    <WorkSection />
+    <Services />
+    <ProfessionalProjects />
+    <PortfolioSection />
     <Timeline />
-    <Skills />
+    <Certifications />
     <WritingFeed />
     <Contact />
   </div>

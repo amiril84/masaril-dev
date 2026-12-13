@@ -10,11 +10,11 @@ export const getStaticPaths = (async () => {
       props: { eyebrow: 'Jakarta · APAC', title: profile.name, subtitle: profile.headline },
     },
     {
-      params: { slug: 'projects' },
+      params: { slug: 'portfolio' },
       props: {
-        eyebrow: 'Projects',
-        title: "Things I've built",
-        subtitle: 'AI infrastructure · Learning & family · Faith',
+        eyebrow: 'Portfolio',
+        title: "Things I've built with AI",
+        subtitle: 'AI infrastructure · Learning & family · Faith · Video',
       },
     },
   ];

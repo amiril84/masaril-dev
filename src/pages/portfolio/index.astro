@@ -1,15 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import WorkCard from '../../components/WorkCard.astro';
-import { getAllProjects, groupByCategory, categoryOrder, categoryMeta } from '../../lib/projects';
+import { getPortfolio, groupByCategory, portfolioCategories, categoryMeta } from '../../lib/projects';
 import { profile } from '../../data/profile';
 
-const all = await getAllProjects();
+const all = await getPortfolio();
 const groups = groupByCategory(all);
 const filters = [
   { value: 'all', label: 'All', count: all.length },
-  ...categoryOrder.map((c) => ({
+  ...portfolioCategories.map((c) => ({
     value: c,
     label: categoryMeta[c].filter,
     count: all.filter((p) => p.data.category === c).length,
@@ -19,34 +18,34 @@ const filters = [
 const listLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: `Projects · ${profile.name}`,
-  url: 'https://masaril.dev/projects/',
+  name: `Portfolio · ${profile.name}`,
+  url: 'https://masaril.dev/portfolio/',
 };
 ---
 
 <BaseLayout
-  title={`Projects · ${profile.name}`}
-  description="Apps I've built for AI infrastructure learning, family and faith, plus selected professional work in ERP, automation, GenAI and computer vision."
-  path="/projects/"
-  ogImage="/og/projects.png"
-  ogImageAlt={`Projects — ${profile.name}`}
+  title={`Portfolio · ${profile.name}`}
+  description="My personal portfolio: things I've built with AI for AI infrastructure learning, family, faith and video."
+  path="/portfolio/"
+  ogImage="/og/portfolio.png"
+  ogImageAlt={`Portfolio — ${profile.name}`}
   jsonLd={listLd}
 >
   <div class="container-page pt-10 sm:pt-16">
     <header class="max-w-[48rem]">
-      <p class="section-label mb-3">Projects</p>
+      <p class="section-label mb-3">Portfolio</p>
       <h1 class="text-[clamp(2.25rem,1.5rem+3.4vw,3.75rem)] leading-[1.05] tracking-[-0.015em]">
-        Everything I've built and delivered
+        Everything I've built
       </h1>
-      <p class="prose-measure mt-4 text-muted">{profile.projectsIntro.body}</p>
+      <p class="prose-measure mt-4 text-muted">{profile.portfolioIntro.body}</p>
     </header>
 
-    <nav aria-label="Filter projects by category" class="mt-10 border-y border-rule py-3">
+    <nav aria-label="Filter portfolio by category" class="mt-10 border-y border-rule py-3">
       <ul class="-mx-1 flex flex-wrap gap-1" data-filters>
         {filters.map((f) => (
           <li>
             <a
-              href={f.value === 'all' ? '/projects/' : `/projects/?c=${f.value}`}
+              href={f.value === 'all' ? '/portfolio/' : `/portfolio/?c=${f.value}`}
               class="filter inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-[0.9375rem] no-underline"
               data-filter={f.value}
               aria-current={f.value === 'all' ? 'true' : undefined}
@@ -67,9 +66,9 @@ const listLd = {
             {g.meta.group}
           </h2>
           <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {g.items.map((p) =>
-              p.data.category === 'professional' ? <WorkCard project={p} /> : <ProjectCard project={p} />,
-            )}
+            {g.items.map((p) => (
+              <ProjectCard project={p} />
+            ))}
           </div>
         </section>
       ))}
@@ -93,8 +92,8 @@ const listLd = {
 </style>
 
 <script>
-  const valid = new Set(['all', 'ai-infra', 'learning', 'faith', 'professional']);
   const links = document.querySelectorAll<HTMLAnchorElement>('[data-filter]');
+  const valid = new Set([...links].map((a) => a.dataset.filter ?? 'all'));
   const groups = document.querySelectorAll<HTMLElement>('[data-group]');
   const status = document.querySelector<HTMLElement>('[data-filter-status]');
 

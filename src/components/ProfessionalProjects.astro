@@ -1,0 +1,41 @@
+---
+import { getProfessionalByCompany } from '../lib/projects';
+import { experience } from '../data/experience';
+import { profile } from '../data/profile';
+import SectionHeading from './SectionHeading.astro';
+import WorkCard from './WorkCard.astro';
+import LogoMark from './LogoMark.astro';
+
+const groups = await getProfessionalByCompany();
+const periodOf = (id: string) => experience.find((r) => r.company === id)?.period ?? '';
+---
+
+<section
+  id="projects"
+  aria-labelledby="projects-title"
+  class="container-page border-t border-rule pt-16 sm:pt-24"
+>
+  <SectionHeading number="03" label="Projects" title={profile.projectsIntro.title} id="projects-title">
+    <p class="prose-measure text-muted">{profile.projectsIntro.body}</p>
+  </SectionHeading>
+  <div class="flex flex-col gap-12">
+    {groups.map((g) => (
+      <div class="grid gap-5 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-8" data-reveal>
+        <div class="flex items-center gap-3 lg:flex-col lg:items-start">
+          <LogoMark kind="companies" id={g.company.id} monogram={g.company.monogram} />
+          <div>
+            <h3 class="text-[1.25rem] leading-tight" title={g.company.fullName}>
+              {g.company.name}
+            </h3>
+            <p class="font-mono text-[0.8125rem] text-muted">{periodOf(g.company.id)}</p>
+          </div>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {g.items.map((p) => (
+            <WorkCard project={p} headingLevel="h4" />
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

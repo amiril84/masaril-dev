@@ -20,7 +20,7 @@ import { profile } from '../data/profile';
       </span>
     </a>
 
-    <nav aria-label="Primary" class="hidden lg:block">
+    <nav aria-label="Primary" class="hidden xl:block">
       <ul class="flex items-center gap-1 text-[0.9375rem]">
         {nav.map((item) => (
           <li>
@@ -57,7 +57,7 @@ import { profile } from '../data/profile';
       <ThemeToggle />
       <button
         type="button"
-        class="inline-flex size-11 items-center justify-center rounded-md text-ink lg:hidden"
+        class="inline-flex size-11 items-center justify-center rounded-md text-ink xl:hidden"
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label="Open menu"
@@ -69,7 +69,7 @@ import { profile } from '../data/profile';
     </div>
   </div>
 
-  <div id="mobile-menu" class="mobile-menu border-t border-rule bg-bg lg:hidden" hidden data-menu-panel>
+  <div id="mobile-menu" class="mobile-menu border-t border-rule bg-bg xl:hidden" hidden data-menu-panel>
     <nav aria-label="Mobile" class="container-page py-4">
       <ul class="flex flex-col">
         {nav.map((item) => (
@@ -148,7 +148,7 @@ import { profile } from '../data/profile';
       }
     });
 
-    window.matchMedia('(min-width: 64rem)').addEventListener('change', (e) => {
+    window.matchMedia('(min-width: 80rem)').addEventListener('change', (e) => {
       if (e.matches && button.getAttribute('aria-expanded') === 'true') setOpen(false, false);
     });
   }

@@ -11,8 +11,7 @@ const Heading = headingLevel;
 ---
 
 <article class="card flex flex-col gap-3 p-5 sm:p-6" data-category={p.category}>
-  {p.context && <p class="section-label">{p.context}</p>}
-  <Heading class="text-[1.25rem] leading-snug">{p.title}</Heading>
+  <Heading class="text-[1.1875rem] leading-snug">{p.title}</Heading>
   <p class="text-[0.9375rem] leading-relaxed text-muted">{p.oneLiner}</p>
   {p.tags.length > 0 && (
     <ul class="mt-auto flex flex-wrap gap-1.5 pt-2" aria-label="Tags">

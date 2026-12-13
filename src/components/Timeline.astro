@@ -1,8 +1,10 @@
 ---
 import { experience } from '../data/experience';
+import { companies } from '../data/companies';
 import { profile } from '../data/profile';
 import { site } from '../data/site';
 import SectionHeading from './SectionHeading.astro';
+import LogoMark from './LogoMark.astro';
 ---
 
 <section
@@ -10,29 +12,41 @@ import SectionHeading from './SectionHeading.astro';
   aria-labelledby="experience-title"
   class="container-page border-t border-rule pt-16 sm:pt-24"
 >
-  <SectionHeading number="04" label="Experience" title="Experience" id="experience-title" />
-  <ol class="timeline relative flex flex-col gap-10" data-reveal>
-    {experience.map((role) => (
-      <li class="timeline-item relative grid gap-2 pl-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8 md:pl-0">
-        <p class="font-mono text-[0.8125rem] leading-6 text-muted md:text-right">{role.period}</p>
-        <div class="md:border-l md:border-rule md:pl-8 relative">
-          <h3 class="text-[1.375rem] leading-tight">{role.company}</h3>
-          <p class="mt-1 text-[0.9375rem] font-medium">{role.title}</p>
-          <ul class="mt-3 flex flex-col gap-1.5 text-[0.9375rem] leading-relaxed text-muted">
-            {role.highlights.map((h) => (
-              <li class="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2 before:bg-current">
-                {h}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </li>
-    ))}
+  <SectionHeading number="05" label="Experience" title="Experience" id="experience-title" />
+
+  <!-- Horizontal on large screens (oldest → newest), vertical below. DOM order puts the company
+       first so screen readers hear company, period, role, scope. -->
+  <ol class="tl" data-reveal>
+    {experience.map((r) => {
+      const c = r.company ? companies[r.company] : null;
+      return (
+        <li class:list={['tl-item', !c && 'is-current']}>
+          <div class="tl-bottom">
+            <p class="font-mono text-[0.8125rem] text-muted">{r.period}</p>
+            <div class="mt-2 flex items-center gap-2.5">
+              <LogoMark kind="companies" id={c?.id ?? null} monogram={c?.monogram} />
+              <h3 class="text-[1.1875rem] leading-tight" title={c?.fullName}>
+                {c ? c.name : 'Current role'}
+              </h3>
+            </div>
+          </div>
+          <div class="tl-top">
+            <p class="text-[0.9375rem] font-medium leading-snug">{r.role}</p>
+            <p class="mt-1 text-[0.875rem] leading-snug text-muted">
+              <span class="font-mono text-[0.75rem] uppercase tracking-[0.06em]">Scope</span> {r.scope}
+            </p>
+          </div>
+          <div class="tl-axis" aria-hidden="true">
+            <span class="tl-dot"></span>
+          </div>
+        </li>
+      );
+    })}
   </ol>
 
-  <div class="mt-14 grid gap-2 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8">
-    <h3 class="section-label font-normal md:text-right md:leading-8">Education</h3>
-    <div class="md:pl-8">
+  <div class="mt-14 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6">
+    <h3 class="section-label font-normal sm:w-28 sm:shrink-0">Education</h3>
+    <div>
       <p class="font-serif text-xl">{profile.education.school}</p>
       <p class="text-[0.9375rem] text-muted">
         {profile.education.degree} ·{' '}
@@ -41,7 +55,7 @@ import SectionHeading from './SectionHeading.astro';
     </div>
   </div>
 
-  <p class="mt-10 md:pl-[calc(11rem+4rem)]">
+  <p class="mt-8 sm:pl-34">
     <a href={site.links.linkedin} class="link font-medium" target="_blank" rel="noopener noreferrer">
       Full history on LinkedIn <span aria-hidden="true">↗</span>
     </a>
@@ -49,33 +63,91 @@ import SectionHeading from './SectionHeading.astro';
 </section>
 
 <style>
-  /* Mobile: a vertical rule with dots on the left. Desktop: the rule sits between date and body. */
-  .timeline::before {
+  .tl {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    padding-left: 2rem;
+  }
+  /* Mobile: one vertical rule with a dot per role. */
+  .tl::before {
     content: '';
     position: absolute;
-    left: 0.3125rem;
+    left: 0.34375rem;
     top: 0.5rem;
     bottom: 0.5rem;
-    width: 1px;
-    background: var(--rule);
+    border-left: 1px solid var(--rule-strong);
   }
-  .timeline-item::before {
-    content: '';
+  .tl-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .tl-axis {
     position: absolute;
-    left: 0;
-    top: 0.375rem;
-    width: 0.6875rem;
-    height: 0.6875rem;
+    left: -2rem;
+    top: 0.3rem;
+  }
+  .tl-dot {
+    position: relative;
+    display: block;
+    width: 0.75rem;
+    height: 0.75rem;
     border-radius: 999px;
-    border: 1px solid var(--accent);
+    border: 1.5px solid var(--accent);
     background: var(--bg);
   }
-  @media (min-width: 48rem) {
-    .timeline::before {
+  .is-current .tl-dot {
+    background: var(--accent);
+  }
+
+  /* Desktop: six columns sharing one horizontal axis (subgrid keeps the rows aligned). */
+  @media (min-width: 64rem) {
+    .tl {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-rows: auto auto auto;
+      gap: 0;
+      padding-left: 0;
+    }
+    .tl::before {
       display: none;
     }
-    .timeline-item::before {
-      left: calc(11rem + 2rem - 0.34375rem);
+    .tl-item {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      gap: 0;
+    }
+    .tl-top {
+      grid-row: 1;
+      align-self: end;
+      padding: 0 1.25rem 1.25rem 0;
+    }
+    .tl-axis {
+      grid-row: 2;
+      position: relative;
+      left: auto;
+      top: auto;
+      height: 0.75rem;
+    }
+    .tl-axis::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      border-top: 1px solid var(--rule-strong);
+    }
+    /* The current role continues: dashed to the edge. */
+    .is-current .tl-axis::before {
+      border-top-style: dashed;
+    }
+    .tl-bottom {
+      grid-row: 3;
+      padding: 1.25rem 1.25rem 0 0;
     }
   }
 </style>

@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { companyIds } from './data/companies';
 
 /** One step in an architecture diagram (rendered as HTML/CSS, FR-4 §6). */
 const archNode = z.object({
@@ -17,7 +18,7 @@ const projects = defineCollection({
         title: z.string(),
         slug: z.string().regex(/^[a-z0-9-]+$/),
         oneLiner: z.string(),
-        category: z.enum(['ai-infra', 'learning', 'faith', 'professional']),
+        category: z.enum(['ai-infra', 'learning', 'faith', 'media', 'professional']),
         visibility: z.enum(['public', 'private']).default('public'),
         status: z.enum(['live', 'in-progress', 'archived']).default('live'),
         liveUrl: z.url().optional(),
@@ -75,9 +76,13 @@ const projects = defineCollection({
           })
           .optional(),
 
-        // ── Professional work cards ──────────────────────────────────────
+        /** Portfolio placeholder: card only, no links, labelled "Coming soon". */
+        comingSoon: z.boolean().default(false),
+
+        // ── Professional project cards ───────────────────────────────────
         tags: z.array(z.string()).default([]),
-        context: z.string().optional(),
+        /** Employer the project was delivered at (required for professional projects). */
+        company: z.enum(companyIds).optional(),
       })
       .superRefine((p, ctx) => {
         if (p.category !== 'professional' && p.oneLiner.length > 140) {
@@ -85,6 +90,20 @@ const projects = defineCollection({
             code: 'custom',
             message: `oneLiner must be ≤ 140 characters (has ${p.oneLiner.length})`,
             path: ['oneLiner'],
+          });
+        }
+        if (p.category === 'professional' && !p.company) {
+          ctx.addIssue({
+            code: 'custom',
+            message: 'professional projects need a company',
+            path: ['company'],
+          });
+        }
+        if (p.comingSoon && p.caseStudy) {
+          ctx.addIssue({
+            code: 'custom',
+            message: 'comingSoon entries must set caseStudy: false',
+            path: ['caseStudy'],
           });
         }
         if (p.visibility === 'private' && p.showLiveLink && !p.liveUrl && !p.demoUrl) {

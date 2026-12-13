@@ -1,0 +1,3 @@
+# The portfolio used to live at /projects/ (first launch, Dec 2026).
+/projects /portfolio/ 301
+/projects/* /portfolio/:splat 301
