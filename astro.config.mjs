@@ -9,7 +9,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: {
     format: 'directory',
-    inlineStylesheets: 'always',
+    inlineStylesheets: 'never',
   },
   prefetch: false,
   devToolbar: { enabled: false },
@@ -20,5 +20,9 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Keep every script and stylesheet external so the CSP needs no per-page hashes.
+      assetsInlineLimit: 0,
+    },
   },
 });
