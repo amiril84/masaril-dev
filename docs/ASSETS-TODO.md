@@ -1,0 +1,48 @@
+# Assets to prepare
+
+Screenshots and videos that the site can use but does not have yet. Until a file is added, the
+site shows a neutral placeholder: a grid panel with the project's initials on cards, and
+"Walkthrough video coming soon" on case studies. Nothing on the site says "TBD".
+
+## How to add an asset
+
+1. Put the image in `src/assets/projects/` with the exact file name below. PNG or JPG is fine.
+   The build converts it to AVIF and WebP in several sizes, so the source can be large.
+2. Add two lines to the project's Markdown file in `src/content/projects/`:
+
+   ```yaml
+   thumbnail: ../../assets/projects/<file-name>
+   thumbnailAlt: 'What the screenshot shows, in one sentence'
+   ```
+
+3. Run `npm run build`. The build fails if the path is wrong.
+
+**Privacy check before adding anything** (REQUIREMENTS §7.1c, §7.1d): no child's name, face,
+voice or email, no invited users' names or emails, no admin data. Crop or blur anything personal
+first.
+
+## Needed
+
+| Project                                     | File name                         | Size (px)          | Format  | Status    | Notes                                                                                                                                                                                                                                                                |
+| ------------------------------------------- | --------------------------------- | ------------------ | ------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GB300 NVL72 Learning Series                 | `gb300-nvl72-learning-series.png` | 1440 × 900 (16:10) | PNG     | ✅ Done   | Taken from the public hub with Playwright (13 Dec 2026). Retake after the Hub 404 fix if the hub changes.                                                                                                                                                            |
+| NCA-AIIO Study Site                         | `nca-aiio-study-site.png`         | 1440 × 900 (16:10) | PNG     | ✅ Done   | Taken from the public hub with Playwright (13 Dec 2026).                                                                                                                                                                                                             |
+| English Olympiad Practice                   | `english-olympiad-practice.png`   | 1440 × 900 (16:10) | PNG/JPG | ⏳ Needed | A screen without the learner's name, e.g. a drill question or the Exam mode timer. Mobile screenshots work too: place them on a 1440 × 900 neutral background.                                                                                                       |
+| Spelling Bee Coach                          | `spelling-bee-coach.png`          | 1440 × 900 (16:10) | PNG/JPG | ⏳ Needed | E.g. the Study mode word screen. No login email or user names.                                                                                                                                                                                                       |
+| Hafalanku                                   | `hafalanku.png`                   | 1440 × 900 (16:10) | PNG/JPG | ⏳ Needed | E.g. a verse list or the murajaah blur-to-test view. No invited users' names.                                                                                                                                                                                        |
+| Spelling Bee Coach (video poster, optional) | `spelling-bee-coach-poster.jpg`   | 1920 × 1080 (16:9) | JPG     | Optional  | A self-hosted poster for the YouTube facade. Add `poster: ../../assets/projects/spelling-bee-coach-poster.jpg` under `video:`. Without it the site shows a typographic poster. Do not use the YouTube thumbnail URL: it would be a third-party request on page load. |
+
+## Videos (Phase 3)
+
+| Project                                      | What to provide                                                           | Where it goes                                                                        |
+| -------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| GB300, NCA-AIIO, English Olympiad, Hafalanku | A YouTube video ID for a walkthrough, plus an optional 1920 × 1080 poster | `video: { provider: youtube, id: <ID>, title: "<title>" }` in the project's Markdown |
+
+For English Olympiad: the recording must not contain the learner's voice, face or name.
+
+## Optional content (not images)
+
+- **GB300 sources list**: titles of the 19 public documents, to list under "Sources"
+  (`sources.documents` in `gb300-nvl72-learning-series.md`).
+- **"What I learned"**: bullet points per project (`learned:`). The section stays hidden while empty.
+- **Year per project** (`year:`). The meta row hides the year while it is empty.

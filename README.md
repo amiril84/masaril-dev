@@ -1,0 +1,194 @@
+# masaril.dev
+
+Personal landing page of Amiril Muslimin: profile, projects with case studies, experience, and a
+door to the blog. Static site built with **Astro + TypeScript + Tailwind CSS v4**, hosted on
+**Cloudflare Workers static assets**.
+
+The single source of truth for content, design and rules is [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md).
+Images still to be supplied are listed in [`docs/ASSETS-TODO.md`](docs/ASSETS-TODO.md).
+
+## Quick start
+
+```bash
+npm install
+npm run dev          # http://localhost:4321
+```
+
+| Script                           | What it does                                                                               |
+| -------------------------------- | ------------------------------------------------------------------------------------------ |
+| `npm run dev`                    | Dev server with hot reload                                                                 |
+| `npm run build`                  | Production build to `dist/`, then writes `dist/_headers` (CSP)                             |
+| `npm run preview`                | Serve `dist/` with Astro (no `_headers`)                                                   |
+| `npx wrangler dev`               | Serve `dist/` exactly as Cloudflare will, including `_headers` and the 404 page            |
+| `npm run lint` / `npm run check` | ESLint / TypeScript + Astro diagnostics                                                    |
+| `npm run test:unit`              | Vitest (feed parsing, link rules)                                                          |
+| `npm run test:e2e`               | Playwright smoke tests. Builds with the blog feed enabled and serves it via `wrangler dev` |
+| `npm run test:lighthouse`        | Lighthouse mobile on 4 pages; fails below 95 in any category. Run after `npm run build`    |
+| `npm run ci:build`               | lint + check + unit tests + build (used by Workers Builds)                                 |
+
+Node 22.23.4 or newer is required (Astro 7).
+
+## Where things live
+
+```
+src/
+├── content.config.ts        # zod schema for projects (the build fails if a required field is missing)
+├── content/projects/*.md    # one file per project (5 apps + 6 professional work cards)
+├── assets/projects/         # screenshots, optimised to AVIF/WebP at build
+├── data/
+│   ├── site.ts              # links, email, blog switch, analytics token
+│   ├── profile.ts           # headline, bio, section copy
+│   ├── impact.ts            # 4 numbers in the impact strip
+│   ├── experience.ts        # timeline
+│   ├── skills.ts            # skills and certifications
+│   └── nav.ts               # header links
+├── components/              # Astro components (no content text in them)
+├── layouts/BaseLayout.astro # <head>, SEO, theme bootstrap, header/footer
+├── lib/                     # pure helpers: link rules, feed parser, OG renderer
+└── pages/                   # /, /projects/, /projects/[slug]/, /404, /og/[slug].png
+scripts/                     # build-headers (CSP), lighthouse, generate-icons
+tests/                       # unit (Vitest) and e2e (Playwright)
+```
+
+## Common tasks
+
+### Add a new project (one Markdown file)
+
+Create `src/content/projects/<slug>.md`. The card on the Home page, the card on `/projects/`, the
+case study page, the sitemap entry and the OG image are all generated from it. No component
+changes are needed.
+
+```yaml
+---
+title: My New App
+slug: my-new-app # must match the file name; becomes /projects/my-new-app/
+oneLiner: One sentence, 140 characters at most.
+category: learning # ai-infra | learning | faith | professional
+visibility: public # public | private
+status: live # live | in-progress | archived
+liveUrl: https://myapp.masaril.dev
+showLiveLink: true # private apps: keep false
+repoUrl: https://github.com/amiril84/my-new-app
+stack: [Cloudflare Workers, D1, React 19] # the first 4 show on the card
+order: 6 # display order (professional work uses 101+)
+featured: true # show on the Home page
+
+# Case study sections. Leave any of them out and that section is hidden.
+problem: …
+audience: …
+features: […, …]
+architecture:
+  nodes:
+    - { label: Browser, detail: React 19 }
+    - { label: Worker, detail: Hono API }
+highlights: […, …]
+learned: […, …] # "What I learned" (hidden while empty)
+# thumbnail: ../../assets/projects/my-new-app.png
+# thumbnailAlt: "What the screenshot shows"
+# video: { provider: youtube, id: XXXXXXXXXXX, title: "My New App — how it works" }
+---
+```
+
+A professional work card only needs `title`, `slug`, `oneLiner`, `category: professional`,
+`caseStudy: false`, `tags` and `order`.
+
+### Show the NVIDIA NCA-AIIO certification (after passing)
+
+In `src/data/skills.ts`, change the NCA-AIIO entry from `show: false` to `show: true`.
+
+### Add a demo link to a private app
+
+In the project's Markdown file add:
+
+```yaml
+demoUrl: https://demo.example.masaril.dev
+```
+
+The case study then shows a **Try the demo** button. Cards on Home and `/projects/` never link to a
+private app (FR-3). To also show the real app (labelled "Requires invitation") on the case study,
+set `showLiveLink: true`.
+
+### Turn on the blog feed (Phase 2)
+
+When `https://blog.masaril.dev/feed.json` is live (with `Access-Control-Allow-Origin: https://masaril.dev`),
+set `blog.enabled` to `true` in `src/data/site.ts`.
+
+While it is `false`, the Writing section shows the "coming soon" card and makes **no request at
+all**. A request to a blog that does not exist yet would make the browser log a network error,
+which hurts the Lighthouse Best Practices score. When it is `true`, the page fetches the feed with
+a 3-second timeout and keeps the fallback card on any failure.
+
+### Cloudflare Web Analytics
+
+Either turn on **automatic setup** for the `masaril.dev` site in the Cloudflare dashboard
+(Analytics & Logs › Web Analytics), or paste the public site token into `cfAnalyticsToken` in
+`src/data/site.ts`. The CSP already allows the beacon. No cookies are set.
+
+## Deploy (Cloudflare Workers Builds)
+
+`wrangler.jsonc` defines an assets-only Worker named `masaril-dev` that serves `dist/`, uses
+`404.html` for unknown paths, and adds trailing slashes automatically.
+
+### One-time setup (in the Cloudflare dashboard)
+
+1. **Workers & Pages › Create › Import a repository**, then pick `amiril84/masaril-dev`
+   (authorise the Cloudflare GitHub app if asked).
+2. Build settings:
+   - **Build command:** `npm run ci:build`
+   - **Deploy command:** `npx wrangler deploy`
+   - **Non-production branch deploy command:** `npx wrangler versions upload`
+   - **Production branch:** `main`
+   - Root directory: `/`
+3. Save and deploy. Every push to `main` deploys to production. Every push to another branch
+   uploads a version with its own preview URL (`<branch>-masaril-dev.<account>.workers.dev`).
+
+No secrets or tokens are stored in this repository; Workers Builds authenticates on its own.
+
+### Custom domains (only after the workers.dev preview is approved)
+
+1. Worker › **Settings › Domains & Routes › Add › Custom domain**: add `masaril.dev`, then
+   `www.masaril.dev`. Cloudflare creates the DNS records for those two names only. The existing
+   records for `gb300`, `nca-aiio`, `english`, `spellingbee`, `hafalanku` (and later `blog`) are not
+   touched. Before adding, check that no existing apex/`www` record conflicts.
+2. **Rules › Redirect Rules**: add a rule, _when hostname equals `www.masaril.dev`_, then a dynamic
+   redirect to `concat("https://masaril.dev", http.request.uri.path)` with status **301** and
+   _preserve query string_ on.
+3. **SSL/TLS › Edge Certificates**: make sure **Always Use HTTPS** is on.
+
+### Manual deploy (optional)
+
+```bash
+npm run build
+npx wrangler deploy        # needs `wrangler login` or a CLOUDFLARE_API_TOKEN in your shell
+```
+
+## Security and privacy
+
+- `scripts/build-headers.mjs` writes `dist/_headers` after every build: a strict CSP (scripts and
+  styles from `'self'` only, plus one hash for the inline theme bootstrap), `nosniff`,
+  `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options: DENY`. All CSS and JS are emitted as
+  files (`build.inlineStylesheets: 'never'`, `assetsInlineLimit: 0`), so the CSP never needs page
+  hashes. The build fails if an inline style or an unexpected inline script appears.
+- Fonts are self-hosted (`@fontsource-variable/*`). No third-party request happens on page load;
+  YouTube (`youtube-nocookie.com`) loads only after the visitor clicks play.
+- The email address is never in the HTML as one string: JS assembles it, and without JS the page
+  shows `hi.amiril [at] gmail [dot] com`.
+- No phone number, no CV file, and no link to the `english-quiz` repository. Tests check all three.
+
+## Tests
+
+The Playwright suite (`tests/e2e`) runs against the production build served by `wrangler dev`.
+It checks that:
+
+- every page returns 200 with a unique title and description;
+- the header anchors work from any page, and the mobile menu traps focus and closes on Escape;
+- no private-app link appears on Home or `/projects/` (FR-3);
+- the Writing section falls back cleanly when the feed fails, times out or is malformed (FR-7);
+- dark mode applies before first paint;
+- the CSP and other headers are served;
+- no third-party request is made on load;
+- the video facade, the `/projects/` filter and the 404 page work;
+- there is no horizontal scroll from 360 to 1440 px.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, types, unit tests, Playwright and Lighthouse
+on every pull request.
