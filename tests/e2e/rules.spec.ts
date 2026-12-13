@@ -90,13 +90,21 @@ test.describe('content rules (FR-3, FR-8, FR-9, privacy)', () => {
     await expect(page.locator('#projects')).not.toContainText(/Dell/i);
   });
 
-  test('only active certifications are listed', async ({ page }) => {
+  test('only active certifications are listed, each linking to Credly', async ({ page }) => {
     await page.goto('/');
-    const certs = page.locator('#certifications li');
-    await expect(certs).toHaveCount(4);
-    for (const name of ['PMP', 'PSM I', 'PSPO I', 'SPS']) {
-      await expect(page.locator('#certifications')).toContainText(name);
+    const section = page.locator('#certifications');
+    await expect(section.locator('li')).toHaveCount(4);
+    for (const name of [
+      'Project Management Professional',
+      'Professional Scrum Master I',
+      'Professional Scrum Product Owner I',
+      'Scaled Professional Scrum',
+    ]) {
+      const link = section.getByRole('link', { name: new RegExp(`^${name} \\(`) });
+      await expect(link).toHaveAttribute('href', /^https:\/\/www\.credly\.com\/badges\/[0-9a-f-]{36}$/);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', /noopener/);
     }
-    await expect(page.locator('#certifications')).not.toContainText(/NCA-AIIO|Fortinet|Qualys|CyberArk/);
+    await expect(section).not.toContainText(/NCA-AIIO|Fortinet|Qualys|CyberArk|demonstrated/);
   });
 });

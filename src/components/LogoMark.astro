@@ -4,13 +4,13 @@
  * otherwise a neutral monogram. Always decorative: the name is printed next to it as text.
  *
  * - certifications: round badge (badge files are already round, so they are shown as they are).
- * - companies: white rounded tile with a fixed height, so wide wordmarks stay legible.
+ * - companies, education: white rounded tile with a fixed height, so wide wordmarks stay legible.
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
-  kind: 'companies' | 'certifications';
+  kind: 'companies' | 'certifications' | 'education';
   /** null = intentionally unnamed (current employer): an empty dashed slot. */
   id: string | null;
   monogram?: string;

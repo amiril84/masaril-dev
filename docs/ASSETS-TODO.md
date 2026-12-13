@@ -40,18 +40,19 @@ height, so wide wordmarks work; trim empty margins first. Certification badges a
 are (round), at least 240 × 240 px. Use the official logo/badge you are allowed to
 display (e.g. the certification badge from your PMI or Scrum.org account).
 
-| Logo                               | File                                           | Status   |
-| ---------------------------------- | ---------------------------------------------- | -------- |
-| IBM                                | `src/assets/logos/companies/ibm.png`           | ✅ Added |
-| Telkomtelstra                      | `src/assets/logos/companies/telkomtelstra.png` | ✅ Added |
-| AWS                                | `src/assets/logos/companies/aws.png`           | ✅ Added |
-| SEEK                               | `src/assets/logos/companies/seek.png`          | ✅ Added |
-| LKI (PT Lintas Kreasi Internusa)   | `src/assets/logos/companies/lki.png`           | ✅ Added |
-| PMP                                | `src/assets/logos/certifications/pmp.png`      | ✅ Added |
-| PSM I                              | `src/assets/logos/certifications/psm-1.png`    | ✅ Added |
-| PSPO I                             | `src/assets/logos/certifications/pspo-1.png`   | ✅ Added |
-| SPS                                | `src/assets/logos/certifications/sps.png`      | ✅ Added |
-| NCA-AIIO (after passing, optional) | `src/assets/logos/certifications/nca-aiio.svg` | Later    |
+| Logo                               | File                                           | Status    |
+| ---------------------------------- | ---------------------------------------------- | --------- |
+| IBM                                | `src/assets/logos/companies/ibm.png`           | ✅ Added  |
+| Telkomtelstra                      | `src/assets/logos/companies/telkomtelstra.png` | ✅ Added  |
+| AWS                                | `src/assets/logos/companies/aws.png`           | ✅ Added  |
+| SEEK                               | `src/assets/logos/companies/seek.png`          | ✅ Added  |
+| LKI (PT Lintas Kreasi Internusa)   | `src/assets/logos/companies/lki.png`           | ✅ Added  |
+| PMP                                | `src/assets/logos/certifications/pmp.png`      | ✅ Added  |
+| PSM I                              | `src/assets/logos/certifications/psm-1.png`    | ✅ Added  |
+| PSPO I                             | `src/assets/logos/certifications/pspo-1.png`   | ✅ Added  |
+| SPS                                | `src/assets/logos/certifications/sps.png`      | ✅ Added  |
+| ITS (Education)                    | `src/assets/logos/education/its.png`           | ⏳ Needed |
+| NCA-AIIO (after passing, optional) | `src/assets/logos/certifications/nca-aiio.svg` | Later     |
 
 The current employer intentionally has no logo or name on the site.
 

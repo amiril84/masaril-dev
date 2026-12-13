@@ -104,7 +104,7 @@ A portfolio placeholder (shown as "Coming soon", no links) sets `comingSoon: tru
 
 Put a square logo file in `src/assets/logos/companies/<id>.svg` (ids: `ibm`, `telkomtelstra`, `aws`,
 `seek`, `lki`) or `src/assets/logos/certifications/<id>.svg` (ids: `pmp`, `psm-1`, `pspo-1`, `sps`,
-`nca-aiio`). PNG and WebP work too. It replaces the monogram automatically: company logos sit in a white
+`nca-aiio`) or `src/assets/logos/education/its.png` (Education). PNG and WebP work too. It replaces the monogram automatically: company logos sit in a white
 rounded tile (both themes); certification badges are shown as they are. A company logo with its own
 background colour (like SEEK) sets `logoFill: true` in `src/data/companies.ts`. The current
 employer has no logo on purpose.
@@ -116,8 +116,11 @@ employer has no logo on purpose.
 
 ### Show the NVIDIA NCA-AIIO certification (after passing)
 
-In `src/data/certifications.ts`, change the NCA-AIIO entry from `show: false` to `show: true`.
-With five or more certifications the section switches from two columns to three.
+In `src/data/certifications.ts`, change the NCA-AIIO entry from `show: false` to `show: true`,
+add its Credly link as `verifyUrl`, and drop the badge image in
+`src/assets/logos/certifications/nca-aiio.png`. Certifications show as badge + name; clicking one
+opens its Credly page in a new tab. Four sit in one row from tablet width up (a fifth wraps to a
+new row), two per row on phones.
 
 ### Add a demo link to a private app
 
