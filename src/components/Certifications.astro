@@ -2,6 +2,9 @@
 import { visibleCertifications as certs } from '../data/certifications';
 import SectionHeading from './SectionHeading.astro';
 import LogoMark from './LogoMark.astro';
+
+/** Keep a short last word ("I") on the same line as the word before it. */
+const keepLast = (name: string) => name.replace(/ (\S{1,3})$/, '\u00a0$1');
 ---
 
 <section
@@ -23,7 +26,7 @@ import LogoMark from './LogoMark.astro';
           >
             <LogoMark kind="certifications" id={c.id} monogram={c.monogram} class="cert-badge" />
             <span class="cert-name group-hover/cert:underline">
-              {c.name}
+              {keepLast(c.name)}
               {'\u00a0'}
               <span aria-hidden="true">↗</span>
             </span>
@@ -31,7 +34,7 @@ import LogoMark from './LogoMark.astro';
         ) : (
           <div class="cert">
             <LogoMark kind="certifications" id={c.id} monogram={c.monogram} class="cert-badge" />
-            <span class="cert-name">{c.name}</span>
+            <span class="cert-name">{keepLast(c.name)}</span>
           </div>
         )}
       </li>
