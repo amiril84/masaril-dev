@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { getAllProjects, groupByCategory, categoryOrder, categoryMeta } from '../../lib/projects';
+import { profile } from '../../data/profile';
+
+const all = await getAllProjects();
+const groups = groupByCategory(all);
+const filters = [
+  { value: 'all', label: 'All', count: all.length },
+  ...categoryOrder.map((c) => ({
+    value: c,
+    label: categoryMeta[c].filter,
+    count: all.filter((p) => p.data.category === c).length,
+  })),
+].filter((f) => f.count > 0);
+
+const listLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Projects · ${profile.name}`,
+  url: 'https://masaril.dev/projects/',
+};
+---
+
+<BaseLayout
+  title={`Projects · ${profile.name}`}
+  description="Apps I've built for AI infrastructure learning, family and faith, plus selected professional work in ERP, automation, GenAI and computer vision."
+  path="/projects/"
+  ogImage="/og/projects.png"
+  ogImageAlt={`Projects — ${profile.name}`}
+  jsonLd={listLd}
+>
+  <div class="container-page pt-10 sm:pt-16">
+    <header class="max-w-[48rem]">
+      <p class="section-label mb-3">Projects</p>
+      <h1 class="text-[clamp(2.25rem,1.5rem+3.4vw,3.75rem)] leading-[1.05] tracking-[-0.015em]">
+        Everything I've built and delivered
+      </h1>
+      <p class="prose-measure mt-4 text-muted">{profile.projectsIntro.body}</p>
+    </header>
+
+    <nav aria-label="Filter projects by category" class="mt-10 border-y border-rule py-3">
+      <ul class="-mx-1 flex flex-wrap gap-1" data-filters>
+        {filters.map((f) => (
+          <li>
+            <a
+              href={f.value === 'all' ? '/projects/' : `/projects/?c=${f.value}`}
+              class="filter inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-[0.9375rem] no-underline"
+              data-filter={f.value}
+              aria-current={f.value === 'all' ? 'true' : undefined}
+            >
+              {f.label}
+              <span class="font-mono text-[0.75rem] text-muted">{f.count}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+    <div class="mt-12 flex flex-col gap-16">
+      {groups.map((g) => (
+        <section aria-labelledby={`group-${g.category}`} data-group={g.category}>
+          <h2 id={`group-${g.category}`} class="section-label mb-5 font-sans font-normal">
+            {g.meta.group}
+          </h2>
+          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {g.items.map((p) =>
+              p.data.category === 'professional' ? <WorkCard project={p} /> : <ProjectCard project={p} />,
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .filter {
+    color: var(--muted);
+    border: 1px solid transparent;
+  }
+  .filter:hover {
+    color: var(--ink);
+  }
+  .filter[aria-current='true'] {
+    color: var(--ink);
+    border-color: var(--rule-strong);
+    background: var(--surface);
+  }
+</style>
+
+<script>
+  const valid = new Set(['all', 'ai-infra', 'learning', 'faith', 'professional']);
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-filter]');
+  const groups = document.querySelectorAll<HTMLElement>('[data-group]');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+
+  const apply = (value: string, push: boolean) => {
+    const v = valid.has(value) ? value : 'all';
+    links.forEach((a) => {
+      if (a.dataset.filter === v) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    let shown = 0;
+    groups.forEach((g) => {
+      const match = v === 'all' || g.dataset.group === v;
+      g.hidden = !match;
+      if (match) shown += g.querySelectorAll('article').length;
+    });
+    if (status) status.textContent = `Showing ${shown} project${shown === 1 ? '' : 's'}`;
+    if (push) {
+      const url = new URL(window.location.href);
+      if (v === 'all') url.searchParams.delete('c');
+      else url.searchParams.set('c', v);
+      history.replaceState(null, '', url);
+    }
+  };
+
+  links.forEach((a) =>
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      apply(a.dataset.filter ?? 'all', true);
+    }),
+  );
+
+  apply(new URLSearchParams(window.location.search).get('c') ?? 'all', false);
+</script>
