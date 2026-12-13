@@ -1,0 +1,39 @@
+---
+/**
+ * Email link with light obfuscation (FR-8). The address is never in the HTML as one string:
+ * parts are stored reversed in data attributes and assembled by JS. Without JS, the link points
+ * to the readable fallback "hi.amiril [at] gmail [dot] com" in the Contact section.
+ */
+import { site } from '../data/site';
+
+interface Props {
+  class?: string;
+  /** Show the address itself as link text (assembled by JS; fallback text without JS). */
+  showAddress?: boolean;
+}
+const { class: className, showAddress = false } = Astro.props;
+const rev = (s: string) => s.split('').reverse().join('');
+const fallback = `${site.email.user} [at] ${site.email.domain.replace('.', ' [dot] ')}`;
+---
+
+<a
+  href="/#contact-email"
+  class={className}
+  data-email
+  data-u={rev(site.email.user)}
+  data-d={rev(site.email.domain)}
+  data-s={site.email.subject}
+  data-show-address={showAddress ? '' : undefined}
+>
+  {showAddress ? fallback : <slot />}
+</a>
+
+<script>
+  const rev = (s: string) => s.split('').reverse().join('');
+  document.querySelectorAll<HTMLAnchorElement>('a[data-email]').forEach((a) => {
+    const addr = `${rev(a.dataset.u ?? '')}@${rev(a.dataset.d ?? '')}`;
+    const subject = a.dataset.s ? `?subject=${encodeURIComponent(a.dataset.s)}` : '';
+    a.href = `mailto:${addr}${subject}`;
+    if (a.hasAttribute('data-show-address')) a.textContent = addr;
+  });
+</script>

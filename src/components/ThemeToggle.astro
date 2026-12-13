@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button
+  type="button"
+  class="theme-toggle inline-flex size-11 items-center justify-center rounded-md text-muted transition-colors hover:text-ink"
+  aria-label="Dark theme"
+  aria-pressed="false"
+  data-theme-toggle
+>
+  <Icon name="moon" class="dark:hidden" />
+  <Icon name="sun" class="hidden dark:block" />
+</button>
+
+<script>
+  import { initThemeToggles } from '../scripts/theme';
+  initThemeToggles();
+</script>

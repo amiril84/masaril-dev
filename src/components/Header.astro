@@ -1,0 +1,165 @@
+---
+import Icon from './Icon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { nav } from '../data/nav';
+import { site } from '../data/site';
+import { profile } from '../data/profile';
+---
+
+<header class="site-header sticky top-0 z-50 border-b border-rule bg-bg" data-header>
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a href="/" class="group flex items-center gap-3 no-underline" aria-label={`${profile.name}, home`}>
+      <span
+        class="inline-flex size-8 items-center justify-center rounded-[5px] border border-ink font-serif text-[0.9375rem] font-semibold tracking-tight"
+        aria-hidden="true"
+      >
+        AM
+      </span>
+      <span class="font-serif text-lg font-medium tracking-tight group-hover:underline group-hover:underline-offset-4">
+        {profile.name}
+      </span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden lg:block">
+      <ul class="flex items-center gap-1 text-[0.9375rem]">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="rounded-md px-3 py-2 text-muted no-underline transition-colors hover:text-ink"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-1">
+      <a
+        href={site.links.linkedin}
+        class="hidden size-11 items-center justify-center rounded-md text-muted transition-colors hover:text-ink sm:inline-flex"
+        aria-label="LinkedIn (opens in a new tab)"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="linkedin" />
+      </a>
+      <a
+        href={site.links.github}
+        class="hidden size-11 items-center justify-center rounded-md text-muted transition-colors hover:text-ink sm:inline-flex"
+        aria-label="GitHub (opens in a new tab)"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="github" />
+      </a>
+      <ThemeToggle />
+      <button
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-md text-ink lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+        data-menu-button
+      >
+        <Icon name="menu" size={22} class="icon-open" />
+        <Icon name="close" size={22} class="icon-close hidden" />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu border-t border-rule bg-bg lg:hidden" hidden data-menu-panel>
+    <nav aria-label="Mobile" class="container-page py-4">
+      <ul class="flex flex-col">
+        {nav.map((item) => (
+          <li class="border-b border-rule last:border-b-0">
+            <a href={item.href} class="block py-3 font-serif text-xl no-underline" data-menu-link>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-4 flex gap-4 text-[0.9375rem]">
+        <a href={site.links.linkedin} class="link" target="_blank" rel="noopener noreferrer" data-menu-link>
+          LinkedIn ↗
+        </a>
+        <a href={site.links.github} class="link" target="_blank" rel="noopener noreferrer" data-menu-link>
+          GitHub ↗
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const panel = document.querySelector<HTMLElement>('[data-menu-panel]');
+  const header = document.querySelector<HTMLElement>('[data-header]');
+
+  if (button && panel && header) {
+    const outside = () =>
+      Array.from(document.body.children).filter(
+        (el): el is HTMLElement => el instanceof HTMLElement && el !== header && !el.contains(header),
+      );
+
+    const focusables = () =>
+      Array.from(header.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')).filter(
+        (el) => el.offsetParent !== null,
+      );
+
+    const setOpen = (open: boolean, restoreFocus = true) => {
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      button.querySelector('.icon-open')?.classList.toggle('hidden', open);
+      button.querySelector('.icon-close')?.classList.toggle('hidden', !open);
+      panel.hidden = !open;
+      outside().forEach((el) => (el.inert = open));
+      document.documentElement.classList.toggle('menu-open', open);
+      if (open) panel.querySelector<HTMLElement>('a')?.focus();
+      else if (restoreFocus) button.focus();
+    };
+
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+
+    panel
+      .querySelectorAll('[data-menu-link]')
+      .forEach((a) => a.addEventListener('click', () => setOpen(false, false)));
+
+    document.addEventListener('keydown', (e) => {
+      if (button.getAttribute('aria-expanded') !== 'true') return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const items = focusables();
+        if (items.length === 0) return;
+        const first = items[0]!;
+        const last = items[items.length - 1]!;
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    window.matchMedia('(min-width: 64rem)').addEventListener('change', (e) => {
+      if (e.matches && button.getAttribute('aria-expanded') === 'true') setOpen(false, false);
+    });
+  }
+</script>
+
+<style>
+  :global(html.menu-open) {
+    overflow: hidden;
+  }
+  .mobile-menu {
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+  }
+</style>

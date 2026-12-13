@@ -1,0 +1,36 @@
+---
+import { site } from '../data/site';
+import { profile } from '../data/profile';
+import EmailLink from './EmailLink.astro';
+---
+
+<footer class="mt-24 border-t border-rule">
+  <div class="container-page flex flex-col gap-6 py-10 text-[0.9375rem] sm:flex-row sm:items-start sm:justify-between">
+    <div class="space-y-1">
+      <p>
+        © {profile.footer.year} {profile.name}
+      </p>
+      <p class="text-sm text-muted">{profile.footer.builtWith}</p>
+    </div>
+    <ul class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Elsewhere">
+      <li>
+        <EmailLink class="link">Email</EmailLink>
+      </li>
+      <li>
+        <a class="link" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+      </li>
+      <li>
+        <a class="link" href={site.links.github} target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      </li>
+      <li>
+        <a class="link" href={site.links.blog} target="_blank" rel="noopener noreferrer">
+          Blog ↗
+        </a>
+      </li>
+    </ul>
+  </div>
+</footer>
