@@ -1,0 +1,34 @@
+/* Design tokens (REQUIREMENTS §5.2). Light is default; dark via [data-theme='dark']. */
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --ink: #1a1a1a;
+  --muted: #6b6760;
+  --rule: #e4dfd6;
+  --rule-strong: #b9b2a6;
+  --accent: #1f5c4a;
+  --accent-ink: #ffffff;
+  --badge-private-fg: #8a5a00;
+  --badge-private-bg: #fbf1dc;
+  --badge-public-fg: #1f5c4a;
+  --badge-public-bg: #e3efe9;
+  --focus: #1f5c4a;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #121212;
+  --surface: #1b1b1b;
+  --ink: #ece9e3;
+  --muted: #9c978f;
+  --rule: #2c2c2c;
+  --rule-strong: #4a4a4a;
+  --accent: #6fbfa3;
+  --accent-ink: #0f1f1a;
+  --badge-private-fg: #f0c878;
+  --badge-private-bg: #2f2513;
+  --badge-public-fg: #8fd3ba;
+  --badge-public-bg: #16291f;
+  --focus: #6fbfa3;
+  color-scheme: dark;
+}
