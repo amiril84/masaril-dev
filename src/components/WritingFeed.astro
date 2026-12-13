@@ -1,0 +1,128 @@
+---
+/**
+ * Latest writing (REQUIREMENTS §6.9, FR-7).
+ * The fallback card is always rendered server-side. When the blog is enabled, a small script
+ * fetches feed.json (3 s timeout) and swaps in the latest posts only on success. Any failure
+ * leaves the fallback in place silently: no console errors, no layout shift.
+ */
+import { profile } from '../data/profile';
+import { site } from '../data/site';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section
+  id="writing"
+  aria-labelledby="writing-title"
+  class="container-page border-t border-rule pt-16 sm:pt-24"
+>
+  <SectionHeading number="06" label="Writing" title={profile.writing.title} id="writing-title">
+    <p class="prose-measure text-muted">{profile.writing.subtitle}</p>
+    <ul class="mt-1 flex flex-wrap gap-2" aria-label="Categories">
+      {profile.writing.categories.map((c) => (
+        <li class="chip">{c}</li>
+      ))}
+    </ul>
+  </SectionHeading>
+
+  <div
+    class:list={['writing-feed', { 'writing-feed--live': site.blog.enabled }]}
+    data-writing-feed={site.blog.enabled ? '' : undefined}
+    data-feed-url={site.blog.enabled ? site.blog.feedUrl : undefined}
+    data-timeout={site.blog.timeoutMs}
+    data-max={site.blog.maxItems}
+    aria-live="polite"
+  >
+    <div class="card p-6 sm:p-8" data-writing-fallback>
+      <p class="font-serif text-xl leading-snug sm:text-2xl">{profile.writing.fallback}</p>
+      <p class="mt-4 text-[0.9375rem] text-muted">
+        In the meantime, I share updates on{' '}
+        <a href={site.links.linkedin} class="link" target="_blank" rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+        .
+      </p>
+    </div>
+    <ol class="hidden flex-col divide-y divide-rule border-y border-rule" data-writing-list></ol>
+  </div>
+
+  <p class="mt-8">
+    <a href={site.links.blog} class="link font-medium" target="_blank" rel="noopener noreferrer">
+      Visit the blog <span aria-hidden="true">→</span>
+    </a>
+  </p>
+</section>
+
+<style>
+  /* Reserve room for three posts while the feed may still load, so the swap does not shift layout. */
+  .writing-feed--live {
+    min-height: 22rem;
+  }
+</style>
+
+<script>
+  import { parseFeed, formatPostDate, type FeedPost } from '../lib/feed';
+
+  const root = document.querySelector<HTMLElement>('[data-writing-feed]');
+  if (root?.dataset.feedUrl) {
+    const url = root.dataset.feedUrl;
+    const timeout = Number(root.dataset.timeout ?? 3000);
+    const max = Number(root.dataset.max ?? 3);
+
+    const render = (posts: FeedPost[]) => {
+      const list = root.querySelector<HTMLOListElement>('[data-writing-list]');
+      const fallback = root.querySelector<HTMLElement>('[data-writing-fallback]');
+      if (!list || !fallback) return;
+      list.replaceChildren(
+        ...posts.map((post) => {
+          const li = document.createElement('li');
+          li.className = 'py-5';
+          const meta = document.createElement('p');
+          meta.className = 'font-mono text-[0.75rem] text-muted flex flex-wrap gap-x-3 gap-y-1';
+          const time = document.createElement('time');
+          time.dateTime = post.date;
+          time.textContent = formatPostDate(post.date);
+          meta.append(time);
+          for (const bit of [post.category, post.language]) {
+            if (!bit) continue;
+            const span = document.createElement('span');
+            span.textContent = bit;
+            meta.append(span);
+          }
+          const h3 = document.createElement('h3');
+          h3.className = 'mt-1 text-[1.375rem] leading-snug';
+          const a = document.createElement('a');
+          a.href = post.url;
+          a.className = 'no-underline hover:underline underline-offset-4 decoration-1';
+          a.textContent = post.title;
+          if (post.language === 'ID') a.lang = 'id';
+          h3.append(a);
+          li.append(meta, h3);
+          if (post.summary) {
+            const p = document.createElement('p');
+            p.className = 'mt-1 text-[0.9375rem] text-muted line-clamp-1';
+            p.textContent = post.summary;
+            if (post.language === 'ID') p.lang = 'id';
+            li.append(p);
+          }
+          return li;
+        }),
+      );
+      fallback.hidden = true;
+      list.classList.remove('hidden');
+      list.classList.add('flex');
+    };
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), timeout);
+    fetch(url, { signal: controller.signal, headers: { Accept: 'application/feed+json, application/json' } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json: unknown) => {
+        const posts = parseFeed(json, max);
+        if (posts.length > 0) render(posts);
+      })
+      .catch(() => {
+        /* Blog not live, timed out or unreachable: keep the fallback card. */
+      })
+      .finally(() => window.clearTimeout(timer));
+  }
+</script>

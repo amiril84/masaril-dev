@@ -1,0 +1,56 @@
+---
+/** Visibility badge with accessible tooltip (REQUIREMENTS §8.5). */
+interface Props {
+  visibility: 'public' | 'private';
+  id: string;
+  hasVideo?: boolean;
+}
+const { visibility, id, hasVideo = false } = Astro.props;
+const tip =
+  visibility === 'public'
+    ? 'Open to everyone'
+    : hasVideo
+      ? 'This app is used by a small invited group. Watch the walkthrough below; a public demo is coming.'
+      : 'This app is used by a small invited group. A public demo is coming.';
+const tipId = `tip-${id}`;
+---
+
+<span class="tip relative inline-flex">
+  <span
+    class:list={['badge', visibility === 'public' ? 'badge-public' : 'badge-private']}
+    tabindex="0"
+    aria-describedby={tipId}
+  >
+    <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>
+    {visibility === 'public' ? 'Public' : 'Private · invite only'}
+  </span>
+  <span id={tipId} role="tooltip" class="tip-content">
+    {tip}
+  </span>
+</span>
+
+<style>
+  .tip-content {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 0.5rem);
+    z-index: 20;
+    width: max-content;
+    max-width: min(17rem, 80vw);
+    padding: 0.5rem 0.625rem;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+    pointer-events: none;
+  }
+  .tip:hover .tip-content,
+  .tip:focus-within .tip-content {
+    visibility: visible;
+    opacity: 1;
+  }
+</style>

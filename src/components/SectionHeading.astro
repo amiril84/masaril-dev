@@ -1,0 +1,19 @@
+---
+interface Props {
+  number: string;
+  label: string;
+  title: string;
+  id: string;
+}
+const { number, label, title, id } = Astro.props;
+---
+
+<div class="mb-10 flex flex-col gap-3 sm:mb-12">
+  <p class="section-label" aria-hidden="true">
+    {number} — {label}
+  </p>
+  <h2 id={id} class="text-[clamp(1.875rem,1.4rem+2vw,2.75rem)]">
+    {title}
+  </h2>
+  <slot />
+</div>

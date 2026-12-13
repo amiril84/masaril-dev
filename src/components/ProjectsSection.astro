@@ -1,0 +1,36 @@
+---
+import { getApps, groupByCategory } from '../lib/projects';
+import { profile } from '../data/profile';
+import SectionHeading from './SectionHeading.astro';
+import ProjectCard from './ProjectCard.astro';
+
+const apps = (await getApps()).filter((p) => p.data.featured);
+const groups = groupByCategory(apps);
+---
+
+<section
+  id="projects"
+  aria-labelledby="projects-title"
+  class="container-page border-t border-rule pt-16 sm:pt-24"
+>
+  <SectionHeading number="02" label="Projects" title={profile.projectsIntro.title} id="projects-title">
+    <p class="prose-measure text-muted">{profile.projectsIntro.body}</p>
+  </SectionHeading>
+  <div class="flex flex-col gap-12">
+    {groups.map((g) => (
+      <div class="grid gap-4 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-8" data-reveal>
+        <h3 class="section-label font-normal lg:pt-1">{g.meta.group}</h3>
+        <div class="grid gap-5 sm:grid-cols-2">
+          {g.items.map((p) => (
+            <ProjectCard project={p} headingLevel="h4" />
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <p class="mt-10">
+    <a href="/projects/" class="link font-medium">
+      See all projects <span aria-hidden="true">→</span>
+    </a>
+  </p>
+</section>

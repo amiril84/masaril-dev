@@ -1,0 +1,70 @@
+---
+/**
+ * Project thumbnail. Uses an optimised screenshot when the project has one; otherwise a neutral,
+ * decorative placeholder (no "TBD" text).
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  image?: ImageMetadata | undefined;
+  alt?: string | undefined;
+  eager?: boolean;
+  sizes?: string;
+  class?: string;
+}
+const {
+  title,
+  image,
+  alt,
+  eager = false,
+  sizes = '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw',
+  class: className,
+} = Astro.props;
+const words = title.split(/\s+/).filter(Boolean);
+const first = words[0] ?? '';
+// Acronym-like first word (GB300, NCA-AIIO) stays whole; otherwise take initials of two words.
+const initials = /^[A-Z0-9-]{2,}$/.test(first)
+  ? first
+  : words
+      .slice(0, 2)
+      .map((w) => w[0])
+      .join('');
+---
+
+<div class:list={['thumb relative aspect-[16/10] overflow-hidden', className]}>
+  {image ? (
+    <Picture
+      src={image}
+      alt={alt ?? `Screenshot of ${title}`}
+      widths={[480, 800, 1200]}
+      sizes={sizes}
+      formats={['avif', 'webp']}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      class="size-full object-cover object-top"
+      pictureAttributes={{ class: 'contents' }}
+    />
+  ) : (
+    <div class="placeholder flex size-full flex-col justify-end p-5" aria-hidden="true">
+      <span class="font-serif text-[clamp(2.25rem,1.5rem+3vw,3.5rem)] leading-none text-ink/80">
+        {initials}
+      </span>
+    </div>
+  )}
+</div>
+
+<style>
+  .thumb {
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+  }
+  .placeholder {
+    background-image:
+      linear-gradient(var(--rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+  }
+</style>

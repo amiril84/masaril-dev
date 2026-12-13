@@ -1,0 +1,35 @@
+---
+import { profile } from '../data/profile';
+import { site } from '../data/site';
+import EmailLink from './EmailLink.astro';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section
+  id="contact"
+  aria-labelledby="contact-title"
+  class="container-page border-t border-rule pt-16 sm:pt-24"
+>
+  <SectionHeading number="07" label="Contact" title={profile.contact.title} id="contact-title" />
+  <div class="prose-measure" data-reveal>
+    <p class="text-[1.125rem] leading-relaxed sm:text-[1.25rem]">{profile.contact.body}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <EmailLink class="btn btn-primary">
+        <Icon name="mail" /> Email me
+      </EmailLink>
+      <a href={site.links.linkedin} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+        <Icon name="linkedin" size={16} /> LinkedIn <span aria-hidden="true">↗</span>
+      </a>
+      <a href={site.links.github} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+        <Icon name="github" size={16} /> GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <p id="contact-email" class="mt-6 font-mono text-[0.875rem] text-muted">
+      <EmailLink class="link" showAddress />
+    </p>
+    <p class="mt-6 border-l-2 border-accent pl-4 text-[0.9375rem] text-muted italic">
+      {profile.contact.cvNote}
+    </p>
+  </div>
+</section>
