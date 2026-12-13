@@ -13,6 +13,8 @@ stack:
   - CSS
   - Vanilla JS
   - Cloudflare Workers
+thumbnail: ../../assets/projects/nca-aiio-study-site.png
+thumbnailAlt: "The NCA-AIIO study hub: lesson counts, exam objectives by domain, and the list of lessons in course order."
 order: 2
 featured: true
 seoDescription: An unofficial, visual study site for the NVIDIA-Certified Associate AI Infrastructure and Operations exam, with lessons, mock exams and quizzes.
