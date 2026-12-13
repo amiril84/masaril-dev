@@ -58,12 +58,11 @@ The current employer intentionally has no logo or name on the site.
 
 ## Video explainers
 
-Two explainer videos are in the portfolio (`category: media`):
+Two explainer videos are in the portfolio (`category: media`), each with a thumbnail frame from
+the video and the tools used (Claude AI, ElevenLabs, GPT Image 2.6):
 `incident-vs-problem-management.md` (YouTube `XoXvcd3ajok`) and `earned-value-management.md`
-(YouTube `6nsMlsqCqfM`). The titles come from Amiril's message; the one-line descriptions are
-neutral placeholders. Replace `title`, `oneLiner` (max 140 characters) and `video.title` with the
-text from each YouTube page when available. Optional: a 1920 × 1080 poster per video
-(`video.poster`); without it the player shows a typographic poster.
+(YouTube `6nsMlsqCqfM`). The one-line descriptions are neutral placeholders: replace `oneLiner`
+(max 140 characters) with the text from each YouTube page when available.
 
 ## Videos (Phase 3)
 

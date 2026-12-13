@@ -1,0 +1,93 @@
+---
+/**
+ * One shared pop-up player for video cards. Any link with `data-video-open`, `data-id` and
+ * `data-title` opens it. Nothing loads from YouTube until a visitor opens the pop-up; then a
+ * youtube-nocookie.com iframe is added, and it is removed again on close so playback stops.
+ * Without JavaScript the links simply open the video on YouTube.
+ */
+import Icon from './Icon.astro';
+---
+
+<dialog class="video-modal" aria-labelledby="video-modal-title" data-video-modal>
+  <div class="p-3 sm:p-4">
+    <div class="flex items-center justify-between gap-4 pb-3">
+      <h2
+        id="video-modal-title"
+        class="font-serif text-[1.25rem] leading-tight text-white"
+        data-video-modal-title
+      >
+        Video
+      </h2>
+      <button type="button" class="close-btn" aria-label="Close video" data-video-modal-close>
+        <Icon name="close" size={22} />
+      </button>
+    </div>
+    <div
+      class="relative aspect-video w-full overflow-hidden rounded-lg bg-black"
+      data-video-modal-frame
+    ></div>
+  </div>
+</dialog>
+
+<style>
+  .video-modal {
+    width: min(64rem, calc(100vw - 2rem));
+    max-width: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0.75rem;
+    background: #111;
+    color: #fff;
+  }
+  .video-modal::backdrop {
+    background: rgb(0 0 0 / 0.75);
+  }
+  .close-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    color: #fff;
+  }
+  .close-btn:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-video-modal]');
+  const frame = dialog?.querySelector<HTMLElement>('[data-video-modal-frame]');
+  const heading = dialog?.querySelector<HTMLElement>('[data-video-modal-title]');
+
+  if (dialog && frame && heading) {
+    document.addEventListener('click', (event) => {
+      const trigger = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-video-open]');
+      if (!trigger) return;
+      event.preventDefault();
+      const id = encodeURIComponent(trigger.dataset.id ?? '');
+      const title = trigger.dataset.title ?? 'Video';
+      heading.textContent = title;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+      iframe.title = title;
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.className = 'absolute inset-0 size-full border-0';
+      frame.replaceChildren(iframe);
+      dialog.showModal();
+    });
+
+    dialog.querySelector('[data-video-modal-close]')?.addEventListener('click', () => dialog.close());
+    // A click on the dark backdrop (outside the panel) closes it too.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => frame.replaceChildren());
+  }
+</script>

@@ -3,6 +3,7 @@ import { getPortfolio, groupByCategory } from '../lib/projects';
 import { profile } from '../data/profile';
 import SectionHeading from './SectionHeading.astro';
 import ProjectCard from './ProjectCard.astro';
+import VideoModal from './VideoModal.astro';
 
 const items = (await getPortfolio()).filter((p) => p.data.featured);
 const groups = groupByCategory(items);
@@ -13,7 +14,7 @@ const groups = groupByCategory(items);
   aria-labelledby="portfolio-title"
   class="container-page border-t border-rule pt-16 sm:pt-24"
 >
-  <SectionHeading number="04" label="Portfolio" title={profile.portfolioIntro.title} id="portfolio-title">
+  <SectionHeading number="05" label="Portfolio" title={profile.portfolioIntro.title} id="portfolio-title">
     <p class="prose-measure text-muted">{profile.portfolioIntro.body}</p>
   </SectionHeading>
   <div class="flex flex-col gap-12">
@@ -33,4 +34,5 @@ const groups = groupByCategory(items);
       See the full portfolio <span aria-hidden="true">→</span>
     </a>
   </p>
+  <VideoModal />
 </section>

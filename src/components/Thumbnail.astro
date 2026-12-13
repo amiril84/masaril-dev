@@ -14,7 +14,7 @@ interface Props {
   eager?: boolean;
   sizes?: string;
   class?: string;
-  /** Video entry: the placeholder shows a play mark instead of initials. */
+  /** Video entry: a play mark sits on the thumbnail (and replaces the initials). */
   video?: boolean;
 }
 const {
@@ -52,20 +52,35 @@ const initials = /^[A-Z0-9-]{2,}$/.test(first)
     />
   ) : (
     <div class="placeholder flex size-full flex-col justify-end p-5" aria-hidden="true">
-      {video ? (
-        <span class="inline-flex size-14 items-center justify-center rounded-full bg-accent text-accent-ink">
-          <Icon name="play" size={26} />
-        </span>
-      ) : (
+      {!video && (
         <span class="font-serif text-[clamp(2.25rem,1.5rem+3vw,3.5rem)] leading-none text-ink/80">
           {initials}
         </span>
       )}
     </div>
   )}
+  {video && (
+    <span
+      class="play-mark absolute bottom-4 left-4 inline-flex size-14 items-center justify-center rounded-full bg-accent text-accent-ink shadow-lg"
+      aria-hidden="true"
+    >
+      <Icon name="play" size={26} />
+    </span>
+  )}
 </div>
 
 <style>
+  .play-mark {
+    transition: transform 0.15s ease;
+  }
+  :global(.group\/thumb:hover) .play-mark {
+    transform: scale(1.08);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .play-mark {
+      transition: none;
+    }
+  }
   .thumb {
     background: var(--bg);
     border-bottom: 1px solid var(--rule);

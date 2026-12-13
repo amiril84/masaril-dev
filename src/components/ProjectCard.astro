@@ -17,6 +17,19 @@ const appLink = cardAppLink(p);
 const Heading = headingLevel;
 const titleId = `card-${p.slug}`;
 const isVideo = p.category === 'media' && Boolean(p.video);
+// Video cards open a pop-up player (VideoModal) on this page; without JS they go to YouTube.
+const watchUrl = p.video ? `https://www.youtube.com/watch?v=${p.video.id}` : undefined;
+const videoAttrs =
+  isVideo && p.video
+    ? {
+        href: watchUrl,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        'data-video-open': '',
+        'data-id': p.video.id,
+        'data-title': p.video.title,
+      }
+    : undefined;
 ---
 
 <article
@@ -24,7 +37,13 @@ const isVideo = p.category === 'media' && Boolean(p.video);
   aria-labelledby={titleId}
   data-category={p.category}
 >
-  <Thumbnail title={p.title} image={p.thumbnail} alt={p.thumbnailAlt} video={isVideo} />
+  {videoAttrs ? (
+    <a {...videoAttrs} class="group/thumb block" tabindex="-1" aria-hidden="true">
+      <Thumbnail title={p.title} image={p.thumbnail} alt={p.thumbnailAlt} video />
+    </a>
+  ) : (
+    <Thumbnail title={p.title} image={p.thumbnail} alt={p.thumbnailAlt} />
+  )}
   <div class="flex flex-1 flex-col gap-3 p-5 sm:p-6">
     <div class="flex flex-wrap items-center justify-between gap-2">
       {showCategory && <span class="section-label">{categoryMeta[p.category].group}</span>}
@@ -55,13 +74,14 @@ const isVideo = p.category === 'media' && Boolean(p.video);
       </ul>
     )}
     <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-[0.9375rem]">
+      {videoAttrs && (
+        <a {...videoAttrs} class="link font-medium" aria-label={`Watch video: ${p.title}`}>
+          Watch video <span aria-hidden="true">→</span>
+        </a>
+      )}
       {href && (
-        <a
-          href={href}
-          class="link font-medium"
-          aria-label={`${isVideo ? 'Watch video' : 'Read case study'}: ${p.title}`}
-        >
-          {isVideo ? 'Watch video' : 'Read case study'} <span aria-hidden="true">→</span>
+        <a href={href} class="link font-medium" aria-label={`Read case study: ${p.title}`}>
+          Read case study <span aria-hidden="true">→</span>
         </a>
       )}
       {appLink && (

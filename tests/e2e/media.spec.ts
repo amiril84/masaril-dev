@@ -43,22 +43,38 @@ test.describe('privacy and media (FR-5, FR-13, §10)', () => {
     await expect(page.getByRole('heading', { name: 'What I learned' })).toHaveCount(0);
   });
 
-  test('video explainers load nothing from YouTube until play is clicked', async ({ page }) => {
+  test('video cards play in a pop-up on the same page', async ({ page }) => {
     await mockFeed(page);
     const yt: string[] = [];
     page.on('request', (r) => /youtube|ytimg/.test(r.url()) && yt.push(r.url()));
     await page.goto('/portfolio/');
-    await expect(page.getByRole('link', { name: 'Watch video: Earned Value Management' })).toBeVisible();
-    await page.goto('/portfolio/earned-value-management/');
+    const card = page.getByRole('article', { name: 'Earned Value Management' });
+    await expect(card.getByRole('list', { name: 'Tech stack' })).toContainText('ElevenLabs');
+    await expect(card.locator('img[alt*="Earned Value Management compares"]')).toBeVisible();
     expect(yt).toEqual([]);
-    await expect(page.getByRole('link', { name: /Watch on YouTube/ })).toHaveAttribute(
-      'href',
-      'https://www.youtube.com/watch?v=6nsMlsqCqfM',
-    );
-    await page.getByRole('button', { name: 'Play video: Earned Value Management' }).click();
-    await expect(page.locator('iframe[title="Earned Value Management"]')).toHaveAttribute(
+
+    const watch = card.getByRole('link', { name: 'Watch video: Earned Value Management' });
+    await expect(watch).toHaveAttribute('href', 'https://www.youtube.com/watch?v=6nsMlsqCqfM');
+    await watch.click();
+    const dialog = page.getByRole('dialog', { name: 'Earned Value Management' });
+    await expect(dialog).toBeVisible();
+    await expect(page).toHaveURL(/\/portfolio\/$/);
+    await expect(dialog.locator('iframe')).toHaveAttribute(
       'src',
       /^https:\/\/www\.youtube-nocookie\.com\/embed\/6nsMlsqCqfM/,
     );
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('dialog iframe')).toHaveCount(0);
+
+    // The thumbnail opens the same pop-up; the close button closes it.
+    await page
+      .getByRole('article', { name: 'Incident vs Problem Management' })
+      .locator('a[data-video-open][aria-hidden="true"]')
+      .click();
+    const dialog2 = page.getByRole('dialog', { name: 'Incident vs Problem Management' });
+    await expect(dialog2.locator('iframe')).toHaveAttribute('src', /embed\/XoXvcd3ajok/);
+    await dialog2.getByRole('button', { name: 'Close video' }).click();
+    await expect(dialog2).toBeHidden();
   });
 });

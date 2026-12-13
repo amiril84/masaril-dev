@@ -99,11 +99,12 @@ contain a colon: `oneLiner: "Six data centers: 59 MW"`.
 A portfolio placeholder (shown as "Coming soon", no links) sets `comingSoon: true` and
 `caseStudy: false`; fill in the real fields and set `comingSoon: false` when it is ready.
 
-**Video explainers** (`category: media`, e.g. `earned-value-management.md`): set `visibility:
-public` and a `video` block with the YouTube ID. The card shows a play mark and "Watch video";
-the page shows the click-to-load player (nothing loads from YouTube before the click) with a
-"Watch on YouTube" link. To add one, copy an existing file and change the title, slug, oneLiner,
-`video.id` and `order`.
+**Video explainers** (`category: media`, e.g. `earned-value-management.md`): `visibility: public`,
+`caseStudy: false`, a `video` block with the YouTube ID, a `thumbnail` (a frame from the video) and
+the tools used as `stack`. There is no separate page: the thumbnail and "Watch video" open a
+pop-up player on the same page (`VideoModal.astro`); nothing loads from YouTube before that
+click, and without JavaScript the links open the video on YouTube. To add one, copy an existing
+file and change the title, slug, oneLiner, `video`, `thumbnail`, `stack` and `order`.
 
 ### Logos (companies and certifications)
 

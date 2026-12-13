@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import VideoModal from '../../components/VideoModal.astro';
 import { getPortfolio, groupByCategory, portfolioCategories, categoryMeta } from '../../lib/projects';
 import { profile } from '../../data/profile';
 
@@ -74,6 +75,7 @@ const listLd = {
       ))}
     </div>
   </div>
+  <VideoModal />
 </BaseLayout>
 
 <style>
