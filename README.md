@@ -144,16 +144,18 @@ Either turn on **automatic setup** for the `masaril.dev` site in the Cloudflare 
 
 No secrets or tokens are stored in this repository; Workers Builds authenticates on its own.
 
-### Custom domains (only after the workers.dev preview is approved)
+### Custom domains
 
-1. Worker › **Settings › Domains & Routes › Add › Custom domain**: add `masaril.dev`, then
-   `www.masaril.dev`. Cloudflare creates the DNS records for those two names only. The existing
-   records for `gb300`, `nca-aiio`, `english`, `spellingbee`, `hafalanku` (and later `blog`) are not
-   touched. Before adding, check that no existing apex/`www` record conflicts.
-2. **Rules › Redirect Rules**: add a rule, _when hostname equals `www.masaril.dev`_, then a dynamic
-   redirect to `concat("https://masaril.dev", http.request.uri.path)` with status **301** and
-   _preserve query string_ on.
-3. **SSL/TLS › Edge Certificates**: make sure **Always Use HTTPS** is on.
+`masaril.dev` and `www.masaril.dev` are attached to the Worker as custom domains and declared in
+`wrangler.jsonc` (`routes`), so every `wrangler deploy` keeps them. Cloudflare manages the DNS
+records for those two names only. The records for `gb300`, `nca-aiio`, `english`, `spellingbee`,
+`hafalanku` (and later `blog`) belong to other projects. Never add them to this config.
+
+`www.masaril.dev` is redirected to the apex by a zone **Redirect Rule** (Rules › Redirect Rules):
+_hostname equals `www.masaril.dev`_ → dynamic `concat("https://masaril.dev", http.request.uri.path)`,
+status **301**, query string preserved.
+
+The `*.workers.dev` preview stays online for checks but sends `X-Robots-Tag: noindex`.
 
 ### Manual deploy (optional)
 

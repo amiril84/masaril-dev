@@ -1,6 +1,7 @@
 {
   // Static site on Cloudflare Workers static assets (REQUIREMENTS §11.2).
-  // Custom domains (masaril.dev, www.masaril.dev) are added later, after explicit confirmation.
+  // Custom domains: only the apex and www. Other subdomains (gb300, nca-aiio, english,
+  // spellingbee, hafalanku, blog) belong to other projects and must never be listed here.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "masaril-dev",
   "compatibility_date": "2026-12-01",
@@ -11,4 +12,8 @@
   },
   "workers_dev": true,
   "preview_urls": true,
+  "routes": [
+    { "pattern": "masaril.dev", "custom_domain": true },
+    { "pattern": "www.masaril.dev", "custom_domain": true },
+  ],
 }
