@@ -1,0 +1,81 @@
+import { expect, test } from '@playwright/test';
+import { PAGES, PRIVATE_HOSTS, mockFeed } from './helpers';
+
+test.describe('content rules (FR-3, FR-8, FR-9, privacy)', () => {
+  test.beforeEach(async ({ page }) => mockFeed(page));
+
+  for (const path of ['/', '/projects/']) {
+    test(`${path} never links directly to a private app (FR-3)`, async ({ page, request }) => {
+      await page.goto(path);
+      const hrefs = await page
+        .locator('a[href]')
+        .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+      for (const host of PRIVATE_HOSTS) {
+        expect(hrefs.filter((h) => h.includes(host))).toEqual([]);
+      }
+      const html = await (await request.get(path)).text();
+      for (const host of PRIVATE_HOSTS) expect(html).not.toContain(host);
+    });
+  }
+
+  test('private case studies show no live link while showLiveLink is false', async ({ page }) => {
+    for (const slug of ['english-olympiad-practice', 'spelling-bee-coach', 'hafalanku']) {
+      await page.goto(`/projects/${slug}/`);
+      const hrefs = await page
+        .locator('a[href]')
+        .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+      for (const host of PRIVATE_HOSTS) expect(hrefs.filter((h) => h.includes(host))).toEqual([]);
+    }
+  });
+
+  test('no placeholder text, private repo, phone number or CV file on any page', async ({ request }) => {
+    for (const path of PAGES) {
+      const html = await (await request.get(path)).text();
+      const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
+      expect(text, path).not.toMatch(/\bTBD\b|lorem ipsum/i);
+      expect(html, path).not.toContain('english-quiz');
+      expect(text, path).not.toMatch(/(\+62|\b08)\d[\d\s-]{7,}/);
+      expect(html, path).not.toMatch(/href="[^"]*\.(pdf|docx?)"/i);
+      expect(html, path).not.toContain('hi.amiril@gmail.com');
+    }
+  });
+
+  test('GB300 shows the disclaimer on its card and case study, plus a Sources section', async ({ page }) => {
+    const disclaimer = 'Not affiliated with or endorsed by Dell, NVIDIA or Vertiv';
+    await page.goto('/');
+    await expect(
+      page.locator('article', { hasText: 'GB300 NVL72 Learning Series' }).getByText(disclaimer),
+    ).toBeVisible();
+    await page.goto('/projects/gb300-nvl72-learning-series/');
+    await expect(page.getByText(disclaimer).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Sources' })).toBeVisible();
+    await expect(page.getByText('No internal, confidential or customer information was used.')).toBeVisible();
+    await page.goto('/projects/nca-aiio-study-site/');
+    await expect(
+      page.getByText('Unofficial study material. Not affiliated with NVIDIA or Coursera.'),
+    ).toBeVisible();
+  });
+
+  test('email is assembled by JS with a default subject (FR-8)', async ({ page }) => {
+    await page.goto('/');
+    const btn = page.getByRole('link', { name: 'Email me' });
+    await expect(btn).toHaveAttribute(
+      'href',
+      'mailto:hi.amiril@gmail.com?subject=Hello%20from%20masaril.dev',
+    );
+    await expect(page.locator('#contact-email a')).toHaveText('hi.amiril@gmail.com');
+  });
+
+  test('without JS the email shows the readable fallback', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    await expect(page.locator('#contact-email')).toContainText('hi.amiril [at] gmail [dot] com');
+    await ctx.close();
+  });
+
+  test('the CV note is present and nothing is downloadable (FR-9)', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByText('Need my CV? Email me with the role or job description')).toBeVisible();
+  });
+});
