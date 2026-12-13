@@ -97,8 +97,13 @@ Cards are grouped by company on the Home page, most recent employer first. Quote
 contain a colon: `oneLiner: "Six data centers: 59 MW"`.
 
 A portfolio placeholder (shown as "Coming soon", no links) sets `comingSoon: true` and
-`caseStudy: false`. `ai-video-explainers.md` is one: fill in the real title, description and
-`video` (YouTube ID) or `liveUrl`, then set `comingSoon: false`.
+`caseStudy: false`; fill in the real fields and set `comingSoon: false` when it is ready.
+
+**Video explainers** (`category: media`, e.g. `earned-value-management.md`): set `visibility:
+public` and a `video` block with the YouTube ID. The card shows a play mark and "Watch video";
+the page shows the click-to-load player (nothing loads from YouTube before the click) with a
+"Watch on YouTube" link. To add one, copy an existing file and change the title, slug, oneLiner,
+`video.id` and `order`.
 
 ### Logos (companies and certifications)
 

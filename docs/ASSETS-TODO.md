@@ -23,14 +23,14 @@ first.
 
 ## Needed
 
-| Project                                     | File name                         | Size (px)          | Format  | Status    | Notes                                                                                                                                                                                                                                                                |
-| ------------------------------------------- | --------------------------------- | ------------------ | ------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GB300 NVL72 Learning Series                 | `gb300-nvl72-learning-series.png` | 1440 × 900 (16:10) | PNG     | ✅ Done   | Taken from the public hub with Playwright (13 Dec 2026). Retake after the Hub 404 fix if the hub changes.                                                                                                                                                            |
-| NCA-AIIO Study Site                         | `nca-aiio-study-site.png`         | 1440 × 900 (16:10) | PNG     | ✅ Done   | Taken from the public hub with Playwright (13 Dec 2026).                                                                                                                                                                                                             |
-| English Olympiad Practice                   | `english-olympiad-practice.png`   | 1440 × 900 (16:10) | PNG/JPG | ⏳ Needed | A screen without the learner's name, e.g. a drill question or the Exam mode timer. Mobile screenshots work too: place them on a 1440 × 900 neutral background.                                                                                                       |
-| Spelling Bee Coach                          | `spelling-bee-coach.png`          | 1440 × 900 (16:10) | PNG/JPG | ⏳ Needed | E.g. the Study mode word screen. No login email or user names.                                                                                                                                                                                                       |
-| Hafalanku                                   | `hafalanku.png`                   | 1440 × 900 (16:10) | PNG/JPG | ⏳ Needed | E.g. a verse list or the murajaah blur-to-test view. No invited users' names.                                                                                                                                                                                        |
-| Spelling Bee Coach (video poster, optional) | `spelling-bee-coach-poster.jpg`   | 1920 × 1080 (16:9) | JPG     | Optional  | A self-hosted poster for the YouTube facade. Add `poster: ../../assets/projects/spelling-bee-coach-poster.jpg` under `video:`. Without it the site shows a typographic poster. Do not use the YouTube thumbnail URL: it would be a third-party request on page load. |
+| Project                                     | File name                         | Size (px)          | Format  | Status   | Notes                                                                                                                                                                                                                                                                |
+| ------------------------------------------- | --------------------------------- | ------------------ | ------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GB300 NVL72 Learning Series                 | `gb300-nvl72-learning-series.png` | 1440 × 900 (16:10) | PNG     | ✅ Done  | Taken from the public hub with Playwright (13 Dec 2026). Retake after the Hub 404 fix if the hub changes.                                                                                                                                                            |
+| NCA-AIIO Study Site                         | `nca-aiio-study-site.png`         | 1440 × 900 (16:10) | PNG     | ✅ Done  | Taken from the public hub with Playwright (13 Dec 2026).                                                                                                                                                                                                             |
+| English Olympiad Practice                   | `english-olympiad-practice.png`   | 1440 × 900 (16:10) | PNG/JPG | ✅ Done  | Home screen of the front end run locally with an empty browser (no learner data), 13 Dec 2026. The live app is behind Cloudflare Access. Replace with an in-app screen any time.                                                                                     |
+| Spelling Bee Coach                          | `spelling-bee-coach.png`          | 1440 × 900 (16:10) | PNG/JPG | ✅ Done  | Public sign-in page of the live app, 13 Dec 2026. Replace with an in-app screen (no login email or user names) any time.                                                                                                                                             |
+| Hafalanku                                   | `hafalanku.png`                   | 1440 × 900 (16:10) | PNG/JPG | ✅ Done  | Public sign-in page of the live app, 13 Dec 2026. Replace with an in-app screen (no invited users' names) any time.                                                                                                                                                  |
+| Spelling Bee Coach (video poster, optional) | `spelling-bee-coach-poster.jpg`   | 1920 × 1080 (16:9) | JPG     | Optional | A self-hosted poster for the YouTube facade. Add `poster: ../../assets/projects/spelling-bee-coach-poster.jpg` under `video:`. Without it the site shows a typographic poster. Do not use the YouTube thumbnail URL: it would be a third-party request on page load. |
 
 ## Logos
 
@@ -40,27 +40,30 @@ height, so wide wordmarks work; trim empty margins first. Certification badges a
 are (round), at least 240 × 240 px. Use the official logo/badge you are allowed to
 display (e.g. the certification badge from your PMI or Scrum.org account).
 
-| Logo                               | File                                           | Status    |
-| ---------------------------------- | ---------------------------------------------- | --------- |
-| IBM                                | `src/assets/logos/companies/ibm.png`           | ✅ Added  |
-| Telkomtelstra                      | `src/assets/logos/companies/telkomtelstra.png` | ✅ Added  |
-| AWS                                | `src/assets/logos/companies/aws.png`           | ✅ Added  |
-| SEEK                               | `src/assets/logos/companies/seek.png`          | ✅ Added  |
-| LKI (PT Lintas Kreasi Internusa)   | `src/assets/logos/companies/lki.png`           | ✅ Added  |
-| PMP                                | `src/assets/logos/certifications/pmp.png`      | ✅ Added  |
-| PSM I                              | `src/assets/logos/certifications/psm-1.png`    | ✅ Added  |
-| PSPO I                             | `src/assets/logos/certifications/pspo-1.png`   | ✅ Added  |
-| SPS                                | `src/assets/logos/certifications/sps.png`      | ✅ Added  |
-| ITS (Education)                    | `src/assets/logos/education/its.png`           | ⏳ Needed |
-| NCA-AIIO (after passing, optional) | `src/assets/logos/certifications/nca-aiio.svg` | Later     |
+| Logo                               | File                                           | Status   |
+| ---------------------------------- | ---------------------------------------------- | -------- |
+| IBM                                | `src/assets/logos/companies/ibm.png`           | ✅ Added |
+| Telkomtelstra                      | `src/assets/logos/companies/telkomtelstra.png` | ✅ Added |
+| AWS                                | `src/assets/logos/companies/aws.png`           | ✅ Added |
+| SEEK                               | `src/assets/logos/companies/seek.png`          | ✅ Added |
+| LKI (PT Lintas Kreasi Internusa)   | `src/assets/logos/companies/lki.png`           | ✅ Added |
+| PMP                                | `src/assets/logos/certifications/pmp.png`      | ✅ Added |
+| PSM I                              | `src/assets/logos/certifications/psm-1.png`    | ✅ Added |
+| PSPO I                             | `src/assets/logos/certifications/pspo-1.png`   | ✅ Added |
+| SPS                                | `src/assets/logos/certifications/sps.png`      | ✅ Added |
+| ITS (Education)                    | `src/assets/logos/education/its.png`           | ✅ Added |
+| NCA-AIIO (after passing, optional) | `src/assets/logos/certifications/nca-aiio.svg` | Later    |
 
 The current employer intentionally has no logo or name on the site.
 
-## Video explainers (placeholder)
+## Video explainers
 
-`src/content/projects/ai-video-explainers.md` shows a "Coming soon" card in the portfolio. To
-publish it, send or fill in: the title, a one-sentence description (max 140 characters), the
-YouTube video ID(s) or a link, and optionally a 1440 × 900 thumbnail `ai-video-explainers.png`.
+Two explainer videos are in the portfolio (`category: media`):
+`incident-vs-problem-management.md` (YouTube `XoXvcd3ajok`) and `earned-value-management.md`
+(YouTube `6nsMlsqCqfM`). The titles come from Amiril's message; the one-line descriptions are
+neutral placeholders. Replace `title`, `oneLiner` (max 140 characters) and `video.title` with the
+text from each YouTube page when available. Optional: a 1920 × 1080 poster per video
+(`video.poster`); without it the player shows a typographic poster.
 
 ## Videos (Phase 3)
 
