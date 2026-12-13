@@ -23,7 +23,7 @@ test.describe('privacy and media (FR-5, FR-13, §10)', () => {
       return route.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' });
     });
     await mockFeed(page);
-    await page.goto('/projects/spelling-bee-coach/');
+    await page.goto('/portfolio/spelling-bee-coach/');
     await page.waitForLoadState('networkidle');
     expect(yt).toEqual([]);
     const play = page.getByRole('button', { name: 'Play video: Spelling Bee Coach — how it works' });
@@ -37,7 +37,7 @@ test.describe('privacy and media (FR-5, FR-13, §10)', () => {
 
   test('projects without video show a neutral placeholder', async ({ page }) => {
     await mockFeed(page);
-    await page.goto('/projects/hafalanku/');
+    await page.goto('/portfolio/hafalanku/');
     await expect(page.getByText('Walkthrough video coming soon')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'What I learned' })).toHaveCount(0);
   });

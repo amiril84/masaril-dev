@@ -4,7 +4,7 @@ import { PAGES, PRIVATE_HOSTS, mockFeed } from './helpers';
 test.describe('content rules (FR-3, FR-8, FR-9, privacy)', () => {
   test.beforeEach(async ({ page }) => mockFeed(page));
 
-  for (const path of ['/', '/projects/']) {
+  for (const path of ['/', '/portfolio/']) {
     test(`${path} never links directly to a private app (FR-3)`, async ({ page, request }) => {
       await page.goto(path);
       const hrefs = await page
@@ -20,7 +20,7 @@ test.describe('content rules (FR-3, FR-8, FR-9, privacy)', () => {
 
   test('private case studies show no live link while showLiveLink is false', async ({ page }) => {
     for (const slug of ['english-olympiad-practice', 'spelling-bee-coach', 'hafalanku']) {
-      await page.goto(`/projects/${slug}/`);
+      await page.goto(`/portfolio/${slug}/`);
       const hrefs = await page
         .locator('a[href]')
         .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
@@ -46,11 +46,11 @@ test.describe('content rules (FR-3, FR-8, FR-9, privacy)', () => {
     await expect(
       page.locator('article', { hasText: 'GB300 NVL72 Learning Series' }).getByText(disclaimer),
     ).toBeVisible();
-    await page.goto('/projects/gb300-nvl72-learning-series/');
+    await page.goto('/portfolio/gb300-nvl72-learning-series/');
     await expect(page.getByText(disclaimer).first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Sources' })).toBeVisible();
     await expect(page.getByText('No internal, confidential or customer information was used.')).toBeVisible();
-    await page.goto('/projects/nca-aiio-study-site/');
+    await page.goto('/portfolio/nca-aiio-study-site/');
     await expect(
       page.getByText('Unofficial study material. Not affiliated with NVIDIA or Coursera.'),
     ).toBeVisible();
@@ -74,8 +74,29 @@ test.describe('content rules (FR-3, FR-8, FR-9, privacy)', () => {
     await ctx.close();
   });
 
-  test('the CV note is present and nothing is downloadable (FR-9)', async ({ page }) => {
+  test('contact lists the channels only, with no CV offer (FR-9)', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByText('Need my CV? Email me with the role or job description')).toBeVisible();
+    const contact = page.locator('#contact');
+    await expect(contact.getByRole('link', { name: /Email me/ })).toBeVisible();
+    await expect(contact).not.toContainText(/CV|Let's talk/);
+  });
+
+  test('the current role is shown without naming the employer', async ({ page }) => {
+    await page.goto('/');
+    const experience = page.locator('#experience');
+    await expect(experience.getByText('Principal Program Manager')).toBeVisible();
+    await expect(experience.getByRole('heading', { name: 'Current role' })).toBeVisible();
+    await expect(experience).not.toContainText(/Dell/i);
+    await expect(page.locator('#projects')).not.toContainText(/Dell/i);
+  });
+
+  test('only active certifications are listed', async ({ page }) => {
+    await page.goto('/');
+    const certs = page.locator('#certifications li');
+    await expect(certs).toHaveCount(4);
+    for (const name of ['PMP', 'PSM I', 'PSPO I', 'SPS']) {
+      await expect(page.locator('#certifications')).toContainText(name);
+    }
+    await expect(page.locator('#certifications')).not.toContainText(/NCA-AIIO|Fortinet|Qualys|CyberArk/);
   });
 });

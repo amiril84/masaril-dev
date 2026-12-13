@@ -33,19 +33,21 @@ Node 22.23.4 or newer is required (Astro 7).
 ```
 src/
 ├── content.config.ts        # zod schema for projects (the build fails if a required field is missing)
-├── content/projects/*.md    # one file per project (5 apps + 6 professional work cards)
+├── content/projects/*.md    # one file per project: portfolio items + professional project cards
 ├── assets/projects/         # screenshots, optimised to AVIF/WebP at build
+├── assets/logos/            # companies/<id>.svg and certifications/<id>.svg (optional)
 ├── data/
 │   ├── site.ts              # links, email, blog switch, analytics token
-│   ├── profile.ts           # headline, bio, section copy
+│   ├── profile.ts           # headline, bio, services, section copy
 │   ├── impact.ts            # 4 numbers in the impact strip
 │   ├── experience.ts        # timeline
-│   ├── skills.ts            # skills and certifications
+│   ├── companies.ts         # employers (current employer is never listed)
+│   ├── certifications.ts    # certifications (show: true/false)
 │   └── nav.ts               # header links
 ├── components/              # Astro components (no content text in them)
 ├── layouts/BaseLayout.astro # <head>, SEO, theme bootstrap, header/footer
 ├── lib/                     # pure helpers: link rules, feed parser, OG renderer
-└── pages/                   # /, /projects/, /projects/[slug]/, /404, /og/[slug].png
+└── pages/                   # /, /portfolio/, /portfolio/[slug]/, /404, /og/[slug].png
 scripts/                     # build-headers (CSP), lighthouse, generate-icons
 tests/                       # unit (Vitest) and e2e (Playwright)
 ```
@@ -54,23 +56,23 @@ tests/                       # unit (Vitest) and e2e (Playwright)
 
 ### Add a new project (one Markdown file)
 
-Create `src/content/projects/<slug>.md`. The card on the Home page, the card on `/projects/`, the
+Create `src/content/projects/<slug>.md`. The card on the Home page, the card on `/portfolio/`, the
 case study page, the sitemap entry and the OG image are all generated from it. No component
 changes are needed.
 
 ```yaml
 ---
 title: My New App
-slug: my-new-app # must match the file name; becomes /projects/my-new-app/
+slug: my-new-app # must match the file name; becomes /portfolio/my-new-app/
 oneLiner: One sentence, 140 characters at most.
-category: learning # ai-infra | learning | faith | professional
+category: learning # ai-infra | learning | faith | media | professional
 visibility: public # public | private
 status: live # live | in-progress | archived
 liveUrl: https://myapp.masaril.dev
 showLiveLink: true # private apps: keep false
 repoUrl: https://github.com/amiril84/my-new-app
 stack: [Cloudflare Workers, D1, React 19] # the first 4 show on the card
-order: 6 # display order (professional work uses 101+)
+order: 7 # display order (professional projects use 101+)
 featured: true # show on the Home page
 
 # Case study sections. Leave any of them out and that section is hidden.
@@ -89,12 +91,31 @@ learned: […, …] # "What I learned" (hidden while empty)
 ---
 ```
 
-A professional work card only needs `title`, `slug`, `oneLiner`, `category: professional`,
-`caseStudy: false`, `tags` and `order`.
+A professional project card only needs `title`, `slug`, `oneLiner`, `category: professional`,
+`caseStudy: false`, `company` (`ibm`, `telkomtelstra`, `aws`, `seek` or `lki`), `tags` and `order`.
+Cards are grouped by company on the Home page, most recent employer first. Quote values that
+contain a colon: `oneLiner: "Six data centers: 59 MW"`.
+
+A portfolio placeholder (shown as "Coming soon", no links) sets `comingSoon: true` and
+`caseStudy: false`. `ai-video-explainers.md` is one: fill in the real title, description and
+`video` (YouTube ID) or `liveUrl`, then set `comingSoon: false`.
+
+### Logos (companies and certifications)
+
+Put a square logo file in `src/assets/logos/companies/<id>.svg` (ids: `ibm`, `telkomtelstra`, `aws`,
+`seek`, `lki`) or `src/assets/logos/certifications/<id>.svg` (ids: `pmp`, `psm-1`, `pspo-1`, `sps`,
+`nca-aiio`). PNG and WebP work too. It replaces the monogram in the circle automatically, on a
+white disc in both themes. The current employer has no logo on purpose.
+
+### Edit the experience timeline or services
+
+`src/data/experience.ts` (oldest first, shown left to right) and `profile.services` in
+`src/data/profile.ts`.
 
 ### Show the NVIDIA NCA-AIIO certification (after passing)
 
-In `src/data/skills.ts`, change the NCA-AIIO entry from `show: false` to `show: true`.
+In `src/data/certifications.ts`, change the NCA-AIIO entry from `show: false` to `show: true`.
+With five or more certifications the section switches from two columns to three.
 
 ### Add a demo link to a private app
 
@@ -104,7 +125,7 @@ In the project's Markdown file add:
 demoUrl: https://demo.example.masaril.dev
 ```
 
-The case study then shows a **Try the demo** button. Cards on Home and `/projects/` never link to a
+The case study then shows a **Try the demo** button. Cards on Home and `/portfolio/` never link to a
 private app (FR-3). To also show the real app (labelled "Requires invitation") on the case study,
 set `showLiveLink: true`.
 
@@ -184,12 +205,12 @@ It checks that:
 
 - every page returns 200 with a unique title and description;
 - the header anchors work from any page, and the mobile menu traps focus and closes on Escape;
-- no private-app link appears on Home or `/projects/` (FR-3);
+- no private-app link appears on Home or `/portfolio/` (FR-3);
 - the Writing section falls back cleanly when the feed fails, times out or is malformed (FR-7);
 - dark mode applies before first paint;
 - the CSP and other headers are served;
 - no third-party request is made on load;
-- the video facade, the `/projects/` filter and the 404 page work;
+- the video facade, the `/portfolio/` filter, the `/projects/` → `/portfolio/` redirects and the 404 page work;
 - there is no horizontal scroll from 360 to 1440 px.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs lint, types, unit tests, Playwright and Lighthouse

@@ -32,6 +32,34 @@ first.
 | Hafalanku                                   | `hafalanku.png`                   | 1440 × 900 (16:10) | PNG/JPG | ⏳ Needed | E.g. a verse list or the murajaah blur-to-test view. No invited users' names.                                                                                                                                                                                        |
 | Spelling Bee Coach (video poster, optional) | `spelling-bee-coach-poster.jpg`   | 1920 × 1080 (16:9) | JPG     | Optional  | A self-hosted poster for the YouTube facade. Add `poster: ../../assets/projects/spelling-bee-coach-poster.jpg` under `video:`. Without it the site shows a typographic poster. Do not use the YouTube thumbnail URL: it would be a third-party request on page load. |
 
+## Logos
+
+Circular slots show a monogram (IBM, TT, AWS, PMP…) until a file is added. Drop the file in with
+the exact name below; no code change needed. Square SVG is best; PNG or WebP at least 256 × 256 px
+with a transparent or white background also works. Use the official logo/badge you are allowed to
+display (e.g. the certification badge from your PMI or Scrum.org account).
+
+| Logo                               | File                                           | Status    |
+| ---------------------------------- | ---------------------------------------------- | --------- |
+| IBM                                | `src/assets/logos/companies/ibm.svg`           | ⏳ Needed |
+| Telkomtelstra                      | `src/assets/logos/companies/telkomtelstra.svg` | ⏳ Needed |
+| AWS                                | `src/assets/logos/companies/aws.svg`           | ⏳ Needed |
+| SEEK                               | `src/assets/logos/companies/seek.svg`          | ⏳ Needed |
+| LKI (PT Lintas Kreasi Internusa)   | `src/assets/logos/companies/lki.svg`           | ⏳ Needed |
+| PMP                                | `src/assets/logos/certifications/pmp.svg`      | ⏳ Needed |
+| PSM I                              | `src/assets/logos/certifications/psm-1.svg`    | ⏳ Needed |
+| PSPO I                             | `src/assets/logos/certifications/pspo-1.svg`   | ⏳ Needed |
+| SPS                                | `src/assets/logos/certifications/sps.svg`      | ⏳ Needed |
+| NCA-AIIO (after passing, optional) | `src/assets/logos/certifications/nca-aiio.svg` | Later     |
+
+The current employer intentionally has no logo or name on the site.
+
+## Video explainers (placeholder)
+
+`src/content/projects/ai-video-explainers.md` shows a "Coming soon" card in the portfolio. To
+publish it, send or fill in: the title, a one-sentence description (max 140 characters), the
+YouTube video ID(s) or a link, and optionally a 1440 × 900 thumbnail `ai-video-explainers.png`.
+
 ## Videos (Phase 3)
 
 | Project                                      | What to provide                                                           | Where it goes                                                                        |

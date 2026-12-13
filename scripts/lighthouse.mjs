@@ -10,7 +10,12 @@ import lighthouse from 'lighthouse';
 import * as chromeLauncher from 'chrome-launcher';
 
 const PORT = 8789;
-const PAGES = ['/', '/projects/', '/projects/gb300-nvl72-learning-series/', '/projects/spelling-bee-coach/'];
+const PAGES = [
+  '/',
+  '/portfolio/',
+  '/portfolio/gb300-nvl72-learning-series/',
+  '/portfolio/spelling-bee-coach/',
+];
 const MIN = 95;
 
 let server;

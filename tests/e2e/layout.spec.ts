@@ -22,7 +22,7 @@ test.describe('responsive layout (§10)', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1, name: 'Amiril Muslimin' })).toBeInViewport();
     await expect(
-      page.getByText('Senior Technical Program Manager · AI Infrastructure').first(),
+      page.getByText('Principal Program Manager · AI Infrastructure').first(),
     ).toBeInViewport();
     await expect(page.getByText('USD 90M', { exact: true })).toBeInViewport();
     await expect(page.getByText('in Year 1 for a platform launched across 4 countries')).toBeInViewport();

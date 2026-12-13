@@ -36,7 +36,7 @@ test.describe('dark mode (FR-10)', () => {
     const page = await ctx.newPage();
     await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
     await themeAtFirstBody(page);
-    await page.goto('/projects/');
+    await page.goto('/portfolio/');
     expect(await page.evaluate(() => (window as unknown as { __themeAtBody?: string }).__themeAtBody)).toBe(
       'dark',
     );

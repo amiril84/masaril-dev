@@ -1,19 +1,28 @@
 import { expect, test } from '@playwright/test';
 import { mockFeed } from './helpers';
 
-const sections = ['about', 'projects', 'experience', 'writing', 'contact'];
+const sections = [
+  'about',
+  'services',
+  'projects',
+  'portfolio',
+  'experience',
+  'certifications',
+  'writing',
+  'contact',
+];
 
 test.describe('navigation anchors (FR-1)', () => {
   test.beforeEach(async ({ page }) => mockFeed(page));
 
   test('all section ids exist on home', async ({ page }) => {
     await page.goto('/');
-    for (const id of ['top', ...sections, 'work', 'skills']) {
+    for (const id of ['top', ...sections]) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
   });
 
-  for (const from of ['/', '/projects/', '/projects/hafalanku/']) {
+  for (const from of ['/', '/portfolio/', '/portfolio/hafalanku/']) {
     test(`header links reach every section from ${from}`, async ({ page, isMobile }) => {
       for (const id of sections) {
         await page.goto(from);

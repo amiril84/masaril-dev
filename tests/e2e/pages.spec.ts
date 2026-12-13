@@ -47,12 +47,27 @@ test.describe('pages (FR-1, FR-12, §10 SEO)', () => {
     expect(ld.sameAs).toEqual(['https://www.linkedin.com/in/amirilm/', 'https://github.com/amiril84']);
   });
 
-  test('unknown URLs get the styled 404 page with links home and to projects', async ({ page }) => {
+  test('unknown URLs get the styled 404 page with links home and to the portfolio', async ({ page }) => {
     const res = await page.goto('/this-does-not-exist/');
     expect(res?.status()).toBe(404);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText("This page doesn't exist.");
     await expect(page.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/');
-    await expect(page.getByRole('link', { name: 'Browse projects' })).toHaveAttribute('href', '/projects/');
+    await expect(page.getByRole('link', { name: 'Browse the portfolio' })).toHaveAttribute(
+      'href',
+      '/portfolio/',
+    );
+  });
+
+  test('old /projects/ URLs redirect permanently to /portfolio/', async ({ request }) => {
+    for (const [from, to] of [
+      ['/projects', '/portfolio/'],
+      ['/projects/', '/portfolio/'],
+      ['/projects/hafalanku/', '/portfolio/hafalanku/'],
+    ]) {
+      const res = await request.get(from!, { maxRedirects: 0 });
+      expect(res.status(), from).toBe(301);
+      expect(new URL(res.headers()['location']!, 'http://x').pathname, from).toBe(to);
+    }
   });
 
   test('sitemap, robots and security headers are served', async ({ request }) => {
