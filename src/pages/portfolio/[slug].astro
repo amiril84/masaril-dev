@@ -47,30 +47,18 @@ const statusText =
       ? 'In progress.'
       : 'Archived.');
 
-const isMedia = p.category === 'media';
-const ld =
-  isMedia && p.video
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'VideoObject',
-        name: p.title,
-        description: p.oneLiner,
-        url: new URL(path, site.url).href,
-        embedUrl: `https://www.youtube-nocookie.com/embed/${p.video.id}`,
-        author: { '@type': 'Person', name: profile.name, url: `${site.url}/` },
-      }
-    : {
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: p.title,
-        description: p.oneLiner,
-        url: new URL(path, site.url).href,
-        applicationCategory: 'WebApplication',
-        operatingSystem: 'Web browser',
-        ...(p.year ? { dateCreated: String(p.year) } : {}),
-        author: { '@type': 'Person', name: profile.name, url: `${site.url}/` },
-        keywords: p.stack.join(', '),
-      };
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: p.title,
+  description: p.oneLiner,
+  url: new URL(path, site.url).href,
+  applicationCategory: 'WebApplication',
+  operatingSystem: 'Web browser',
+  ...(p.year ? { dateCreated: String(p.year) } : {}),
+  author: { '@type': 'Person', name: profile.name, url: `${site.url}/` },
+  keywords: p.stack.join(', '),
+};
 
 const sections = [
   { id: 'problem', title: 'The problem', show: Boolean(p.problem) },
@@ -79,7 +67,7 @@ const sections = [
   { id: 'how', title: 'How it works', show: Boolean(p.architecture) },
   { id: 'highlights', title: 'Engineering highlights', show: p.highlights.length > 0 },
   { id: 'learned', title: 'What I learned', show: p.learned.length > 0 },
-  { id: 'status', title: "Status & what's next", show: !isMedia },
+  { id: 'status', title: "Status & what's next", show: true },
   { id: 'sources', title: 'Sources', show: Boolean(p.sources) },
   { id: 'links', title: 'Links', show: links.length > 0 },
 ].filter((s) => s.show);
@@ -87,11 +75,11 @@ const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).p
 ---
 
 <BaseLayout
-  title={`${p.title} · ${isMedia ? 'Video' : 'Case study'} · ${profile.name}`}
+  title={`${p.title} · Case study · ${profile.name}`}
   description={p.seoDescription ?? p.oneLiner}
   path={path}
   ogImage={`/og/${p.slug}.png`}
-  ogImageAlt={`${p.title} — ${isMedia ? 'video' : 'case study'}`}
+  ogImageAlt={`${p.title} — case study`}
   ogType="article"
   jsonLd={ld}
 >
@@ -145,12 +133,7 @@ const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).p
     <!-- (2) Video / screenshot -->
     <div class="mt-10 max-w-[60rem] sm:mt-14">
       {p.video ? (
-        <VideoFacade
-          id={p.video.id}
-          title={p.video.title}
-          poster={p.video.poster}
-          label={isMedia ? 'Video' : 'Walkthrough'}
-        />
+        <VideoFacade id={p.video.id} title={p.video.title} poster={p.video.poster} />
       ) : p.thumbnail ? (
         <div class="overflow-hidden rounded-lg border border-rule">
           <Thumbnail
@@ -168,151 +151,147 @@ const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).p
       )}
     </div>
 
-    {sections.length > 0 && (
-      <div class="mt-14 grid gap-14 sm:mt-20 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12">
-        <nav aria-label="On this page" class="hidden lg:block">
-          <ol class="sticky top-24 flex flex-col gap-2 text-[0.875rem]">
-            {sections.map((s) => (
-              <li>
-                <a href={`#${s.id}`} class="flex gap-2 text-muted no-underline hover:text-ink">
-                  <span class="font-mono text-[0.75rem] leading-6">{num(s.id)}</span>
-                  {s.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+    <div class="mt-14 grid gap-14 sm:mt-20 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12">
+      <nav aria-label="On this page" class="hidden lg:block">
+        <ol class="sticky top-24 flex flex-col gap-2 text-[0.875rem]">
+          {sections.map((s) => (
+            <li>
+              <a href={`#${s.id}`} class="flex gap-2 text-muted no-underline hover:text-ink">
+                <span class="font-mono text-[0.75rem] leading-6">{num(s.id)}</span>
+                {s.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
 
-        <div class="cs-body flex max-w-[44rem] flex-col gap-14">
-          {p.problem && (
-            <section aria-labelledby="problem">
-              <p class="section-label" aria-hidden="true">
-                {num('problem')}
-              </p>
-              <h2 id="problem">The problem</h2>
-              <p>{p.problem}</p>
-            </section>
-          )}
-          {p.audience && (
-            <section aria-labelledby="audience">
-              <p class="section-label" aria-hidden="true">
-                {num('audience')}
-              </p>
-              <h2 id="audience">Who it's for</h2>
-              <p>{p.audience}</p>
-            </section>
-          )}
-          {(p.features.length > 0 || hasBody) && (
-            <section aria-labelledby="built">
-              <p class="section-label" aria-hidden="true">
-                {num('built')}
-              </p>
-              <h2 id="built">What I built</h2>
-              {hasBody && (
-                <div class="prose-body">
-                  <Content />
-                </div>
-              )}
-              {p.features.length > 0 && (
-                <ul class="dash-list">
-                  {p.features.map((f) => (
-                    <li>{f}</li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          )}
-          {p.architecture && (
-            <section aria-labelledby="how">
-              <p class="section-label" aria-hidden="true">
-                {num('how')}
-              </p>
-              <h2 id="how">How it works</h2>
-              <ArchitectureDiagram architecture={p.architecture} />
-            </section>
-          )}
-          {p.highlights.length > 0 && (
-            <section aria-labelledby="highlights">
-              <p class="section-label" aria-hidden="true">
-                {num('highlights')}
-              </p>
-              <h2 id="highlights">Engineering highlights</h2>
+      <div class="cs-body flex max-w-[44rem] flex-col gap-14">
+        {p.problem && (
+          <section aria-labelledby="problem">
+            <p class="section-label" aria-hidden="true">
+              {num('problem')}
+            </p>
+            <h2 id="problem">The problem</h2>
+            <p>{p.problem}</p>
+          </section>
+        )}
+        {p.audience && (
+          <section aria-labelledby="audience">
+            <p class="section-label" aria-hidden="true">
+              {num('audience')}
+            </p>
+            <h2 id="audience">Who it's for</h2>
+            <p>{p.audience}</p>
+          </section>
+        )}
+        {(p.features.length > 0 || hasBody) && (
+          <section aria-labelledby="built">
+            <p class="section-label" aria-hidden="true">
+              {num('built')}
+            </p>
+            <h2 id="built">What I built</h2>
+            {hasBody && (
+              <div class="prose-body">
+                <Content />
+              </div>
+            )}
+            {p.features.length > 0 && (
               <ul class="dash-list">
-                {p.highlights.map((h) => (
-                  <li>{h}</li>
+                {p.features.map((f) => (
+                  <li>{f}</li>
                 ))}
               </ul>
-            </section>
-          )}
-          {p.learned.length > 0 && (
-            <section aria-labelledby="learned">
-              <p class="section-label" aria-hidden="true">
-                {num('learned')}
-              </p>
-              <h2 id="learned">What I learned</h2>
+            )}
+          </section>
+        )}
+        {p.architecture && (
+          <section aria-labelledby="how">
+            <p class="section-label" aria-hidden="true">
+              {num('how')}
+            </p>
+            <h2 id="how">How it works</h2>
+            <ArchitectureDiagram architecture={p.architecture} />
+          </section>
+        )}
+        {p.highlights.length > 0 && (
+          <section aria-labelledby="highlights">
+            <p class="section-label" aria-hidden="true">
+              {num('highlights')}
+            </p>
+            <h2 id="highlights">Engineering highlights</h2>
+            <ul class="dash-list">
+              {p.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {p.learned.length > 0 && (
+          <section aria-labelledby="learned">
+            <p class="section-label" aria-hidden="true">
+              {num('learned')}
+            </p>
+            <h2 id="learned">What I learned</h2>
+            <ul class="dash-list">
+              {p.learned.map((l) => (
+                <li>{l}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <section aria-labelledby="status">
+          <p class="section-label" aria-hidden="true">
+            {num('status')}
+          </p>
+          <h2 id="status">Status &amp; what's next</h2>
+          <p>{statusText}</p>
+          {p.next && <p>{p.next}</p>}
+        </section>
+        {p.sources && (
+          <section aria-labelledby="sources">
+            <p class="section-label" aria-hidden="true">
+              {num('sources')}
+            </p>
+            <h2 id="sources">Sources</h2>
+            <p>{p.sources.statement}</p>
+            {p.sources.documents.length > 0 && (
               <ul class="dash-list">
-                {p.learned.map((l) => (
-                  <li>{l}</li>
+                {p.sources.documents.map((d) => (
+                  <li>{d}</li>
                 ))}
               </ul>
-            </section>
-          )}
-          {!isMedia && (
-            <section aria-labelledby="status">
-              <p class="section-label" aria-hidden="true">
-                {num('status')}
-              </p>
-              <h2 id="status">Status &amp; what's next</h2>
-              <p>{statusText}</p>
-              {p.next && <p>{p.next}</p>}
-            </section>
-          )}
-          {p.sources && (
-            <section aria-labelledby="sources">
-              <p class="section-label" aria-hidden="true">
-                {num('sources')}
-              </p>
-              <h2 id="sources">Sources</h2>
-              <p>{p.sources.statement}</p>
-              {p.sources.documents.length > 0 && (
-                <ul class="dash-list">
-                  {p.sources.documents.map((d) => (
-                    <li>{d}</li>
-                  ))}
-                </ul>
-              )}
-              {p.disclaimer && <Disclaimer text={p.disclaimer} class="mt-2" />}
-            </section>
-          )}
-          {links.length > 0 && (
-            <section aria-labelledby="links">
-              <p class="section-label" aria-hidden="true">
-                {num('links')}
-              </p>
-              <h2 id="links">Links</h2>
-              <ul class="flex flex-col gap-3">
-                {links.map((l) => (
-                  <li class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <a
-                      href={l.href}
-                      class={l.kind === 'repo' ? 'link' : 'btn btn-secondary'}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {l.label} <span aria-hidden="true">↗</span>
-                    </a>
-                    <span class="font-mono text-[0.8125rem] text-muted">
-                      {displayHost(l.href)}
-                      {l.note && <> · {l.note}</>}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </div>
+            )}
+            {p.disclaimer && <Disclaimer text={p.disclaimer} class="mt-2" />}
+          </section>
+        )}
+        {links.length > 0 && (
+          <section aria-labelledby="links">
+            <p class="section-label" aria-hidden="true">
+              {num('links')}
+            </p>
+            <h2 id="links">Links</h2>
+            <ul class="flex flex-col gap-3">
+              {links.map((l) => (
+                <li class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <a
+                    href={l.href}
+                    class={l.kind === 'repo' ? 'link' : 'btn btn-secondary'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {l.label} <span aria-hidden="true">↗</span>
+                  </a>
+                  <span class="font-mono text-[0.8125rem] text-muted">
+                    {displayHost(l.href)}
+                    {l.note && <> · {l.note}</>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
-    )}
+    </div>
 
     <!-- (11) Prev / next -->
     <nav aria-label="More projects" class="mt-20 grid gap-4 border-t border-rule pt-8 sm:grid-cols-2">

@@ -1,14 +1,15 @@
 import { expect, test } from '@playwright/test';
 import { mockFeed } from './helpers';
 
+// Same order as the header nav and the sections on the home page.
 const sections = [
   'about',
-  'services',
-  'projects',
-  'portfolio',
   'experience',
   'certifications',
+  'projects',
+  'portfolio',
   'writing',
+  'services',
   'contact',
 ];
 
@@ -20,6 +21,16 @@ test.describe('navigation anchors (FR-1)', () => {
     for (const id of ['top', ...sections]) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
+  });
+
+  test('sections and the header nav follow the same order', async ({ page }) => {
+    await page.goto('/');
+    const ids = await page.locator('main section[id]').evaluateAll((els) => els.map((e) => e.id));
+    expect(ids.filter((id) => sections.includes(id))).toEqual(sections);
+    const hrefs = await page
+      .locator('nav[aria-label="Primary"] a')
+      .evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+    expect(hrefs.filter((h) => h?.startsWith('/#'))).toEqual(sections.map((id) => `/#${id}`));
   });
 
   for (const from of ['/', '/portfolio/', '/portfolio/hafalanku/']) {

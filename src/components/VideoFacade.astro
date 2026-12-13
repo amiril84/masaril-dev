@@ -12,10 +12,8 @@ interface Props {
   id: string;
   title: string;
   poster?: ImageMetadata | undefined;
-  /** Small label on the typographic poster. */
-  label?: string;
 }
-const { id, title, poster, label = 'Walkthrough' } = Astro.props;
+const { id, title, poster } = Astro.props;
 const watchUrl = `https://www.youtube.com/watch?v=${id}`;
 ---
 
@@ -47,7 +45,7 @@ const watchUrl = `https://www.youtube.com/watch?v=${id}`;
           class="poster absolute inset-0 flex flex-col justify-between p-5 text-left sm:p-8"
           aria-hidden="true"
         >
-          <span class="section-label">{label}</span>
+          <span class="section-label">Walkthrough</span>
           <span class="max-w-[70%] font-serif text-[clamp(1.5rem,1rem+2.5vw,2.75rem)] leading-tight">
             {title}
           </span>
