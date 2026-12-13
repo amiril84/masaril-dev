@@ -17,7 +17,8 @@ const appLink = cardAppLink(p);
 const Heading = headingLevel;
 const titleId = `card-${p.slug}`;
 const isVideo = p.category === 'media' && Boolean(p.video);
-// Video cards open a pop-up player (VideoModal) on this page; without JS they go to YouTube.
+// Video cards: the thumbnail (with its play mark) opens a pop-up player (VideoModal) on this
+// page; without JS it goes to YouTube.
 const watchUrl = p.video ? `https://www.youtube.com/watch?v=${p.video.id}` : undefined;
 const videoAttrs =
   isVideo && p.video
@@ -38,7 +39,7 @@ const videoAttrs =
   data-category={p.category}
 >
   {videoAttrs ? (
-    <a {...videoAttrs} class="group/thumb block" tabindex="-1" aria-hidden="true">
+    <a {...videoAttrs} class="group/thumb thumb-link block" aria-label={`Watch video: ${p.title}`}>
       <Thumbnail title={p.title} image={p.thumbnail} alt={p.thumbnailAlt} video />
     </a>
   ) : (
@@ -73,28 +74,32 @@ const videoAttrs =
         ))}
       </ul>
     )}
-    <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-[0.9375rem]">
-      {videoAttrs && (
-        <a {...videoAttrs} class="link font-medium" aria-label={`Watch video: ${p.title}`}>
-          Watch video <span aria-hidden="true">→</span>
-        </a>
-      )}
-      {href && (
-        <a href={href} class="link font-medium" aria-label={`Read case study: ${p.title}`}>
-          Read case study <span aria-hidden="true">→</span>
-        </a>
-      )}
-      {appLink && (
-        <a
-          href={appLink.href}
-          class="link"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open ${p.title} (opens in a new tab)`}
-        >
-          {appLink.label} <span aria-hidden="true">↗</span>
-        </a>
-      )}
-    </div>
+    {(href || appLink) && (
+      <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-[0.9375rem]">
+        {href && (
+          <a href={href} class="link font-medium" aria-label={`Read case study: ${p.title}`}>
+            Read case study <span aria-hidden="true">→</span>
+          </a>
+        )}
+        {appLink && (
+          <a
+            href={appLink.href}
+            class="link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${p.title} (opens in a new tab)`}
+          >
+            {appLink.label} <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+    )}
   </div>
 </article>
+
+<style>
+  .thumb-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+</style>

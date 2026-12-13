@@ -53,6 +53,8 @@ test.describe('privacy and media (FR-5, FR-13, §10)', () => {
     await expect(card.locator('img[alt*="Earned Value Management compares"]')).toBeVisible();
     expect(yt).toEqual([]);
 
+    // The thumbnail with its play mark is the only "watch" control on the card.
+    await expect(card.getByText('Watch video')).toHaveCount(0);
     const watch = card.getByRole('link', { name: 'Watch video: Earned Value Management' });
     await expect(watch).toHaveAttribute('href', 'https://www.youtube.com/watch?v=6nsMlsqCqfM');
     await watch.click();
@@ -67,10 +69,10 @@ test.describe('privacy and media (FR-5, FR-13, §10)', () => {
     await expect(dialog).toBeHidden();
     await expect(page.locator('dialog iframe')).toHaveCount(0);
 
-    // The thumbnail opens the same pop-up; the close button closes it.
+    // The other card works the same; the close button closes it.
     await page
       .getByRole('article', { name: 'Incident vs Problem Management' })
-      .locator('a[data-video-open][aria-hidden="true"]')
+      .getByRole('link', { name: 'Watch video: Incident vs Problem Management' })
       .click();
     const dialog2 = page.getByRole('dialog', { name: 'Incident vs Problem Management' });
     await expect(dialog2.locator('iframe')).toHaveAttribute('src', /embed\/XoXvcd3ajok/);

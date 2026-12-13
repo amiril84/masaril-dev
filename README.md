@@ -101,7 +101,7 @@ A portfolio placeholder (shown as "Coming soon", no links) sets `comingSoon: tru
 
 **Video explainers** (`category: media`, e.g. `earned-value-management.md`): `visibility: public`,
 `caseStudy: false`, a `video` block with the YouTube ID, a `thumbnail` (a frame from the video) and
-the tools used as `stack`. There is no separate page: the thumbnail and "Watch video" open a
+the tools used as `stack`. There is no separate page: the thumbnail (with its play mark) opens a
 pop-up player on the same page (`VideoModal.astro`); nothing loads from YouTube before that
 click, and without JavaScript the links open the video on YouTube. To add one, copy an existing
 file and change the title, slug, oneLiner, `video`, `thumbnail`, `stack` and `order`.
