@@ -30,11 +30,11 @@ const h = (type: string, style: Record<string, unknown>, children?: unknown): No
   props: { style, children },
 });
 
-export interface OgInput {
+export type OgInput = {
   eyebrow: string;
   title: string;
   subtitle?: string;
-}
+};
 
 const C = { bg: '#FAF8F4', ink: '#1A1A1A', muted: '#6B6760', rule: '#E4DFD6', accent: '#1F5C4A' };
 
