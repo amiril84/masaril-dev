@@ -1,7 +1,7 @@
 ---
-title: "Data center consolidation at Bank Mandiri Group"
+title: 'Data center consolidation at Bank Mandiri Group'
 slug: dc-consolidation-bank-mandiri
-oneLiner: "Data center consolidation covering 7 disaster-recovery centers, cutting recovery time (RTO) from 12 hours to 1 hour."
+oneLiner: 'Data center consolidation covering 7 disaster-recovery centers, cutting recovery time (RTO) from 12 hours to 1 hour.'
 category: professional
 caseStudy: false
 company: ibm

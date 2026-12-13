@@ -1,20 +1,24 @@
 ---
 /**
- * Circular logo. Uses src/assets/logos/<kind>/<id>.(svg|png|webp|jpg) when that file exists;
+ * Logo slot. Uses src/assets/logos/<kind>/<id>.(svg|png|webp|jpg) when that file exists;
  * otherwise a neutral monogram. Always decorative: the name is printed next to it as text.
+ *
+ * - certifications: round badge (badge files are already round, so they are shown as they are).
+ * - companies: white rounded tile with a fixed height, so wide wordmarks stay legible.
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
   kind: 'companies' | 'certifications';
-  /** null = intentionally unnamed (current employer): an empty dashed circle. */
+  /** null = intentionally unnamed (current employer): an empty dashed slot. */
   id: string | null;
   monogram?: string;
-  size?: 'sm' | 'lg';
+  /** Logo file has its own background colour: let it fill the tile edge to edge. */
+  fill?: boolean;
   class?: string;
 }
-const { kind, id, monogram = '', size = 'sm', class: className } = Astro.props;
+const { kind, id, monogram = '', fill = false, class: className } = Astro.props;
 
 const files = import.meta.glob<ImageMetadata>('../assets/logos/**/*.{svg,png,webp,jpg}', {
   eager: true,
@@ -23,15 +27,27 @@ const files = import.meta.glob<ImageMetadata>('../assets/logos/**/*.{svg,png,web
 const file = id
   ? Object.entries(files).find(([path]) => path.replace(/\.[a-z]+$/, '').endsWith(`/${kind}/${id}`))?.[1]
   : undefined;
+const shape = kind === 'certifications' ? 'badge' : 'tile';
 const lengthClass = monogram.length >= 4 ? 'mono-long' : monogram.length === 3 ? 'mono-3' : 'mono-short';
 ---
 
 <span
-  class:list={['logo-mark', `logo-${size}`, file && 'has-file', !id && 'is-empty', className]}
+  class:list={[
+    'logo-mark',
+    shape,
+    file ? 'has-file' : 'is-mono',
+    file && fill && 'is-fill',
+    !id && 'is-empty',
+    className,
+  ]}
   aria-hidden="true"
 >
   {file ? (
-    <Image src={file} alt="" width={size === 'lg' ? 192 : 96} class="logo-img" />
+    shape === 'badge' ? (
+      <Image src={file} alt="" width={240} class="badge-img" />
+    ) : (
+      <Image src={file} alt="" height={96} class="tile-img" />
+    )
   ) : (
     id && <span class:list={['logo-mono', lengthClass]}>{monogram}</span>
   )}
@@ -44,35 +60,64 @@ const lengthClass = monogram.length >= 4 ? 'mono-long' : monogram.length === 3 ?
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border-radius: 999px;
-    border: 1px solid var(--rule-strong);
-    background: var(--surface);
     color: var(--ink);
   }
-  .logo-sm {
-    width: 2.75rem;
-    height: 2.75rem;
-    font-size: 2.75rem;
+
+  /* Certification badge: 7.5rem round. */
+  .badge {
+    width: 7.5rem;
+    height: 7.5rem;
+    font-size: 7.5rem;
+    border-radius: 999px;
   }
-  .logo-lg {
-    width: 6rem;
-    height: 6rem;
-    font-size: 6rem;
+  .badge.is-mono {
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
   }
-  /* Official logos are designed for a light background: keep a white disc in both themes. */
-  .has-file {
-    background: #fff;
-    padding: 16%;
-  }
-  .logo-img {
+  .badge-img {
     width: 100%;
     height: 100%;
     object-fit: contain;
   }
+
+  /* Company tile: fixed height, width follows the logo (capped). White in both themes. */
+  .tile {
+    height: 3rem;
+    min-width: 3rem;
+    max-width: 8.5rem;
+    font-size: 3rem;
+    border-radius: 0.625rem;
+    border: 1px solid var(--rule-strong);
+  }
+  .tile.has-file {
+    background: #fff;
+    padding: 0.4rem 0.6rem;
+  }
+  .tile.is-fill {
+    width: 3rem;
+    padding: 0;
+    border-color: transparent;
+  }
+  .tile-img {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .is-fill .tile-img {
+    width: 100%;
+    object-fit: cover;
+  }
+  .tile.is-mono {
+    width: 3rem;
+    background: var(--surface);
+  }
   .is-empty {
+    width: 3rem;
     border-style: dashed;
     background: transparent;
   }
+
   .logo-mono {
     font-family: var(--font-serif);
     font-weight: 500;

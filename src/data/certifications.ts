@@ -9,10 +9,8 @@ export interface Certification {
   /** Text shown in the circle until a logo file is added. */
   monogram: string;
   issuer: string;
-  /** What the certification covers. */
-  about: string;
-  /** What holding it shows. */
-  proves: string;
+  /** What the certification covers and what holding it shows (issuer's wording where given). */
+  description: string;
   /** Set to false to keep an entry ready but hidden (e.g. before passing the exam). */
   show: boolean;
 }
@@ -24,10 +22,8 @@ export const certifications: Certification[] = [
     short: 'PMP',
     monogram: 'PMP',
     issuer: 'Project Management Institute (PMI)',
-    about:
-      'Covers the whole project life cycle (people, process and business environment) across predictive, agile and hybrid approaches.',
-    proves:
-      'Shows verified experience leading projects, plus a passed exam on global project-management standards.',
+    description:
+      'This individual has demonstrated extensive knowledge and experience in mastery of project management concepts, tasks, and techniques that are applicable across virtually any industry and methodology.',
     show: true,
   },
   {
@@ -36,8 +32,8 @@ export const certifications: Certification[] = [
     short: 'PSM I',
     monogram: 'PSM',
     issuer: 'Scrum.org',
-    about: 'Covers the Scrum framework, its values and the Scrum Master accountability.',
-    proves: 'Shows a tested understanding of Scrum and how to apply it with real teams.',
+    description:
+      'This individual has demonstrated a fundamental level of Scrum mastery, including the concepts of applying Scrum, and proven an understanding of Scrum as described in the Scrum Guide.',
     show: true,
   },
   {
@@ -46,8 +42,8 @@ export const certifications: Certification[] = [
     short: 'PSPO I',
     monogram: 'PSPO',
     issuer: 'Scrum.org',
-    about: 'Covers product value, Product Backlog management and the Product Owner accountability.',
-    proves: 'Shows a tested understanding of how to maximise the value a product and its team deliver.',
+    description:
+      'This individual has demonstrated a fundamental level of Professional Scrum Product Ownership, proving an intermediate understanding of the Scrum framework and how to apply it to maximize the value delivered with a product.',
     show: true,
   },
   {
@@ -56,9 +52,8 @@ export const certifications: Certification[] = [
     short: 'SPS',
     monogram: 'SPS',
     issuer: 'Scrum.org',
-    about:
-      'Covers scaling Scrum with the Nexus framework: several teams building one product, with cross-team dependencies and integration.',
-    proves: 'Shows a tested understanding of how to scale Scrum across multiple teams.',
+    description:
+      'This individual has demonstrated an advanced level of understanding of Scaled Professional Scrum, including how to manage and participate in scaled product delivery using the Nexus framework and apply the agile practices to multiple Scrum Teams working together.',
     show: true,
   },
   {
@@ -67,9 +62,8 @@ export const certifications: Certification[] = [
     short: 'NCA-AIIO',
     monogram: 'NCA',
     issuer: 'NVIDIA',
-    about:
-      'Covers the foundations of AI infrastructure and operations: GPU compute, networking, storage and data center operations for AI.',
-    proves: 'Shows foundational knowledge of how AI infrastructure is built and run.',
+    description:
+      'Covers the foundations of AI infrastructure and operations: GPU compute, networking, storage and data center operations for AI. Shows foundational knowledge of how AI infrastructure is built and run.',
     show: false,
   },
 ];

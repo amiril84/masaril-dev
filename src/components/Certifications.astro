@@ -16,13 +16,12 @@ const wide = certs.length > 4;
   <ul class:list={['certs', wide && 'certs-wide']} data-reveal>
     {certs.map((c) => (
       <li class="cert">
-        <LogoMark kind="certifications" id={c.id} monogram={c.monogram} size="lg" />
+        <LogoMark kind="certifications" id={c.id} monogram={c.monogram} />
         <h3 class="mt-5 text-[1.25rem] leading-snug">{c.name}</h3>
         <p class="mt-1 font-mono text-[0.75rem] text-muted">
           {c.short} · {c.issuer}
         </p>
-        <p class="mt-3 text-[0.9375rem] leading-relaxed">{c.about}</p>
-        <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{c.proves}</p>
+        <p class="mt-3 text-[0.9375rem] leading-relaxed text-muted">{c.description}</p>
       </li>
     ))}
   </ul>

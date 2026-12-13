@@ -1,7 +1,7 @@
 ---
-title: "Enterprise product portfolio"
+title: 'Enterprise product portfolio'
 slug: enterprise-product-portfolio
-oneLiner: "A portfolio of 12 enterprise products worth USD 6M a year."
+oneLiner: 'A portfolio of 12 enterprise products worth USD 6M a year.'
 category: professional
 caseStudy: false
 company: telkomtelstra

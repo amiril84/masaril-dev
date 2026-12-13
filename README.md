@@ -104,8 +104,10 @@ A portfolio placeholder (shown as "Coming soon", no links) sets `comingSoon: tru
 
 Put a square logo file in `src/assets/logos/companies/<id>.svg` (ids: `ibm`, `telkomtelstra`, `aws`,
 `seek`, `lki`) or `src/assets/logos/certifications/<id>.svg` (ids: `pmp`, `psm-1`, `pspo-1`, `sps`,
-`nca-aiio`). PNG and WebP work too. It replaces the monogram in the circle automatically, on a
-white disc in both themes. The current employer has no logo on purpose.
+`nca-aiio`). PNG and WebP work too. It replaces the monogram automatically: company logos sit in a white
+rounded tile (both themes); certification badges are shown as they are. A company logo with its own
+background colour (like SEEK) sets `logoFill: true` in `src/data/companies.ts`. The current
+employer has no logo on purpose.
 
 ### Edit the experience timeline or services
 

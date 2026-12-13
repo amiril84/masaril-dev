@@ -16,7 +16,7 @@ export const experience: Role[] = [
     company: 'ibm',
     period: '2008 – 2017',
     role: 'Project Manager',
-    scope: 'IT infrastructure, business continuity management (BCM) and data centers',
+    scope: 'IT infra, BCM, data center',
   },
   {
     company: 'telkomtelstra',

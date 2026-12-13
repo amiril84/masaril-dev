@@ -34,23 +34,24 @@ first.
 
 ## Logos
 
-Circular slots show a monogram (IBM, TT, AWS, PMP…) until a file is added. Drop the file in with
-the exact name below; no code change needed. Square SVG is best; PNG or WebP at least 256 × 256 px
-with a transparent or white background also works. Use the official logo/badge you are allowed to
+Logo slots show a monogram (e.g. AWS) until a file is added. Drop the file in with the exact name
+below (SVG, PNG or WebP); no code change needed. Company logos sit in a white rounded tile of fixed
+height, so wide wordmarks work; trim empty margins first. Certification badges are shown as they
+are (round), at least 240 × 240 px. Use the official logo/badge you are allowed to
 display (e.g. the certification badge from your PMI or Scrum.org account).
 
-| Logo                               | File                                           | Status    |
-| ---------------------------------- | ---------------------------------------------- | --------- |
-| IBM                                | `src/assets/logos/companies/ibm.svg`           | ⏳ Needed |
-| Telkomtelstra                      | `src/assets/logos/companies/telkomtelstra.svg` | ⏳ Needed |
-| AWS                                | `src/assets/logos/companies/aws.svg`           | ⏳ Needed |
-| SEEK                               | `src/assets/logos/companies/seek.svg`          | ⏳ Needed |
-| LKI (PT Lintas Kreasi Internusa)   | `src/assets/logos/companies/lki.svg`           | ⏳ Needed |
-| PMP                                | `src/assets/logos/certifications/pmp.svg`      | ⏳ Needed |
-| PSM I                              | `src/assets/logos/certifications/psm-1.svg`    | ⏳ Needed |
-| PSPO I                             | `src/assets/logos/certifications/pspo-1.svg`   | ⏳ Needed |
-| SPS                                | `src/assets/logos/certifications/sps.svg`      | ⏳ Needed |
-| NCA-AIIO (after passing, optional) | `src/assets/logos/certifications/nca-aiio.svg` | Later     |
+| Logo                               | File                                           | Status   |
+| ---------------------------------- | ---------------------------------------------- | -------- |
+| IBM                                | `src/assets/logos/companies/ibm.png`           | ✅ Added |
+| Telkomtelstra                      | `src/assets/logos/companies/telkomtelstra.png` | ✅ Added |
+| AWS                                | `src/assets/logos/companies/aws.png`           | ✅ Added |
+| SEEK                               | `src/assets/logos/companies/seek.png`          | ✅ Added |
+| LKI (PT Lintas Kreasi Internusa)   | `src/assets/logos/companies/lki.png`           | ✅ Added |
+| PMP                                | `src/assets/logos/certifications/pmp.png`      | ✅ Added |
+| PSM I                              | `src/assets/logos/certifications/psm-1.png`    | ✅ Added |
+| PSPO I                             | `src/assets/logos/certifications/pspo-1.png`   | ✅ Added |
+| SPS                                | `src/assets/logos/certifications/sps.png`      | ✅ Added |
+| NCA-AIIO (after passing, optional) | `src/assets/logos/certifications/nca-aiio.svg` | Later    |
 
 The current employer intentionally has no logo or name on the site.
 

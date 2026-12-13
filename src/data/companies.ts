@@ -13,6 +13,8 @@ export interface Company {
   /** Full name, used for alt text and tooltips. */
   fullName: string;
   monogram: string;
+  /** The logo file has its own background colour and fills its tile. */
+  logoFill?: boolean;
 }
 
 export const companies: Record<CompanyId, Company> = {
@@ -24,6 +26,6 @@ export const companies: Record<CompanyId, Company> = {
     monogram: 'TT',
   },
   aws: { id: 'aws', name: 'AWS', fullName: 'Amazon Web Services', monogram: 'AWS' },
-  seek: { id: 'seek', name: 'SEEK', fullName: 'SEEK / JobStreet', monogram: 'SEEK' },
+  seek: { id: 'seek', name: 'SEEK', fullName: 'SEEK / JobStreet', monogram: 'SEEK', logoFill: true },
   lki: { id: 'lki', name: 'LKI', fullName: 'PT Lintas Kreasi Internusa', monogram: 'LKI' },
 };

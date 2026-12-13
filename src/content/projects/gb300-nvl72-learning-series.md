@@ -15,7 +15,7 @@ stack:
   - Self-contained HTML
   - Cloudflare
 thumbnail: ../../assets/projects/gb300-nvl72-learning-series.png
-thumbnailAlt: "The GB300 NVL72 Learning Series hub: a 3D view of one Scalable Unit of eight racks in a data hall row, with a panel of labelled facts."
+thumbnailAlt: 'The GB300 NVL72 Learning Series hub: a 3D view of one Scalable Unit of eight racks in a data hall row, with a panel of labelled facts.'
 order: 1
 featured: true
 seoDescription: An independent learning project with interactive 3D models of an NVIDIA GB300 NVL72 rack, built from public technical documents.
