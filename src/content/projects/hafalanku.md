@@ -8,6 +8,8 @@ status: live
 liveUrl: https://hafalanku.masaril.dev
 showLiveLink: false
 repoUrl: https://github.com/amiril84/hafalan
+thumbnail: ../../assets/projects/hafalanku.png
+thumbnailAlt: "Hafalanku's sign-in page: the app's purpose, a featured verse with its translation, and the main features."
 stack:
   - React 19
   - TypeScript

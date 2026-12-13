@@ -7,6 +7,8 @@ visibility: private
 status: live
 liveUrl: https://english.masaril.dev
 showLiveLink: false
+thumbnail: ../../assets/projects/english-olympiad-practice.png
+thumbnailAlt: 'English Olympiad Practice home screen: four Final mock exams and skill drills grouped by the official sections.'
 stack:
   - Cloudflare Workers
   - D1

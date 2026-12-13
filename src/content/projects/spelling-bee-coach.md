@@ -12,6 +12,8 @@ video:
   provider: youtube
   id: XtYYNPbqU2k
   title: Spelling Bee Coach — how it works
+thumbnail: ../../assets/projects/spelling-bee-coach.png
+thumbnailAlt: "Spelling Bee Coach's sign-in page: an invite-only practice space, with a sample study card showing which letters of 'necessary' to fix."
 stack:
   - Cloudflare Workers
   - D1
