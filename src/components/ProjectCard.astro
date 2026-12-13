@@ -16,6 +16,7 @@ const href = p.caseStudy ? projectPath(project) : undefined;
 const appLink = cardAppLink(p);
 const Heading = headingLevel;
 const titleId = `card-${p.slug}`;
+const isVideo = p.category === 'media' && Boolean(p.video);
 ---
 
 <article
@@ -23,7 +24,7 @@ const titleId = `card-${p.slug}`;
   aria-labelledby={titleId}
   data-category={p.category}
 >
-  <Thumbnail title={p.title} image={p.thumbnail} alt={p.thumbnailAlt} />
+  <Thumbnail title={p.title} image={p.thumbnail} alt={p.thumbnailAlt} video={isVideo} />
   <div class="flex flex-1 flex-col gap-3 p-5 sm:p-6">
     <div class="flex flex-wrap items-center justify-between gap-2">
       {showCategory && <span class="section-label">{categoryMeta[p.category].group}</span>}
@@ -55,8 +56,12 @@ const titleId = `card-${p.slug}`;
     )}
     <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-[0.9375rem]">
       {href && (
-        <a href={href} class="link font-medium" aria-label={`Read case study: ${p.title}`}>
-          Read case study <span aria-hidden="true">→</span>
+        <a
+          href={href}
+          class="link font-medium"
+          aria-label={`${isVideo ? 'Watch video' : 'Read case study'}: ${p.title}`}
+        >
+          {isVideo ? 'Watch video' : 'Read case study'} <span aria-hidden="true">→</span>
         </a>
       )}
       {appLink && (

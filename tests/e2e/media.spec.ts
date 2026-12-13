@@ -35,10 +35,30 @@ test.describe('privacy and media (FR-5, FR-13, §10)', () => {
     await expect.poll(() => yt.some((u) => u.includes('youtube-nocookie.com/embed/XtYYNPbqU2k'))).toBe(true);
   });
 
-  test('projects without video show a neutral placeholder', async ({ page }) => {
+  test('projects without video show their screenshot, and empty sections stay hidden', async ({ page }) => {
     await mockFeed(page);
     await page.goto('/portfolio/hafalanku/');
-    await expect(page.getByText('Walkthrough video coming soon')).toBeVisible();
+    await expect(page.getByRole('img', { name: /Hafalanku's sign-in page/ })).toBeVisible();
+    await expect(page.getByText('Walkthrough video coming soon')).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'What I learned' })).toHaveCount(0);
+  });
+
+  test('video explainers load nothing from YouTube until play is clicked', async ({ page }) => {
+    await mockFeed(page);
+    const yt: string[] = [];
+    page.on('request', (r) => /youtube|ytimg/.test(r.url()) && yt.push(r.url()));
+    await page.goto('/portfolio/');
+    await expect(page.getByRole('link', { name: 'Watch video: Earned Value Management' })).toBeVisible();
+    await page.goto('/portfolio/earned-value-management/');
+    expect(yt).toEqual([]);
+    await expect(page.getByRole('link', { name: /Watch on YouTube/ })).toHaveAttribute(
+      'href',
+      'https://www.youtube.com/watch?v=6nsMlsqCqfM',
+    );
+    await page.getByRole('button', { name: 'Play video: Earned Value Management' }).click();
+    await expect(page.locator('iframe[title="Earned Value Management"]')).toHaveAttribute(
+      'src',
+      /^https:\/\/www\.youtube-nocookie\.com\/embed\/6nsMlsqCqfM/,
+    );
   });
 });
