@@ -22,12 +22,12 @@ problem: Planning or discussing a GB300 NVL72 deployment means understanding how
 audience: Technical program managers, project managers and solution architects who plan or discuss GB300 deployments without having to be hardware engineers.
 features:
   - A hub with a learning map and progress tracking.
-  - "Seven modules: Rack Explorer, compute tray, NVLink & network fabric, in-rack CDU, in-row CDU, inter-rack cabling, and a flythrough from the data hall down to the GPU."
+  - 'Seven modules: Rack Explorer, compute tray, NVLink & network fabric, in-rack CDU, in-row CDU, inter-rack cabling, and a flythrough from the data hall down to the GPU.'
   - A BOM calculator with CSV export in the inter-rack cabling module.
   - Click-to-inspect parts and guided tours.
   - A quiz of 19–25 questions per module, and a final quiz at the end of the flythrough.
   - A glossary of 215 terms.
-  - "A certainty label on every fact: verified, derived, representative or assumed."
+  - 'A certainty label on every fact: verified, derived, representative or assumed.'
 architecture:
   caption: Each module is a self-contained HTML file. Everything renders in the browser.
   nodes:

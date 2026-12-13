@@ -1,7 +1,7 @@
 ---
 title: Spelling Bee Coach
 slug: spelling-bee-coach
-oneLiner: "Practise spelling bee rounds out loud: hear the word, say it, spell it, say it again, and get AI feedback on the recording."
+oneLiner: 'Practise spelling bee rounds out loud: hear the word, say it, spell it, say it again, and get AI feedback on the recording.'
 category: learning
 visibility: private
 status: live
@@ -32,7 +32,7 @@ features:
   - A Study mode and an Exam mode.
   - Spoken answers, with typing as a fallback.
   - A tutorial and a microphone check.
-  - "\"Tricky words\" that clear after two correct answers in a row."
+  - '"Tricky words" that clear after two correct answers in a row.'
   - Progress, history and your hardest spelling patterns.
   - Invite-only, with a 6-digit login code sent by email.
   - Admin tools.

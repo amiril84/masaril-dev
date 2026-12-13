@@ -1,7 +1,7 @@
 ---
 title: Hafalanku
 slug: hafalanku
-oneLiner: "A private web app for memorising selected Quran verses: build a list, listen with repeat controls, read tafsir, track your progress."
+oneLiner: 'A private web app for memorising selected Quran verses: build a list, listen with repeat controls, read tafsir, track your progress.'
 category: faith
 visibility: private
 status: live

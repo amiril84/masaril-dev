@@ -1,0 +1,18 @@
+---
+interface Props {
+  text: string;
+  class?: string;
+}
+const { text, class: className } = Astro.props;
+---
+
+<aside
+  class:list={[
+    'rounded-md border border-rule bg-surface px-4 py-3 text-[0.875rem] leading-relaxed text-muted',
+    className,
+  ]}
+  aria-label="Disclaimer"
+>
+  <span class="mr-1 font-mono text-[0.75rem] tracking-wide text-ink uppercase">Disclaimer</span>
+  {text}
+</aside>

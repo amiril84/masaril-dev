@@ -1,0 +1,136 @@
+---
+/** Simple architecture diagram in HTML/CSS (FR-4 §6): a main flow plus optional branches. */
+import type { ProjectData } from '../lib/projects';
+
+interface Props {
+  architecture: NonNullable<ProjectData['architecture']>;
+}
+const { architecture } = Astro.props;
+---
+
+<figure class="arch">
+  <ol class="arch-flow" aria-label="Request flow">
+    {architecture.nodes.map((n, i) => (
+      <li class="arch-step">
+        <div class="arch-node">
+          <span class="arch-label">{n.label}</span>
+          {n.detail && <span class="arch-detail">{n.detail}</span>}
+        </div>
+        {i < architecture.nodes.length - 1 && (
+          <span class="arch-arrow" aria-hidden="true">
+            →
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+  {architecture.branches.map((b) => (
+    <div class="arch-branch">
+      <p class="section-label mb-2">
+        {b.from} · {b.title}
+      </p>
+      <ol class="arch-flow" aria-label={`${b.from}: ${b.title}`}>
+        {b.nodes.map((n, i) => (
+          <li class="arch-step">
+            <div class="arch-node arch-node--sub">
+              <span class="arch-label">{n.label}</span>
+              {n.detail && <span class="arch-detail">{n.detail}</span>}
+            </div>
+            {i < b.nodes.length - 1 && (
+              <span class="arch-arrow" aria-hidden="true">
+                →
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+  {architecture.caption && (
+    <figcaption class="mt-5 text-[0.875rem] text-muted">{architecture.caption}</figcaption>
+  )}
+</figure>
+
+<style>
+  .arch {
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--surface);
+    padding: clamp(1rem, 3vw, 1.75rem);
+  }
+  .arch-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .arch-step {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .arch-node {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 6px;
+    padding: 0.625rem 0.875rem;
+    background: var(--bg);
+  }
+  .arch-node--sub {
+    border-style: dashed;
+  }
+  .arch-label {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .arch-detail {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .arch-arrow {
+    align-self: center;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    line-height: 1;
+    padding: 0.375rem 0;
+    transform: rotate(90deg);
+  }
+  .arch-branch {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed var(--rule);
+  }
+  @media (min-width: 48rem) {
+    .arch-flow {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: stretch;
+      row-gap: 0.75rem;
+    }
+    .arch-flow {
+      flex-wrap: nowrap;
+    }
+    .arch-step {
+      flex: 1 1 0;
+      min-width: 0;
+      flex-direction: row;
+      align-items: stretch;
+    }
+    .arch-node {
+      flex: 1 1 auto;
+      min-width: 0;
+      justify-content: center;
+    }
+    .arch-arrow {
+      align-self: center;
+    }
+    .arch-arrow {
+      transform: none;
+      padding: 0 0.625rem;
+    }
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
 title: NCA-AIIO Study Site
 slug: nca-aiio-study-site
-oneLiner: "An unofficial, visual study site for the NVIDIA-Certified Associate: AI Infrastructure and Operations exam, one illustrated page per lesson."
+oneLiner: 'An unofficial, visual study site for the NVIDIA-Certified Associate: AI Infrastructure and Operations exam, one illustrated page per lesson.'
 category: ai-infra
 visibility: public
 status: live
@@ -36,7 +36,7 @@ architecture:
     - label: Browser
       detail: HTML, CSS, vanilla JS · progress in localStorage
 highlights:
-  - "An AI-assisted learning workflow: lesson content was designed in a Claude Project from the course videos and transcripts, then reviewed before deploy."
+  - 'An AI-assisted learning workflow: lesson content was designed in a Claude Project from the course videos and transcripts, then reviewed before deploy.'
   - Plain HTML, CSS and vanilla JS, with no framework and no build step.
   - No accounts. Progress stays on the learner's device in localStorage.
   - Auto-deploys from main to Cloudflare Workers static assets.
