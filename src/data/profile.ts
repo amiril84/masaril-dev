@@ -61,8 +61,9 @@ export const profile = {
   },
   writing: {
     title: 'Writing',
-    subtitle: 'Writing on technology, Islam and daily life, in English and Bahasa Indonesia.',
-    categories: ['Technology', 'Islam', 'Daily Life'],
+    subtitle:
+      'Writing on technology, project management, Islam and daily life, in English and Bahasa Indonesia.',
+    categories: ['Technology', 'Project Management', 'Islam', 'Daily Life'],
     /** How many of the latest blog posts the Writing section lists. */
     maxPosts: 5,
   },

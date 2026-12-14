@@ -146,7 +146,7 @@ posts at build time (title and summary, no images), so a push to `main` updates 
 title: A short title
 summary: One sentence shown under the title in every list (160 characters at most).
 date: 2026-12-14
-category: Technology # Technology | Islam | Daily Life
+category: Technology # Technology | Project Management | Islam | Daily Life
 subcategory: AI Infrastructure # optional
 language: en # en | id
 # draft: true             # keeps it out of every list and the build

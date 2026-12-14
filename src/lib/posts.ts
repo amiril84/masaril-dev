@@ -7,7 +7,7 @@ import { z } from 'astro/zod';
 
 export const BLOG_URL = 'https://blog.masaril.dev';
 
-export const postCategories = ['Technology', 'Islam', 'Daily Life'] as const;
+export const postCategories = ['Technology', 'Project Management', 'Islam', 'Daily Life'] as const;
 export type PostCategory = (typeof postCategories)[number];
 
 export const postSchema = z.object({

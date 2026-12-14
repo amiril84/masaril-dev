@@ -42,6 +42,7 @@ describe('blog posts', () => {
   it('builds blog URLs and category slugs', () => {
     expect(postUrl('my-post')).toBe('https://blog.masaril.dev/my-post/');
     expect(categorySlug('Daily Life')).toBe('daily-life');
+    expect(categorySlug('Project Management')).toBe('project-management');
     expect(formatPostDate(new Date('2026-12-14T00:00:00Z'))).toBe('14 Dec 2026');
   });
 });

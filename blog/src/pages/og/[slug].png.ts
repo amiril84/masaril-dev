@@ -11,7 +11,7 @@ export const getStaticPaths = (async () => {
       props: {
         eyebrow: 'blog.masaril.dev',
         title: profile.writing.title,
-        subtitle: 'Technology · Islam · Daily Life',
+        subtitle: 'Technology · Project Management · Islam · Daily Life',
       },
     },
   ];
