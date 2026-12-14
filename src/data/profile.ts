@@ -13,8 +13,8 @@ export const profile = {
   about: [
     "I've spent 17+ years in IT. I led the launch of the AWS Indonesia Region across six hyperscale data centers, shipped multi-country platforms at SEEK, and spent nearly a decade at IBM on IT transformation and business continuity for banks and telcos.",
     'Today I work in AI infrastructure, and I try to understand the whole AI stack, from chip to token: the GPUs, racks, power and cooling underneath, the networks and platforms in the middle, and the models and tokens people actually use.',
-    "I'm also an advocate for using AI to make life easier, at work and at home. When I learn something, I build with it: a 3D explorer of a GB300 rack, a study site for an NVIDIA certification, AI-scored practice apps for my family, and an app for memorising the Quran.",
-    'This site is where I share that work, and where I write about technology, Islam and daily life. Based in Jakarta.',
+    "I'm also an advocate for using AI to make life easier, at work and at home.",
+    'This platform is where I share what I build, and where I write about technology, Islam and daily life. Based in Jakarta.',
   ],
   pillars: [
     {
@@ -53,7 +53,7 @@ export const profile = {
   },
   projectsIntro: {
     title: 'Professional projects',
-    body: 'Programs and projects I led or delivered for employers and their clients. Client names at LKI are anonymised.',
+    body: 'Programs and projects I led or delivered for employers and their clients.',
   },
   portfolioIntro: {
     title: "Things I've built with AI",
