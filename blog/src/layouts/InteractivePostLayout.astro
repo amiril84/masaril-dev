@@ -1,0 +1,127 @@
+---
+/**
+ * Frame for interactive posts that bring their own page design (ported single-file HTML).
+ * The article keeps its own type, colours and global styles; this layout adds only the site bar,
+ * the post's category/date/language with its disclaimer, the footer, SEO tags and the shared
+ * theme bootstrap. Its CSS is prefixed (ip-) so the two never restyle each other.
+ * Metadata comes from src/content/posts/<slug>.md, like every other post. The page provides the
+ * element with id="main" (target of the skip link).
+ */
+import '../styles/interactive-post.css';
+import { getEntry } from 'astro:content';
+import ThemeBootstrap from '../../../src/components/ThemeBootstrap.astro';
+import HeadMeta from '../../../src/components/HeadMeta.astro';
+import Icon from '../../../src/components/Icon.astro';
+import { profile } from '../../../src/data/profile';
+import { site } from '../../../src/data/site';
+import { BLOG_URL, formatPostDate, languageLabel, postPath } from '../../../src/lib/posts';
+
+interface Props {
+  slug: string;
+  /** Shown under the post's meta line, before the article. */
+  disclaimer: string;
+  /** Font files (URLs) to preload. */
+  preloads?: string[];
+}
+
+const { slug, disclaimer, preloads = [] } = Astro.props;
+const entry = await getEntry('posts', slug);
+if (!entry) throw new Error(`Missing src/content/posts/${slug}.md`);
+const meta = entry.data;
+const path = postPath(slug);
+const isoDate = meta.date.toISOString().slice(0, 10);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: meta.title,
+  description: meta.summary,
+  datePublished: isoDate,
+  inLanguage: meta.language,
+  url: `${BLOG_URL}${path}`,
+  articleSection: [meta.category, meta.subcategory].filter(Boolean).join(' / '),
+  author: { '@type': 'Person', name: profile.name, url: site.url },
+};
+---
+
+<!doctype html>
+<html lang={meta.language} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ThemeBootstrap />
+    <HeadMeta
+      title={`${meta.title} · ${profile.name}`}
+      description={meta.summary}
+      path={path}
+      ogImage={`/og/${slug}.png`}
+      ogImageAlt={meta.title}
+      ogType="article"
+      jsonLd={jsonLd}
+      noindex={false}
+      siteUrl={BLOG_URL}
+    />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a19" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Amiril Muslimin · Blog" href="/rss.xml" />
+    {preloads.map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
+  </head>
+  <body>
+    <a href="#main" class="ip-skip">
+      Skip to content
+    </a>
+    <div class="ip-bar">
+      <div class="ip-wrap">
+        <a href="/" class="ip-brand">
+          <span class="ip-mono" aria-hidden="true">
+            AM
+          </span>
+          {profile.name}
+        </a>
+        <nav class="ip-nav" aria-label="Site">
+          <a href="/" class="ip-back">
+            <span aria-hidden="true">←</span> All posts
+          </a>
+          <button
+            type="button"
+            class="ip-theme"
+            aria-label="Dark theme"
+            aria-pressed="false"
+            data-theme-toggle
+          >
+            <Icon name="moon" class="ip-moon" />
+            <Icon name="sun" class="ip-sun" />
+          </button>
+        </nav>
+      </div>
+    </div>
+    <div class="ip-intro">
+      <div class="ip-wrap">
+        <p class="ip-meta">
+          <span>{meta.category}</span>
+          {meta.subcategory && <span>{meta.subcategory}</span>}
+          <time datetime={isoDate}>{formatPostDate(meta.date)}</time>
+          <span>{languageLabel(meta.language)}</span>
+        </p>
+        <p class="ip-disclaimer">{disclaimer}</p>
+      </div>
+    </div>
+    <slot />
+    <footer class="ip-foot">
+      <div class="ip-wrap">
+        <slot name="footer" />
+        <p>
+          © {profile.footer.year} <a href={site.url}>{profile.name}</a> · <a href="/">More posts</a>
+        </p>
+      </div>
+    </footer>
+    <script>
+      import { initThemeToggles } from '../../../src/scripts/theme';
+      initThemeToggles();
+    </script>
+  </body>
+</html>

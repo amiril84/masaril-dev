@@ -3,3 +3,4 @@ dist
 node_modules
 docs/REQUIREMENTS.md
 package-lock.json
+blog/src/fragments

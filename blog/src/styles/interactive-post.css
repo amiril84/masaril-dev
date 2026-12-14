@@ -1,0 +1,202 @@
+/*
+ * Site frame around interactive posts that bring their own page design (InteractivePostLayout).
+ * Every rule is prefixed with ip- and sets its own font and colours, so the article's global
+ * styles (body, a, button, h1…) cannot change the frame, and the frame cannot change the article.
+ */
+:root {
+  --ip-bg: #ffffff;
+  --ip-ink: #1a1a19;
+  --ip-muted: #5f5e5a;
+  --ip-rule: #e2e0da;
+  --ip-focus: #d99a00;
+}
+:root[data-theme='dark'] {
+  --ip-bg: #1a1a19;
+  --ip-ink: #ecebe8;
+  --ip-muted: #a8a59f;
+  --ip-rule: #34332f;
+  --ip-focus: #ffc53d;
+}
+.ip-bar,
+.ip-intro,
+.ip-foot,
+.ip-skip {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+.ip-bar,
+.ip-intro,
+.ip-foot {
+  background: var(--ip-bg);
+  color: var(--ip-ink);
+}
+.ip-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.ip-skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--ip-ink);
+  color: var(--ip-bg);
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ip-skip:focus {
+  top: 12px;
+}
+#main:focus {
+  outline: none;
+}
+
+/* ---- bar ---- */
+.ip-bar {
+  border-bottom: 1px solid var(--ip-rule);
+}
+.ip-bar .ip-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.ip-brand,
+.ip-back {
+  color: var(--ip-ink);
+  text-decoration: none;
+}
+.ip-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 17px;
+}
+.ip-mono {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--ip-ink);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.ip-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ip-back {
+  font-weight: 600;
+  font-size: 15.5px;
+  padding: 10px 12px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ip-back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ip-theme {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ip-muted);
+  cursor: pointer;
+}
+.ip-theme:hover {
+  color: var(--ip-ink);
+}
+.ip-sun {
+  display: none;
+}
+:root[data-theme='dark'] .ip-sun {
+  display: block;
+}
+:root[data-theme='dark'] .ip-moon {
+  display: none;
+}
+
+/* ---- intro: category, date, language, disclaimer ---- */
+.ip-intro .ip-wrap {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.ip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ip-muted);
+}
+.ip-meta > :not(:first-child)::before {
+  content: '·';
+  margin-right: 10px;
+}
+.ip-disclaimer {
+  margin: 10px 0 0;
+  max-width: 90ch;
+  font-size: 14px;
+  color: var(--ip-muted);
+  border-left: 4px solid var(--ip-focus);
+  padding: 2px 0 2px 12px;
+}
+
+/* ---- footer ---- */
+.ip-foot {
+  border-top: 1px solid var(--ip-rule);
+  font-size: 14px;
+  color: var(--ip-muted);
+}
+.ip-foot .ip-wrap {
+  padding-top: 22px;
+  padding-bottom: 30px;
+}
+.ip-foot p {
+  margin: 0 0 10px;
+  max-width: 90ch;
+}
+.ip-foot a {
+  color: var(--ip-ink);
+}
+.ip-brand:focus-visible,
+.ip-back:focus-visible,
+.ip-theme:focus-visible,
+.ip-foot a:focus-visible {
+  outline: 3px solid var(--ip-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .ip-brand {
+    font-size: 15px;
+  }
+  .ip-wrap {
+    padding: 0 14px;
+  }
+}
