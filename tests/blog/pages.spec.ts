@@ -184,3 +184,30 @@ test.describe('interactive post: Earned Value Management for software', () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe('interactive post: Project Portfolio Management explained', () => {
+  test('the toggles, calculator, sliders and decision guide work, with self-hosted Archivo', async ({
+    page,
+  }) => {
+    const errors = watchErrors(page);
+    await page.goto('/project-portfolio-management-explained/');
+    await expect(page.locator('.ip-meta')).toContainText('Project Management');
+    await expect(page.locator('#hb-counts')).toContainText('34active');
+    await page.locator('#hb-after').click();
+    await expect(page.locator('#hb-counts')).toContainText('10stopped');
+    await expect(page.locator('#calc-list .row').first()).toContainText('Route optimisation');
+    await page.locator('#w-cust').click();
+    await expect(page.locator('#o2')).toHaveText('40%');
+    await expect(page.locator('#calc-list .row').first()).toContainText('Self-service returns portal');
+    await page.locator('#cap').fill('24');
+    await expect(page.locator('#cap-res')).toContainText('Everything fits');
+    await page.locator('#bud').fill('400');
+    await expect(page.locator('#bud-res')).toContainText('NPV $260k');
+    await page.locator('#dtree [data-end="list"]').click();
+    await expect(page.locator('#dtout')).toContainText('prioritised list');
+    expect(await page.locator('#bubble circle').count()).toBe(8);
+    expect(await page.evaluate(() => document.fonts.check('16px Archivo'))).toBe(true);
+    expect(await page.locator('[data-style]').count()).toBe(0);
+    expect(errors).toEqual([]);
+  });
+});
