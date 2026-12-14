@@ -29,6 +29,7 @@ npm run dev          # http://localhost:4321
 | `npm run build:blog`             | Build the blog to `blog/dist/` and write its `_headers`                                 |
 | `npm run ci:build:blog`          | lint + blog check + unit tests + blog build (used by the blog's Workers Builds)         |
 | `npm run test:e2e:blog`          | Playwright smoke tests for the blog (`tests/blog`), served via `wrangler dev`           |
+| `npm run blog:port -- <file>`    | Port a single-file HTML article to a blog post (see "Write a blog post")                |
 
 Node 22.23.4 or newer is required (Astro 7).
 
@@ -58,7 +59,7 @@ blog/                        # blog.masaril.dev (second Astro site, its own Work
 ├── src/fragments/           # markup of ported HTML articles (inserted as-is)
 ├── astro.config.mjs
 └── wrangler.jsonc           # Worker "masaril-blog", custom domain blog.masaril.dev
-scripts/                     # build-headers (CSP), lighthouse, generate-icons
+scripts/                     # build-headers (CSP), blog-port, lighthouse, generate-icons
 tests/                       # unit (Vitest) and e2e (Playwright)
 ```
 
@@ -158,7 +159,20 @@ The post body, in Markdown.
 Markdown file with `interactive: true` and no body, plus their own page
 `blog/src/pages/<slug>.astro` built on `blog/src/layouts/InteractivePostLayout.astro`. That layout
 adds only the site bar, the post's category/date/language with a disclaimer, the footer, SEO tags and
-the theme bootstrap; its CSS is prefixed `ip-`, so the article keeps its own design. Port steps:
+the theme bootstrap; its CSS is prefixed `ip-`, so the article keeps its own design.
+
+`scripts/blog-port.mjs` does every port step below in one go and then checks the result:
+
+```bash
+npm run blog:port -- article.html --slug my-post --category "Project Management" \
+  [--subcategory "…"] [--title "…"] [--summary "…"] [--date 2026-12-14T15:00:00+07:00] [--disclaimer "…"]
+```
+
+It prints what is left for a person: things that must be fixed (inline handlers, external
+libraries, "TBD", the employer's name …), vendor names to confirm with the owner, and an article
+theme button to remove. With Claude Code, pasting a claude.ai artifact link is enough: the
+`blog-post` skill (`.claude/skills/blog-post/`) fetches the artifact, ports it, tests it and asks
+before merging. The steps the script follows:
 
 - CSS to `blog/src/styles/<slug>.css`, JS to `blog/src/scripts/<slug>.js` (first line:
   `import './data-style.js';`), the body markup to `blog/src/fragments/<slug>.html`, inserted with
@@ -169,10 +183,13 @@ the theme bootstrap; its CSS is prefixed `ip-`, so the article keeps its own des
   the site toggle in the bar sets `data-theme`.
 - Never the current employer's name: a hardware vendor is "HW Vendor".
 - A disclaimer when the subject is a vendor's product; check that nothing scrolls sideways at 360 px.
-- Add the slug to `POSTS` (newest first) in `tests/blog/helpers.ts`. Same-day posts sort by the time
-  in `date` (e.g. `2026-12-14T13:00:00+07:00`).
+- Same-day posts sort by the time in `date` (e.g. `2026-12-14T13:00:00+07:00`).
+- Add an interaction test for the post in `tests/blog/pages.spec.ts`. The shared blog tests read
+  the posts from `blog/src/content/posts` (`tests/posts.ts`), so they need no edits.
 
-A unit test fails if an interactive post has no page.
+A unit test fails if an interactive post has no page, and `tests/unit/blog-content.test.ts` checks
+every post's files against the content rules in `scripts/lib/blog-rules.mjs` (no employer name,
+"TBD", private-app link, e-mail or phone number) and its fragment against the CSP.
 
 Code blocks in posts are highlighted with Prism (classes), not Shiki: Shiki writes `style=""`
 attributes, which the CSP blocks and the build refuses.
