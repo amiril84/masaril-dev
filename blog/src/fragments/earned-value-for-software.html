@@ -1,0 +1,921 @@
+<svg class="ps-1" width="0" height="0" aria-hidden="true">
+<symbol id="i-analogy" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-insight" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-watch" viewBox="0 0 24 24"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-plain" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7 12.5 3.2 3L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 2 23 21H1z" fill="currentColor"/><path d="M12 9v5M12 17.2v.3" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-bad" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/><path d="m8 8 8 8M16 8l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<div id="bar" aria-hidden="true"></div>
+<header class="hero">
+<div class="hero-in">
+<div>
+<h1>Earned Value Management for software projects</h1>
+<p class="deck">A plain-English guide to the one technique that tells you, honestly and early, whether a project is behind, over budget, or both, with a loyalty-app project followed from the first plan to the final invoice.</p>
+<p class="meta">About 35 minutes to read · Interactive charts, a calculator and a quiz · Written for people new to project management</p>
+</div>
+<figure>
+<div class="sv"><svg class="ps-2" viewBox="0 0 700 360" role="img" aria-labelledby="hero-t hero-d">
+<title id="hero-t">Planned value, earned value and actual cost at month 4 of the case study</title>
+<desc id="hero-d">By month 4 the plan said 200 thousand dollars of work should be done. Only 150 thousand dollars of work was actually finished, and 180 thousand dollars had been spent. The status report still said the project was on track because 60 percent of the budget had been spent.</desc>
+<g stroke="var(--line)" stroke-width="1">
+<line x1="60" y1="320" x2="670" y2="320"/><line x1="60" y1="226.7" x2="670" y2="226.7" stroke-dasharray="2 5"/><line x1="60" y1="133.3" x2="670" y2="133.3" stroke-dasharray="2 5"/><line x1="60" y1="40" x2="670" y2="40" stroke-dasharray="2 5"/>
+</g>
+<g font-size="13" fill="var(--mute)" font-family="inherit">
+<text x="52" y="324" text-anchor="end">$0</text><text x="52" y="231" text-anchor="end">$100k</text><text x="52" y="138" text-anchor="end">$200k</text><text x="52" y="44" text-anchor="end">$300k</text>
+<text x="60" y="342" text-anchor="middle">Start</text><text x="160" y="342" text-anchor="middle">M1</text><text x="260" y="342" text-anchor="middle">M2</text><text x="360" y="342" text-anchor="middle">M3</text><text x="460" y="342" text-anchor="middle">M4</text><text x="560" y="342" text-anchor="middle">M5</text><text x="660" y="342" text-anchor="middle">M6</text>
+</g>
+<rect x="460" y="30" width="210" height="290" fill="var(--al)" opacity=".55"/>
+<text x="565" y="315" text-anchor="middle" font-size="13" fill="var(--mute)">the future</text>
+<polyline points="60,320 160,292 260,250 360,194 460,133.3 560,77.3 660,40" fill="none" stroke="var(--pv)" stroke-width="3.5" stroke-dasharray="9 6"/>
+<polyline points="60,320 160,297.6 260,264 360,209.9 460,152" fill="none" stroke="var(--ac)" stroke-width="4"/>
+<polyline points="60,320 160,296.7 260,261.2 360,219.2 460,180" fill="none" stroke="var(--ev)" stroke-width="4.5"/>
+<circle cx="460" cy="133.3" r="6" fill="var(--pv)"/><rect x="454" y="146" width="12" height="12" fill="var(--ac)"/><circle cx="460" cy="180" r="7" fill="var(--ev)"/>
+<g font-size="15" font-weight="600" font-family="inherit">
+<text x="578" y="108" fill="var(--pv)">Planned value</text>
+<text x="476" y="138" fill="var(--pv)">PV $200k</text>
+<text x="476" y="157" fill="var(--ac)">Actual cost $180k</text>
+<text x="476" y="185" fill="var(--ev)">Earned value $150k</text>
+</g>
+<g stroke="var(--ink)" stroke-width="1.5" fill="none"><path d="M440 136v41M436 136h8M436 177h8"/><path d="M420 155v22M416 155h8M416 177h8"/></g>
+<g font-size="13" fill="var(--ink)" font-family="inherit" text-anchor="end">
+<text x="432" y="120">$50k of work behind plan</text>
+<text x="410" y="288">$30k more spent</text><text x="410" y="304">than the work is worth</text>
+</g>
+<path d="M412 276 420 180" stroke="var(--ink)" stroke-width="1" fill="none"/>
+<g font-size="13" font-family="inherit"><rect x="476" y="212" width="186" height="66" rx="8" fill="var(--bg)" stroke="var(--line)"/>
+<text x="488" y="234" fill="var(--mute)">Status report said:</text><text x="488" y="254" fill="var(--ink)" font-weight="600">“60% of budget used,</text><text x="488" y="270" fill="var(--ink)" font-weight="600">on track.”</text></g>
+</svg></div>
+<figcaption>Month 4 of the case study in section 7. Three lines tell the truth that one “% complete” number hid.</figcaption>
+</figure>
+</div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="Contents">
+<p class="h">Contents</p>
+<ol id="toc">
+<li><a href="#s1"><span class="n">1</span>The problem</a></li>
+<li><a href="#s2"><span class="n">2</span>What EVM is</a></li>
+<li><a href="#s3"><span class="n">3</span>Why you need it</a></li>
+<li><a href="#s4"><span class="n">4</span>When it fits</a></li>
+<li><a href="#s5"><span class="n">5</span>EVM for software</a></li>
+<li><a href="#s6"><span class="n">6</span>Formula toolkit</a></li>
+<li><a href="#s7"><span class="n">7</span>Case study</a></li>
+<li><a href="#s8"><span class="n">8</span>Common mistakes</a></li>
+<li><a href="#s9"><span class="n">9</span>Cheat sheet &amp; quiz</a></li>
+</ol>
+</nav>
+<main id="main" tabindex="-1">
+
+<section class="s" id="s1">
+<p class="kicker">1 · The problem</p>
+<h2>Projects rarely fail suddenly. They fail quietly, then all at once.</h2>
+<div class="prose">
+<p>Picture a software project six months into a nine-month plan. Every weekly status report has been green. The team says the work is “about 70% done.” Then, in month seven, the project manager stands up in a meeting and admits the truth: the project will need another three months and about 40% more money.</p>
+<p>Nobody lied. Everyone reported what they honestly believed. So how did a project that looked fine every single week end up in trouble without warning?</p>
+<p>The usual culprit is the most common progress measure in the world: <b>“percent complete.”</b> Someone asks a developer how far along a task is, and the developer says “about 80%.” Someone looks at the spending and sees that 60% of the <span class="t" data-k="budget">budget</span> is gone, so they assume 60% of the work must be done too. Both shortcuts feel reasonable. Both are dangerous.</p>
+<ul>
+<li><b>“Percent complete” is a feeling, not a measurement.</b> People are naturally optimistic about their own work. The last 20% of a task often hides the hardest problems.</li>
+<li><b>Money spent is not the same as work done.</b> You can spend 60% of a budget and finish only 40% of the work. Spending tells you how hard you have been trying, not how far you have got.</li>
+<li><b>A single number hides two different problems.</b> A project can be late, over budget, or both. One “% complete” figure cannot tell you which.</li>
+</ul>
+<p>This guide explains a technique built to fix exactly these problems: <b><span class="t" data-k="evm">Earned Value Management</span> (EVM)</b>. It replaces gut feeling with three simple numbers that, read together, tell you how much work you planned to do, how much you actually did, and what it really cost you. From those three numbers you can forecast, months in advance, where the project is heading.</p>
+<p>By the end you will be able to:</p>
+<ul>
+<li>explain EVM to a colleague in two minutes, using an everyday example;</li>
+<li>calculate and interpret every key EVM measure, with a worked example for each formula;</li>
+<li>judge whether EVM suits your project, and what to use instead when it does not;</li>
+<li>apply EVM to software, including Agile teams that work in short cycles called <span class="t" data-k="sprint">sprints</span>;</li>
+<li>follow a full case study, a retail loyalty app, from the first plan to the final invoice, and see how the numbers drove real decisions.</li>
+</ul>
+</div>
+<div class="co plain"><div><svg><use href="#i-plain"/></svg>In plain English</div><p>EVM answers three questions at any moment in a project: <i>Are we where we planned to be? Are we getting good value for the money we spend? Where will we end up if nothing changes?</i></p></div>
+</section>
+
+<section class="s" id="s2">
+<p class="kicker">2 · What Earned Value Management is</p>
+<h2>Three numbers that, read together, cannot be fooled</h2>
+<div class="prose">
+<p><b>The simple definition:</b> Earned Value Management is a way of tracking a project by comparing what you <i>planned</i> to do, what you <i>actually got done</i>, and what it <i>actually cost</i>, all measured in the same unit: money.</p>
+<p><b>The more precise definition:</b> EVM is a project control method that integrates <span class="t" data-k="scope">scope</span> (what will be delivered), <span class="t" data-k="schedule">schedule</span> (when) and cost (how much) against an approved, time-phased plan called the <span class="t" data-k="baseline">baseline</span>. It measures performance objectively and uses that performance to forecast the final cost and finish date.</p>
+<p>Two words in that definition need a quick explanation. A <b>budget</b> is the amount of money approved for the work. A <b>baseline</b> is the agreed, signed-off version of the plan (scope, schedule and budget together) that you measure against. You can change a baseline, but only through a formal approval process, never quietly.</p>
+<h3>A very short history</h3>
+<p>EVM grew out of United States defence and government programmes in the 1960s. The Department of Defense was buying hugely complex systems, such as missiles and aircraft, from contractors, and needed an objective way to see whether those contractors were on track. The approach was formalised over the following decades. Today it is described in the <span class="t" data-k="pmbok">Project Management Body of Knowledge (PMBOK)</span> published by the <span class="t" data-k="pmi">Project Management Institute (PMI)</span>, and in the industry standard <span class="t" data-k="ansi">ANSI/EIA-748</span> (from the American National Standards Institute and the Electronic Industries Alliance), which sets out 32 guidelines for a full “earned value management system.” You do not need a defence contract to use it. The core ideas fit on an index card.</p>
+<h3>The building blocks</h3>
+<p>Imagine you hire painters to repaint the four rooms of your house. Each room costs $1,000 to paint, so the whole job costs $4,000, and the painters plan to finish one room a week. Keep this picture in mind: every EVM term maps onto it.</p>
+</div>
+
+<div class="bb">
+<div class="card ps-3"><h4>Budget at Completion (BAC)</h4><p>The total approved budget for all the work. <i>House:</i> 4 rooms × $1,000 = <b>$4,000</b>. It is the “size” of the project in money.</p></div>
+<div class="card ps-4"><h4>Planned Value (PV)</h4><p>The budgeted value of the work you <i>planned</i> to finish by today. <i>House, end of week 3:</i> 3 rooms were planned = <b>$3,000</b>. It is the plan’s promise.</p></div>
+<div class="card ps-5"><h4>Earned Value (EV)</h4><p>The budgeted value of the work <i>actually finished</i> by today. <i>House:</i> only 2 rooms are truly done = <b>$2,000</b>. It is the plan’s price tag on what you really got.</p></div>
+<div class="card ps-6"><h4>Actual Cost (AC)</h4><p>What you have <i>really spent</i> to get that work done. <i>House:</i> you have paid the painters <b>$2,600</b> so far. It is the receipt.</p></div>
+</div>
+
+<figure class="v" aria-labelledby="fig-house">
+<h4 id="fig-house">The house-painting analogy at the end of week 3</h4>
+<div class="sv"><svg class="ps-7" viewBox="0 0 760 300" role="img" aria-label="Four rooms. Rooms 1 to 3 were planned to be painted by week 3, worth 3,000 dollars of planned value. Rooms 1 and 2 are actually finished, worth 2,000 dollars of earned value. A receipt shows 2,600 dollars actually paid.">
+<g font-family="inherit">
+<rect x="20" y="16" width="470" height="236" rx="10" fill="var(--bg)" stroke="var(--line)"/>
+<path d="M30 92 255 30 480 92" fill="none" stroke="var(--mute)" stroke-width="2"/>
+<g>
+<rect x="40" y="100" width="100" height="120" rx="4" fill="var(--ev)" opacity=".85"/><text x="90" y="160" text-anchor="middle" fill="#fff" font-size="15" font-weight="600">Room 1</text><text x="90" y="180" text-anchor="middle" fill="#fff" font-size="13">done</text>
+<rect x="150" y="100" width="100" height="120" rx="4" fill="var(--ev)" opacity=".85"/><text x="200" y="160" text-anchor="middle" fill="#fff" font-size="15" font-weight="600">Room 2</text><text x="200" y="180" text-anchor="middle" fill="#fff" font-size="13">done</text>
+<rect x="260" y="100" width="100" height="120" rx="4" fill="var(--al)"/><rect x="260" y="160" width="100" height="60" rx="4" fill="var(--ev)" opacity=".35"/><text x="310" y="150" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="600">Room 3</text><text x="310" y="200" text-anchor="middle" fill="var(--ink)" font-size="13">half painted</text>
+<rect x="370" y="100" width="100" height="120" rx="4" fill="var(--al)"/><text x="420" y="160" text-anchor="middle" fill="var(--mute)" font-size="15" font-weight="600">Room 4</text><text x="420" y="180" text-anchor="middle" fill="var(--mute)" font-size="13">not started</text>
+</g>
+<rect x="36" y="96" width="328" height="128" rx="6" fill="none" stroke="var(--pv)" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="200" y="244" text-anchor="middle" fill="var(--pv)" font-size="14" font-weight="600">Planned by week 3: rooms 1–3 → PV $3,000</text>
+<path d="M40 268h210" stroke="var(--ev)" stroke-width="5"/><text x="260" y="273" fill="var(--ev)" font-size="14" font-weight="600">Finished: rooms 1–2 → EV $2,000</text>
+<g transform="translate(530 30)">
+<path d="M0 0h190v230l-16-10-16 10-16-10-16 10-16-10-16 10-16-10-16 10-16-10-16 10-16-10-15 10z" fill="var(--bg)" stroke="var(--ac)" stroke-width="2"/>
+<text x="95" y="30" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ac)">Painter’s invoices</text>
+<text x="16" y="62" font-size="14" fill="var(--ink)">Week 1</text><text x="174" y="62" text-anchor="end" font-size="14" fill="var(--ink)">$800</text>
+<text x="16" y="88" font-size="14" fill="var(--ink)">Week 2</text><text x="174" y="88" text-anchor="end" font-size="14" fill="var(--ink)">$900</text>
+<text x="16" y="114" font-size="14" fill="var(--ink)">Week 3</text><text x="174" y="114" text-anchor="end" font-size="14" fill="var(--ink)">$900</text>
+<path d="M16 130h158" stroke="var(--line)"/>
+<text x="16" y="156" font-size="15" font-weight="600" fill="var(--ac)">Paid so far</text><text x="174" y="156" text-anchor="end" font-size="15" font-weight="600" fill="var(--ac)">AC $2,600</text>
+<text x="16" y="190" font-size="13" fill="var(--mute)">Half-painted room 3</text><text x="16" y="207" font-size="13" fill="var(--mute)">earns $0 until done</text>
+</g>
+</g>
+</svg></div>
+<figcaption>The plan promised $3,000 of painting by now (PV). You have $2,000 of finished rooms (EV). You have paid $2,600 (AC). So you are behind schedule (EV is less than PV) and over cost (AC is more than EV), even though the painters have been busy every day. Here half-finished rooms earn nothing, a rule called “0/100” that section 5 explains.</figcaption>
+</figure>
+
+<div class="prose">
+<p>Look at what each pair of numbers tells you:</p>
+<ul>
+<li><b>Earned value versus planned value</b> answers the schedule question. You planned $3,000 of work and finished $2,000, so you are <b>$1,000 of work behind</b>.</li>
+<li><b>Earned value versus actual cost</b> answers the cost question. You got $2,000 of work for $2,600, so every dollar is buying only about 77 cents of work.</li>
+<li><b>Actual cost versus planned value</b> answers… nothing useful. This is the comparison most status reports make (“we planned to spend $3,000 and we have only spent $2,600, great!”) and it is exactly the comparison that misleads.</li>
+</ul>
+<p>Now connect this to software. Swap “rooms” for features, such as “member sign-up,” “earn points at checkout” and “redeem a reward.” Each feature gets a budget. Planned value is the budget of the features that should be finished by today. Earned value is the budget of the features that are <i>actually</i> finished, tested and accepted. Actual cost is what you have paid for people’s time, tools and services.</p>
+</div>
+<div class="co insight"><div><svg><use href="#i-insight"/></svg>Key insight</div><p>Earned value is the trick that makes EVM work. It converts <i>progress</i> into <i>money</i>, using the plan’s own prices. Once progress and spending are in the same unit, you can compare them directly and do arithmetic with them. That is why EVM joins scope, schedule and cost into one view instead of three separate reports that never quite agree.</p></div>
+<div class="co analogy"><div><svg><use href="#i-analogy"/></svg>Analogy: the road trip</div><p>You plan to drive 600 km in six hours. After three hours, your plan says you should have covered 300 km (planned value). The map shows you have actually covered 240 km (earned value). The fuel gauge says you have used fuel worth 330 km of driving (actual cost). Without the map you might think “three hours gone, half-way there.” With all three numbers, you know you are behind, burning fuel faster than planned, and you can predict that you will arrive late and need an extra fill-up.</p></div>
+</section>
+
+<section class="s" id="s3">
+<p class="kicker">3 · Why you need it</p>
+<h2>EVM turns “I think we’re fine” into “here is where we will land”</h2>
+<div class="prose">
+<p>Every technique exists to solve a problem. Here are the five problems EVM was designed to solve, and why each one keeps happening without it.</p>
+<h3>1. The “90% done” syndrome</h3>
+<p>Tasks race to “90% done” and then sit there for weeks. The first 90% of a software task (writing the obvious code) feels fast. The last 10% (edge cases, bug fixing, testing on real devices, connecting to other systems) is slow and unpredictable. When people report progress by feel, the number climbs quickly and then stalls, and the stall is only visible in hindsight.</p>
+</div>
+
+<figure class="v" aria-labelledby="fig-90">
+<h4 id="fig-90">How the “90% done” syndrome looks over time</h4>
+<div class="sv"><svg class="ps-7" viewBox="0 0 700 260" role="img" aria-label="Reported percent complete climbs to 90 percent by week 6 and then creeps up slowly, reaching 100 percent only in week 11. The plan called for completion in week 8.">
+<g font-family="inherit" font-size="13" fill="var(--mute)">
+<g stroke="var(--line)"><line x1="60" y1="220" x2="680" y2="220"/><line x1="60" y1="40" x2="680" y2="40" stroke-dasharray="2 5"/><line x1="60" y1="58" x2="680" y2="58" stroke-dasharray="2 5"/></g>
+<text x="52" y="224" text-anchor="end">0%</text><text x="52" y="62" text-anchor="end">90%</text><text x="52" y="44" text-anchor="end">100%</text>
+<text x="60" y="240" text-anchor="middle">Wk 0</text><text x="284" y="240" text-anchor="middle">Wk 4</text><text x="508" y="240" text-anchor="middle">Wk 8</text><text x="676" y="240" text-anchor="middle">Wk 11</text>
+</g>
+<polyline points="60,220 508,40" fill="none" stroke="var(--pv)" stroke-width="3" stroke-dasharray="9 6"/>
+<polyline points="60,220 116,184 172,148 228,112 284,85 340,67 396,58 452,58 508,56.4 564,54.6 620,51 676,40" fill="none" stroke="var(--ink)" stroke-width="3.5"/>
+<rect x="396" y="64" width="230" height="44" rx="6" fill="var(--bg)" stroke="var(--line)"/>
+<text x="406" y="82" font-size="13" fill="var(--ink)" font-weight="600">Stuck at “90% done”</text><text x="406" y="100" font-size="13" fill="var(--mute)">for five weeks</text>
+<text x="300" y="150" font-size="14" fill="var(--pv)" font-weight="600">Plan: done in week 8</text>
+<text x="128" y="128" font-size="14" fill="var(--ink)" font-weight="600">Reported % complete</text>
+</svg></div>
+<figcaption>Illustrative pattern. Feelings-based progress rises fast, then stalls. EVM avoids this by counting only work that meets an agreed definition of “done.”</figcaption>
+</figure>
+
+<div class="prose">
+<h3>2. Spending is mistaken for progress</h3>
+<p>Many organisations track projects by comparing money spent with money planned. If you planned to spend $100,000 by March and spent $95,000, the project looks healthy. But that comparison says nothing about whether $95,000 worth of <i>work</i> was done. You might have spent the money and produced half the output. EVM adds the missing third number, earned value, so spending is always judged against results.</p>
+<h3>3. Late surprises</h3>
+<p>Studies of several hundred US Department of Defense contracts, notably by David Christensen in the 1990s, found that once a project is about 20% complete, its cost efficiency rarely changes by more than about 10% from then on. A project that is overspending early usually keeps overspending. That is the good news hidden in bad news: problems show up in the numbers early, often months before anyone would admit them in a meeting. EVM lets you see them while there is still time to act.</p>
+<h3>4. Subjective status reports</h3>
+<p>Green-amber-red status colours are often chosen by the person whose work is being judged. EVM ties status to arithmetic: if the numbers say you are 25% behind, the status is red, whatever the mood in the room.</p>
+<h3>5. No objective forecast</h3>
+<p>“When will it be done, and what will it cost?” is the question every sponsor asks. Without EVM the answer is a guess. With EVM it is a calculation based on how the project has actually performed so far, which you can explain, defend and update every month.</p>
+<h3>Who benefits, and how</h3>
+</div>
+<div class="grid3 ps-8">
+<div class="card"><h4>Sponsor</h4><p>The person who pays for and champions the project gets an early, honest warning and a forecast to make funding decisions with.</p></div>
+<div class="card"><h4>Project manager</h4><p>Sees exactly which part of the work is slipping, so action is targeted instead of “everyone work harder.”</p></div>
+<div class="card"><h4>Team</h4><p>Clear rules for when work counts as done end arguments about “how far along” something is, and protect people from pressure to over-report.</p></div>
+<div class="card"><h4>Finance</h4><p>Gets cost forecasts (not just spend-to-date) for cash-flow planning and budget reserves.</p></div>
+<div class="card"><h4>Client</h4><p>On contracted work, gets transparent evidence of progress that supports fair payment and fewer disputes.</p></div>
+</div>
+
+<figure class="v" aria-labelledby="fig-vs">
+<h4 id="fig-vs">The same project in month 4, reported two ways</h4>
+<div class="vs">
+<div>
+<h4>Without EVM <span class="pill ok"><svg><use href="#i-ok"/></svg>Green</span></h4>
+<dl><dt>Budget used</dt><dd>$180k of $300k (60%)</dd><dt>Team’s estimate</dt><dd>“About 65% done”</dd><dt>Time used</dt><dd>4 of 6 months</dd><dt>Forecast</dt><dd>“On budget, on time”</dd></dl>
+<p>Spending looks proportional to time and the team feels close. Nothing triggers action. The problem surfaces in month 6.</p>
+</div>
+<div>
+<h4>With EVM <span class="pill bad"><svg><use href="#i-bad"/></svg>Red</span></h4>
+<dl><dt>Planned value</dt><dd class="pv">$200k</dd><dt>Earned value</dt><dd class="ev">$150k (50% of the work)</dd><dt>Actual cost</dt><dd class="ac">$180k</dd><dt>Indices</dt><dd>Schedule 0.75 · Cost 0.83</dd><dt>Forecast</dt><dd>About $360k, finishing in month 7–8</dd></dl>
+<p>Only half the work is done, at 83 cents of value per dollar. Leadership gets two months’ warning and real options.</p>
+</div>
+</div>
+<figcaption>These are the month-4 figures of the case study in section 7. The data is identical; only the method of reading it differs.</figcaption>
+</figure>
+</section>
+
+<section class="s" id="s4">
+<p class="kicker">4 · When EVM fits</p>
+<h2>Can EVM be used on every project? No, and that is fine</h2>
+<div class="prose">
+<p>EVM is powerful but demanding. It measures performance <i>against a plan</i>, so it only works when a meaningful plan exists and progress against it can be measured. Four preconditions must hold:</p>
+<ol>
+<li><b>Defined scope.</b> You must know, at least for the current release or phase, what will be delivered. If “done” keeps moving, earned value has nothing stable to measure against.</li>
+<li><b>A baseline plan.</b> Scope broken down into pieces (a <span class="t" data-k="wbs">Work Breakdown Structure, or WBS</span>, which is a tree that splits the project into smaller deliverables), a schedule showing when each piece should be done, and a budget for each piece. Together these form the time-phased baseline.</li>
+<li><b>Measurable progress.</b> You need objective rules for when a piece of work counts as earned, such as “the feature has passed testing and the product owner accepted it.”</li>
+<li><b>Reliable cost tracking.</b> You need actual costs (usually hours logged × hourly rates, plus licences and services) captured against the same pieces of work, at least monthly.</li>
+</ol>
+<p>When any of these is missing, EVM produces numbers that look precise but mean little. That is worse than no numbers, because people trust them.</p>
+<h3>Projects that suit EVM best</h3>
+<ul>
+<li><b>Fixed-scope, fixed-price contracts.</b> Scope and budget are written into the contract, and both sides need objective evidence of progress. EVM was born here.</li>
+<li><b>Government and large enterprise programmes.</b> Large budgets, formal governance and audit requirements make the discipline worth the overhead; many governments require EVM above a contract-size threshold.</li>
+<li><b>System implementations and migrations.</b> Rolling out an accounting system or moving data centres to the cloud has clear deliverables (modules configured, systems migrated, users trained) that are easy to count.</li>
+<li><b>Construction-like, phased projects.</b> Work flows through clear stages (design, build, test, deploy) with tangible outputs at each stage.</li>
+<li><b>Hybrid projects with a stable release scope.</b> The team works in Agile sprints, but the scope of the release is agreed up front. The case study in section 7 is this type.</li>
+</ul>
+<h3>Projects that suit EVM less, and what to use instead</h3>
+</div>
+<div class="grid2 ps-9">
+<div class="card"><h4>Research and exploratory work</h4><p><b>Why EVM struggles:</b> you cannot budget the path to an answer you do not know yet. <b>Use instead:</b> time-boxed experiments with milestone or stage-gate reviews (a go/no-go decision at each gate), because what matters is what you learned, not how much was “built.”</p></div>
+<div class="card"><h4>Early-stage startup products</h4><p><b>Why EVM struggles:</b> scope changes weekly as you learn what customers want; the baseline would be out of date before it was approved. <b>Use instead:</b> burn-up charts, velocity and outcome metrics such as <span class="t" data-k="okr">Objectives and Key Results (OKRs)</span>, because success is measured in customer results, not in planned features delivered.</p></div>
+<div class="card"><h4>Discovery and innovation spikes</h4><p><b>Why EVM struggles:</b> a <span class="t" data-k="spike">spike</span> (a short investigation to answer a technical question) has no measurable output except a decision. <b>Use instead:</b> a fixed time-box and a simple “question answered: yes/no.”</p></div>
+<div class="card"><h4>Ongoing operations and support</h4><p><b>Why EVM struggles:</b> “business as usual” (BAU) work has no end point and no total scope, so there is no Budget at Completion. <b>Use instead:</b> <span class="t" data-k="sla">service-level agreements and objectives (SLA/SLO)</span> plus flow metrics such as cycle time and throughput, because operations are judged on reliability and speed of service.</p></div>
+<div class="card"><h4>Very small or short projects</h4><p><b>Why EVM struggles:</b> a four-week, two-person job finishes before the first monthly EVM report would be useful; the overhead exceeds the value. <b>Use instead:</b> a task board, a burn-down chart and a weekly budget check.</p></div>
+</div>
+
+<figure class="v" aria-labelledby="fig-mx">
+<h4 id="fig-mx">Suitability matrix: where does your project sit?</h4>
+<div class="mx">
+<div class="ya">Progress measurability: low → high</div>
+<div class="q ps-10"><h5>Agile tracking first <span class="pill warn"><svg><use href="#i-warn"/></svg>EVM per release only</span></h5><ul><li>Startup product, backlog still moving</li><li>New product before release scope is set</li></ul><p>Output is countable (stories done) but the target moves. Use burn-ups now; switch on Agile EVM once a release scope is agreed.</p></div>
+<div class="q hi ps-11"><h5>EVM sweet spot <span class="pill ok"><svg><use href="#i-ok"/></svg>Use EVM</span></h5><ul><li>Fixed-price contracts</li><li>Government and enterprise programmes</li><li>System implementations, migrations</li><li>Phased, construction-like builds</li><li>Hybrid with stable release scope</li></ul></div>
+<div class="q ps-12"><h5>Outcome and flow metrics <span class="pill bad"><svg><use href="#i-bad"/></svg>Skip EVM</span></h5><ul><li>Research and exploration</li><li>Innovation and discovery spikes</li></ul><p>Neither the target nor the progress can be pinned down. Judge learning and outcomes.</p></div>
+<div class="q ps-10"><h5>Milestones and stage gates <span class="pill warn"><svg><use href="#i-warn"/></svg>EVM with care</span></h5><ul><li>Regulatory or compliance programmes</li><li>Vendor-built “black box” components</li><li>Organisational change projects</li></ul><p>The end state is known but progress inside is hard to see. Use weighted milestones.</p></div>
+<div></div><div class="xa"><div class="ax"><span>low</span><span>Scope certainty</span><span>high</span></div></div>
+</div>
+<figcaption>Two questions decide fit: how sure are you of the scope, and how objectively can you measure progress? Ongoing operations sit off this map entirely, because they have no end point; use service-level metrics for them.</figcaption>
+</figure>
+
+<figure class="v" aria-labelledby="fig-flow">
+<h4 id="fig-flow">Interactive decision guide: should I use EVM?</h4>
+<p class="small ps-13">Answer each question in turn. Every “No” leads to an alternative, shown under the question.</p>
+<ol class="flow" id="flow">
+<li data-i="0"><span class="num">1</span><span class="qq">Does the work have a clear end point and defined deliverables, rather than being ongoing operations?</span><span class="exit">If no → treat it as operations: use SLA/SLO service metrics plus cycle time and throughput.</span><span class="btns"><button type="button" data-a="y">Yes</button><button type="button" data-a="n">No</button></span></li>
+<li data-i="1"><span class="num">2</span><span class="qq">Is the scope (at least of this release or phase) defined well enough to put a budget on each part?</span><span class="exit">If no → use burn-up charts, OKRs and Monte Carlo forecasts; revisit EVM once scope settles.</span><span class="btns"><button type="button" data-a="y">Yes</button><button type="button" data-a="n">No</button></span></li>
+<li data-i="2"><span class="num">3</span><span class="qq">Can you measure progress objectively, with a shared definition of “done” or verifiable milestones?</span><span class="exit">If no → use milestone or stage-gate tracking, and agree a definition of done before adding EVM.</span><span class="btns"><button type="button" data-a="y">Yes</button><button type="button" data-a="n">No</button></span></li>
+<li data-i="3"><span class="num">4</span><span class="qq">Can you capture actual costs (hours × rates, plus purchases) against the same pieces of work?</span><span class="exit">If no → fix time and cost tracking first; meanwhile run burn-ups plus a monthly budget check.</span><span class="btns"><button type="button" data-a="y">Yes</button><button type="button" data-a="n">No</button></span></li>
+<li data-i="4"><span class="num">5</span><span class="qq">Is the project big or long enough (roughly three months or more, or a budget that matters) to repay a small monthly reporting effort?</span><span class="exit">If no → keep it light: a burn-down chart and a weekly spend check are enough.</span><span class="btns"><button type="button" data-a="y">Yes</button><button type="button" data-a="n">No</button></span></li>
+<li data-i="5"><span class="num">6</span><span class="qq">Does the team deliver in short iterations (sprints)?</span><span class="exit">Yes → Agile EVM on a release baseline. No → classic EVM on the WBS. Mixed → hybrid (section 5).</span><span class="btns"><button type="button" data-a="y">Yes, sprints</button><button type="button" data-a="n">No, phases</button></span></li>
+</ol>
+<div id="dres" role="status" aria-live="polite"></div>
+<p class="ps-14"><button type="button" class="btn" id="dreset">Start over</button></p>
+</figure>
+
+<div class="prose"><h3>The alternatives, side by side</h3><p>None of these is “EVM-lite”; each answers a different question. Many teams combine one of them with EVM, for example a burn-up chart for the team and EVM for the steering committee.</p></div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Method</th><th>Use it when</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
+<tbody>
+<tr><td><b>Burn-up / burn-down chart</b></td><td>Agile teams tracking a sprint or release</td><td>Simple; a burn-up shows scope changes as a moving target line</td><td>No cost view; no forecast of final cost</td></tr>
+<tr><td><b>Velocity tracking</b></td><td>Stable team, estimating in story points</td><td>Quick sprint-level forecast of how much work fits</td><td>Points are not comparable across teams; easy to inflate</td></tr>
+<tr><td><b>Cumulative flow diagram</b></td><td>Work flows through stages (to do, doing, testing, done)</td><td>Shows bottlenecks and growing queues at a glance</td><td>Needs practice to read; says nothing about cost</td></tr>
+<tr><td><b>Flow metrics (cycle time, throughput)</b></td><td>Kanban teams, support and maintenance</td><td>Objective; based on finished items; good for predictability</td><td>Assumes items are of similar size</td></tr>
+<tr><td><b>Monte Carlo forecasting</b></td><td>Uncertain scope or delivery rate</td><td>Gives a range with probabilities (“85% chance by 12 May”)</td><td>Needs historical data and a tool; less intuitive</td></tr>
+<tr><td><b>Milestone / stage-gate tracking</b></td><td>Research, vendor work, regulated phases</td><td>Clear go/no-go decisions; low overhead</td><td>Coarse: progress between gates is invisible</td></tr>
+<tr><td><b>OKRs / outcome metrics</b></td><td>Products where results matter more than output</td><td>Focus on customer and business value</td><td>Weak for cost and schedule control</td></tr>
+<tr><td><b>SLA / SLO service metrics</b></td><td>Ongoing operations and support</td><td>Measures what users feel: uptime, response time</td><td>Not a project tool; no notion of “done”</td></tr>
+</tbody>
+</table>
+</div>
+<div class="co watch"><div><svg><use href="#i-watch"/></svg>Watch out</div><p>A common trap is using EVM because a governance template demands it, on work that fails the preconditions. You will get beautifully formatted numbers that nobody can act on. If EVM does not fit, say so and propose the right alternative.</p></div>
+</section>
+
+<section class="s" id="s5">
+<p class="kicker">5 · EVM for software</p>
+<h2>Software is invisible, so you must decide in advance what “done” means</h2>
+<div class="prose">
+<p>EVM was born in hardware projects, where you can walk onto a factory floor and count finished parts. Software is different in five ways, and each one changes how you apply EVM.</p>
+<ul>
+<li><b>The output is intangible.</b> You cannot look at half a login screen and see that it is half done. Progress has to be defined by rules, not by sight.</li>
+<li><b>“Almost done” bias.</b> Developers sincerely believe the remaining work is small, because they can see the code they wrote but not the bugs they have not found yet.</li>
+<li><b>Requirements change.</b> Users see an early version and ask for something different. Every change alters the scope you are measuring against.</li>
+<li><b>Quality problems hide inside progress.</b> A feature can be “finished” and then come back for weeks of rework when testers or users find defects. If you earned value when it was first finished, your progress was overstated.</li>
+<li><b>Estimates are mostly effort.</b> Software budgets are largely people’s time. That makes actual cost depend on accurate time logging, and makes estimates sensitive to who does the work.</li>
+</ul>
+</div>
+<div class="co analogy"><div><svg><use href="#i-analogy"/></svg>Analogy: baking for a wedding</div><p>You promise 200 cupcakes by Saturday. Is a tray of cupcakes that is baked but not yet iced “done”? To the baker it feels 80% done. To the bride it is 0% done; she cannot serve it. Software is the same: what counts is what the customer could actually use, which is why you need explicit earning rules.</p></div>
+
+<div class="prose">
+<h3>Earning rules: how much credit does unfinished work get?</h3>
+<p>An <span class="t" data-k="earningrule">earning rule</span> is the agreed method for converting progress into earned value. You choose it per type of work, before the work starts, and you do not change it halfway through. The main options:</p>
+<ul>
+<li><b>0/100.</b> Nothing is earned until the work is completely done; then 100% is earned. <i>Pros:</i> impossible to fudge. <i>Cons:</i> progress looks lumpy and late for long tasks. Best for small items that take a sprint or less, such as user stories.</li>
+<li><b>50/50.</b> Half the value is earned when the work starts, the rest when it finishes. <i>Pros:</i> smoother curve, still simple. <i>Cons:</i> starting lots of tasks inflates progress. Best for tasks of one to two reporting periods.</li>
+<li><b>20/80.</b> 20% on start, 80% on finish. A more conservative version of 50/50, useful where starting is easy but finishing is hard, which describes most software.</li>
+<li><b>Weighted milestones.</b> Larger work is split into verifiable milestones, each worth a set share of the budget (for example “interface agreed 20%, code complete 40%, tested 20%, accepted 20%”). <i>Pros:</i> objective and fair for long work. <i>Cons:</i> takes effort to define good milestones.</li>
+<li><b>Percent complete.</b> Someone estimates the percentage done. <i>Pros:</i> easy. <i>Cons:</i> subjective; it is exactly the “90% done” problem. Use only with strong checks, such as an independent reviewer.</li>
+<li><b>Level of effort.</b> For ongoing support work with no product of its own, such as project management, earned value is simply set equal to planned value. Keep it small: it can never show a variance, so it hides problems.</li>
+</ul>
+</div>
+
+<figure class="v" aria-labelledby="fig-er">
+<h4 id="fig-er">Same task, five rules: a $10,000 feature that is about 70% built</h4>
+<div class="er">
+<div><span>0/100</span><span class="tr"><i class="ps-15"></i></span><b>$0</b></div>
+<div><span>20/80</span><span class="tr"><i class="ps-16"></i></span><b>$2,000</b></div>
+<div><span>50/50</span><span class="tr"><i class="ps-17"></i></span><b>$5,000</b></div>
+<div><span>Weighted milestones</span><span class="tr"><i class="ps-18"></i></span><b>$6,000</b></div>
+<div><span>Percent complete</span><span class="tr"><i class="ps-19"></i></span><b>$7,000</b></div>
+</div>
+<figcaption>Dashed line: the developer’s estimate of 70% done. Milestones here are design 20% and code complete 40% (both done), with testing 20% and acceptance 20% still open. Conservative rules earn less until the work is proven, which is exactly the point.</figcaption>
+</figure>
+
+<div class="prose">
+<h3>Why the Definition of Done matters</h3>
+<p>A <span class="t" data-k="dod">Definition of Done (DoD)</span> is a team’s shared checklist that every piece of work must pass before it counts as finished, for example: code reviewed, automated tests passing, tested on target devices, documentation updated, accepted by the product owner. In software EVM, the Definition of Done <i>is</i> your earning rule. If “done” means only “code written,” earned value will run ahead of reality and the gap will appear later as rework. A strict DoD is the single most effective way to make software EVM honest.</p>
+
+<h3>EVM in Waterfall, Agile and hybrid projects</h3>
+<p><b><span class="t" data-k="waterfall">Waterfall</span></b> (a traditional approach in which the project moves through sequential phases: requirements, design, build, test, deploy) fits classic EVM naturally. You break the scope into a WBS, budget each work package (the lowest-level piece of the WBS that has its own budget, owner and schedule), and earn value as work packages or their milestones complete.</p>
+<p><b><span class="t" data-k="agile">Agile</span></b> approaches deliver working software in short cycles called sprints, usually two weeks. Scope is described as a backlog of user stories (small, user-visible features), sized in <span class="t" data-k="storypoint">story points</span> (a relative measure of effort and complexity). <b>Agile EVM</b>, a method described by Tamara Sulaiman and colleagues in 2006, maps EVM onto these concepts:</p>
+</div>
+
+<figure class="v" aria-labelledby="fig-map">
+<h4 id="fig-map">How classic EVM maps onto Agile</h4>
+<div class="map">
+<div><b>Total scope (WBS)</b><span>→</span><span>Release backlog, total story points agreed at release planning</span></div>
+<div><b>Budget at Completion</b><span>→</span><span>Release budget (team cost per sprint × planned sprints)</span></div>
+<div><b class="pv">Planned Value</b><span>→</span><span>Sprints completed ÷ planned sprints × release budget</span></div>
+<div><b class="ev">Earned Value</b><span>→</span><span>Story points Done ÷ total release points × release budget</span></div>
+<div><b class="ac">Actual Cost</b><span>→</span><span>Team cost actually incurred to date (timesheets × rates, plus tools)</span></div>
+<div><b>Earning rule</b><span>→</span><span>0/100 per story, judged by the Definition of Done</span></div>
+</div>
+</figure>
+
+<div class="ex"><b>Worked example: Agile EVM</b>A release has 200 story points, 10 planned sprints and a budget of $250,000. After sprint 4, the team has completed 70 points and spent $110,000.<br>
+<span class="pv">PV</span> = 4 ÷ 10 × $250,000 = <b>$100,000</b> · <span class="ev">EV</span> = 70 ÷ 200 × $250,000 = <b>$87,500</b> · <span class="ac">AC</span> = <b>$110,000</b>.<br>
+Schedule index = 87,500 ÷ 100,000 = <b>0.875</b>; cost index = 87,500 ÷ 110,000 = <b>0.80</b>. Forecast cost = 250,000 ÷ 0.80 ≈ <b>$314,000</b>.</div>
+
+<div class="prose">
+<p>Two practical notes. First, if scope is added to the release, total points grow, so each point is worth less money; record that as a scope change and adjust the baseline formally (step 9 below), or Agile EVM silently loses meaning. Second, never compare one team’s points with another’s; points are a private currency.</p>
+<p><b>Hybrid approaches</b> combine the two. A typical pattern, and the one in our case study: the release scope and budget are fixed and broken into a WBS (so leadership gets classic EVM), while the team builds each work package in sprints and earns value story by story. Non-sprint work such as a vendor integration uses weighted milestones.</p>
+<h3>Implementing EVM: nine steps</h3>
+</div>
+
+<ol class="steps">
+<li><b>Define scope and the WBS</b><span>Break the deliverable into a tree down to work packages small enough to estimate (typically 2–8 weeks of work, a handful of people).</span></li>
+<li><b>Estimate and budget</b><span>Estimate each work package bottom-up, add them up to the Budget at Completion. Hold contingency and management reserve separately, outside the measured baseline.</span></li>
+<li><b>Create the time-phased baseline</b><span>Schedule each work package and spread its budget over time. Add up the cumulative planned value; plotted, it forms an <span class="t" data-k="scurve">S-curve</span>: slow at the start (small team, set-up), steep in the middle (full team building), flattening at the end (testing, hand-over).</span></li>
+<li><b>Choose earning rules</b><span>Pick a rule per work package and write it down. Agree the Definition of Done.</span></li>
+<li><b>Collect actual costs</b><span>Time logged against work packages or sprints, at agreed rates, plus purchases. Same structure as the budget, or the comparison breaks.</span></li>
+<li><b>Calculate the metrics</b><span>Each reporting period (monthly is common; per sprint for Agile), compute variances, indices and forecasts.</span></li>
+<li><b>Analyse and forecast</b><span>Drill down to find <i>which</i> work package drives the variance and <i>why</i>. Compare forecasts with the team’s own bottom-up view.</span></li>
+<li><b>Act</b><span>Decide: recover, re-plan, cut scope, add funds or accept. EVM that does not lead to decisions is just paperwork.</span></li>
+<li><b>Re-baseline only through change control</b><span>When scope or funding genuinely changes, update the baseline through a formal, documented approval process. Keep history; never redraw the plan just to make the numbers look green.</span></li>
+</ol>
+</section>
+
+<section class="s" id="s6">
+<p class="kicker">6 · The formula toolkit</p>
+<h2>Eleven formulas, one running example</h2>
+<div class="prose">
+<p>All the formulas below use the same small example, so you can follow every number. A company is building an online booking website. The <b>Budget at Completion is $100,000</b> and the plan is 10 weeks. At the end of week 5:</p>
+</div>
+<div class="kv"><div class="ps-3"><span>Budget at Completion</span><b>$100,000</b></div><div class="ps-4"><span>Planned value</span><b class="pv">$50,000</b></div><div class="ps-5"><span>Earned value</span><b class="ev">$40,000</b></div><div class="ps-6"><span>Actual cost</span><b class="ac">$45,000</b></div></div>
+
+<div class="prose"><h3>Variances: how far off, in dollars</h3></div>
+<div class="fc">
+<article><h4>Schedule Variance (SV)</h4><div class="f">SV = EV − PV</div><dl>
+<dt>Measures</dt><dd>The value of work you are ahead of (+) or behind (−) plan.</dd>
+<dt>Example</dt><dd>40,000 − 50,000 = <b>−$10,000</b>: $10,000 of planned work is not done yet.</dd>
+<dt>Read it</dt><dd>Negative = behind schedule; zero = on plan; positive = ahead.</dd>
+<dt>Act</dt><dd>Find the late work packages; check whether they sit on the critical path (the chain of tasks that sets the finish date).</dd>
+<dt>Limits</dt><dd>Measured in money, not days. Being behind on non-critical work may not delay the finish. Always returns to zero at the end, even if you finish late.</dd></dl></article>
+<article><h4>Cost Variance (CV)</h4><div class="f">CV = EV − AC</div><dl>
+<dt>Measures</dt><dd>Whether the work done cost more (−) or less (+) than its budget.</dd>
+<dt>Example</dt><dd>40,000 − 45,000 = <b>−$5,000</b>: the finished work cost $5,000 more than planned.</dd>
+<dt>Read it</dt><dd>Negative = over cost; positive = under cost.</dd>
+<dt>Act</dt><dd>Find the cause: rework, higher rates, under-estimated work, or a one-off purchase.</dd>
+<dt>Limits</dt><dd>Cumulative figures can hide a recent turn for the worse; check the latest period too.</dd></dl></article>
+</div>
+
+<div class="prose"><h3>Indices: how efficient, as a ratio</h3><p>Variances tell you the size of a problem in dollars. Indices tell you the <i>rate</i>, which makes projects of different sizes comparable and feeds the forecasts.</p></div>
+<div class="fc">
+<article><h4>Schedule Performance Index (SPI)</h4><div class="f">SPI = EV ÷ PV</div><dl>
+<dt>Measures</dt><dd>How fast work is getting done compared with the plan.</dd>
+<dt>Example</dt><dd>40,000 ÷ 50,000 = <b>0.80</b>: you are progressing at 80% of the planned rate.</dd>
+<dt>Read it</dt><dd>Below 1 = behind; 1 = on plan; above 1 = ahead.</dd>
+<dt>Act</dt><dd>Below about 0.90, ask whether the team is understaffed, blocked or over-committed.</dd>
+<dt>Limits</dt><dd>Drifts back to 1.0 near the end, even for late projects (see Earned Schedule below).</dd></dl></article>
+<article><h4>Cost Performance Index (CPI)</h4><div class="f">CPI = EV ÷ AC</div><dl>
+<dt>Measures</dt><dd>How much work each dollar buys.</dd>
+<dt>Example</dt><dd>40,000 ÷ 45,000 = <b>0.89</b>: each $1 spent earns 89 cents of planned work.</dd>
+<dt>Read it</dt><dd>Below 1 = over cost; above 1 = under cost.</dd>
+<dt>Act</dt><dd>Below about 0.90, treat it as a forecast of overrun, not a blip; it rarely recovers by itself.</dd>
+<dt>Limits</dt><dd>Only as good as the earning rules and time logging. A high CPI can mean the team is skipping testing.</dd></dl></article>
+</div>
+
+<div class="co plain"><div><svg><use href="#i-plain"/></svg>In plain English: the interpretation rule</div><p>For SPI, CPI and the other indices: <b>above 1 is good, exactly 1 is on plan, below 1 is a problem.</b> Many organisations use bands: 0.95 or above is green, 0.90–0.95 amber, below 0.90 red. The nuance: a value far <i>above</i> 1 (say 1.3) is not automatically good news. It often means the estimates were padded, the earning rules are too generous, or quality work is being skipped. Investigate surprises in both directions.</p></div>
+
+<div class="prose"><h3>Forecasts: where will we end up?</h3>
+<p>The <b><span class="t" data-k="eac">Estimate at Completion (EAC)</span></b> is your forecast of the total cost when the project finishes. There is no single correct formula; each one makes a different assumption about the future, and choosing the right assumption is a judgement call.</p></div>
+<div class="fc">
+<article><h4>EAC, typical: current efficiency continues</h4><div class="f">EAC = BAC ÷ CPI</div><dl>
+<dt>Example</dt><dd>100,000 ÷ 0.889 = <b>$112,500</b></dd>
+<dt>Assumes</dt><dd>The rest of the work will cost what the work so far has cost.</dd>
+<dt>Use when</dt><dd>The overrun comes from something lasting, such as optimistic estimates or a less experienced team. This is the default and the most reliable once a project is 20% or more complete.</dd></dl></article>
+<article><h4>EAC, atypical: the problem was a one-off</h4><div class="f">EAC = AC + (BAC − EV)</div><dl>
+<dt>Example</dt><dd>45,000 + (100,000 − 40,000) = <b>$105,000</b></dd>
+<dt>Assumes</dt><dd>The remaining work will go exactly to plan.</dd>
+<dt>Use when</dt><dd>The variance has a specific cause that will not recur, such as a one-time licence purchase. It is the most optimistic option; be ready to defend it.</dd></dl></article>
+<article><h4>EAC, cost and schedule pressure</h4><div class="f">EAC = AC + (BAC − EV) ÷ (CPI × SPI)</div><dl>
+<dt>Example</dt><dd>45,000 + 60,000 ÷ (0.889 × 0.80) = 45,000 + 60,000 ÷ 0.711 = <b>$129,375</b></dd>
+<dt>Assumes</dt><dd>Being behind schedule will also cost money, for example overtime or extra people to hit a fixed date.</dd>
+<dt>Use when</dt><dd>The deadline cannot move. Usually the most pessimistic option; a useful upper bound.</dd></dl></article>
+<article><h4>Estimate to Complete (ETC)</h4><div class="f">ETC = EAC − AC</div><dl>
+<dt>Measures</dt><dd>How much more money the remaining work will need.</dd>
+<dt>Example</dt><dd>112,500 − 45,000 = <b>$67,500</b> (using the typical EAC).</dd>
+<dt>Act</dt><dd>Compare with the money left in the budget ($55,000) and with a fresh bottom-up estimate from the team. If they disagree, find out why.</dd></dl></article>
+<article><h4>Variance at Completion (VAC)</h4><div class="f">VAC = BAC − EAC</div><dl>
+<dt>Measures</dt><dd>The overrun (−) or saving (+) expected at the end.</dd>
+<dt>Example</dt><dd>100,000 − 112,500 = <b>−$12,500</b>, a 12.5% overrun.</dd>
+<dt>Act</dt><dd>This is the figure a sponsor needs for funding decisions. Report it as a range across the EAC methods ($105,000 to $129,375 here).</dd></dl></article>
+<article><h4>To-Complete Performance Index (TCPI)</h4><div class="f">TCPI = (BAC − EV) ÷ (BAC − AC)</div><dl>
+<dt>Measures</dt><dd>The efficiency you would need from now on to finish on the original budget: work remaining ÷ money remaining.</dd>
+<dt>Example</dt><dd>60,000 ÷ 55,000 = <b>1.09</b>: every future dollar must earn $1.09, while today each earns $0.89.</dd>
+<dt>Read it</dt><dd>If TCPI exceeds CPI by more than about 0.1, the budget target is very unlikely; plan for a new target instead of hoping.</dd>
+<dt>Variant</dt><dd>Against an approved new target: (BAC − EV) ÷ (EAC − AC) = 60,000 ÷ 67,500 = 0.89.</dd></dl></article>
+</div>
+
+<div class="prose">
+<h3>The weakness of SPI, and the fix: Earned Schedule</h3>
+<p>SPI has a known flaw. At the end of any project, all the work is done, so earned value equals the full budget, and so does planned value. SPI therefore returns to 1.0 at completion, <i>even if the project finished months late</i>. In the last third of a project, SPI drifts upward and stops being a reliable signal.</p>
+<p><b><span class="t" data-k="es">Earned Schedule (ES)</span></b>, introduced by Walt Lipke in 2003, fixes this by measuring schedule in <i>time</i> instead of money. It asks: “At what point in the plan <i>should</i> we have earned the value we have earned today?”</p>
+<p class="formula">ES = C + (EV − PV<sub>C</sub>) ÷ (PV<sub>C+1</sub> − PV<sub>C</sub>)</p>
+<p>Here C is the last whole period in which cumulative planned value was no more than today’s earned value. Then the time-based indices are <b>SPI(t) = ES ÷ AT</b> and <b>SV(t) = ES − AT</b>, where AT is the actual time elapsed.</p>
+</div>
+<div class="ex"><b>Worked example: Earned Schedule</b>A project’s cumulative plan is $30,000 by month 3 and $42,000 by month 4. At the end of month 5 the earned value is $36,000. ES = 3 + (36,000 − 30,000) ÷ (42,000 − 30,000) = <b>3.5 months</b>. So after 5 months you have done 3.5 months’ worth of planned work: SV(t) = 3.5 − 5 = <b>−1.5 months</b>, SPI(t) = 3.5 ÷ 5 = <b>0.70</b>. A simple finish forecast is planned duration ÷ SPI(t).</div>
+
+<figure class="v" aria-labelledby="fig-es">
+<h4 id="fig-es">SPI drifts to 1.0 at the end; SPI(t) keeps telling the truth</h4>
+<div class="sv"><svg class="ps-7" viewBox="0 0 700 250" role="img" aria-label="Illustrative project planned for 10 months that finishes in month 12. Cost-based SPI rises from about 0.8 to 1.0 at the end. Time-based SPI stays around 0.83.">
+<g font-family="inherit" font-size="13" fill="var(--mute)">
+<g stroke="var(--line)"><line x1="60" y1="210" x2="680" y2="210"/><line x1="60" y1="50" x2="680" y2="50" stroke-dasharray="2 5"/><line x1="60" y1="130" x2="680" y2="130" stroke-dasharray="2 5"/></g>
+<text x="52" y="214" text-anchor="end">0.6</text><text x="52" y="134" text-anchor="end">0.8</text><text x="52" y="54" text-anchor="end">1.0</text>
+<text x="60" y="230" text-anchor="middle">M1</text><text x="285" y="230" text-anchor="middle">M5</text><text x="567" y="230" text-anchor="middle">M10 (plan)</text><text x="680" y="230" text-anchor="middle">M12</text>
+</g>
+<polyline points="60,130 116,130 172,134 229,130 285,126 341,118 398,106 454,90 510,70 567,58 623,52 680,50" fill="none" stroke="var(--ink)" stroke-width="3.5"/>
+<polyline points="60,130 116,128 172,130 229,129 285,127 341,128 398,128 454,128 510,127 567,127 623,128 680,128" fill="none" stroke="var(--acc)" stroke-width="3.5" stroke-dasharray="10 5"/>
+<text x="470" y="80" font-size="14" font-weight="600" fill="var(--ink)" text-anchor="end">SPI climbs to 1.00</text>
+<text x="470" y="155" font-size="14" font-weight="600" fill="var(--acc)">SPI(t) stays ≈ 0.83</text>
+<line x1="567" y1="40" x2="567" y2="210" stroke="var(--mute)" stroke-dasharray="3 4"/>
+</svg></div>
+<figcaption>Illustrative: a 10-month plan that actually takes 12 months. At the end, SPI = 1.00 although the project is two months late; SPI(t) = 10 ÷ 12 = 0.83.</figcaption>
+</figure>
+
+<figure class="v" aria-labelledby="fig-calc" id="calculator">
+<h4 id="fig-calc">EVM calculator</h4>
+<p class="small ps-13">Type your own numbers or load a preset. Everything recalculates as you type.</p>
+<div class="calc">
+<form id="cform" autocomplete="off">
+<div class="presets" role="group" aria-label="Presets">
+<button type="button" data-p="100000,50000,40000,45000">Booking site</button>
+<button type="button" data-p="300000,75000,63000,60000">Case: month 2</button>
+<button type="button" data-p="300000,200000,150000,180000" aria-pressed="true">Case: month 4</button>
+<button type="button" data-p="270000,270000,270000,310000">Case: close</button>
+</div>
+<label for="cbac">Budget at Completion (BAC), $<input id="cbac" inputmode="decimal" value="300000"></label>
+<label for="cpv"><span class="ps-20">Planned Value (PV), $</span><input id="cpv" inputmode="decimal" value="200000"></label>
+<label for="cev"><span class="ps-21">Earned Value (EV), $</span><input id="cev" inputmode="decimal" value="150000"></label>
+<label for="cac"><span class="ps-22">Actual Cost (AC), $</span><input id="cac" inputmode="decimal" value="180000"></label>
+</form>
+<div>
+<div class="out" id="cout"></div>
+<div id="cmsg" aria-live="polite"></div>
+</div>
+</div>
+</figure>
+</section>
+
+<section class="s" id="s7">
+<p class="kicker">7 · Case study</p>
+<h2>Northfield Rewards: a loyalty app, from first plan to final invoice</h2>
+<p class="sample">The company, people and figures in this case study are invented for teaching. Every number is internally consistent and has been recalculated.</p>
+<div class="prose">
+<p><b>Northfield Market</b> is a mid-sized retail chain with 80 grocery stores. Its leadership wants a customer loyalty programme: shoppers earn points on every purchase and redeem them for rewards. The project, called <b>Northfield Rewards</b>, has four parts:</p>
+<ul>
+<li>an <b>iOS app</b> and an <b>Android app</b> for customers: sign up, show a digital membership card at the till, earn points, check the balance, redeem rewards and see personalised offers;</li>
+<li>an <b>admin web portal</b> for staff to manage rewards and offers, look up customers and run reports;</li>
+<li>an <b>integration with the existing <span class="t" data-k="pos">point-of-sale (POS)</span> system</b>, the software running the stores’ tills, which comes from an outside vendor;</li>
+<li>a fun extra: <b>referral and badges</b>, where members earn badges and invite friends.</li>
+</ul>
+<p><b>The cast.</b> <b>Grace Tan</b>, Chief Operating Officer, is the project sponsor: she owns the budget and makes the big calls. <b>Daniel Okoro</b> is the project manager (PM). <b>Priya Nair</b> is the tech lead, responsible for the technical design and the backend. Around them is a team of about seven: Leo (integration developer), iOS and Android developers, a web developer, a quality assurance (QA) tester, and a part-time user-experience (UX) designer. <b>Marco Silva</b>, the marketing director, is the most important internal customer.</p>
+<p><b>The deal.</b> Budget at Completion: <b>$300,000</b>. Duration: <b>6 months</b>. Approach: <span class="t" data-k="hybrid">hybrid</span>. The release scope is fixed and broken into a WBS, but the team builds it in two-week sprints. Grace also holds a <span class="t" data-k="mr">management reserve</span> of $40,000, money set aside for the unexpected. It is deliberately kept <i>outside</i> the $300,000 baseline so that it cannot quietly hide overruns.</p>
+</div>
+
+<figure class="v" aria-labelledby="fig-tl">
+<h4 id="fig-tl">The story at a glance</h4>
+<ol class="tl">
+<li class="ps-3"><span class="m">Start</span><span class="d"></span><span class="x"><span class="ty">Plan</span><b>Baseline approved</b>$300,000 over 6 months; $40,000 management reserve held by Grace.</span></li>
+<li class="ps-10"><span class="m">Month 1</span><span class="d"></span><span class="x"><span class="ty">Risk</span><b>Android developer not yet hired</b>The recruitment agency needs five more weeks. Design and backend start on time.</span></li>
+<li class="ps-4"><span class="m">Month 2</span><span class="d"></span><span class="x"><span class="ty">Checkpoint 1</span><b>Behind but under budget</b>Schedule index 0.84, cost index 1.05. Daniel reports amber, not green.</span></li>
+<li class="ps-12"><span class="m">Month 3</span><span class="d"></span><span class="x"><span class="ty">Problem</span><b>POS integration harder than expected</b>The vendor’s test system is out of date; work must be redone.</span></li>
+<li class="ps-12"><span class="m">Month 4</span><span class="d"></span><span class="x"><span class="ty">Problem</span><b>Leo resigns; marketing asks for “VIP tiers”</b>The integration expert leaves mid-month. Marco requests a new feature.</span></li>
+<li class="ps-4"><span class="m">Month 4</span><span class="d"></span><span class="x"><span class="ty">Checkpoint 2</span><b>Red: forecast $360,000</b>Schedule index 0.75, cost index 0.83.</span></li>
+<li class="ps-11"><span class="m">Month 4</span><span class="d"></span><span class="x"><span class="ty">Decision</span><b>Change request CR-07 approved</b>Cut referral and badges to Phase 2, extend to month 7, hire a POS specialist, fund up to $325,000.</span></li>
+<li class="ps-11"><span class="m">Month 6</span><span class="d"></span><span class="x"><span class="ty">Milestone</span><b>Pilot passes in three stores</b>Points earned and redeemed at real tills.</span></li>
+<li class="ps-3"><span class="m">Month 7</span><span class="d"></span><span class="x"><span class="ty">Close</span><b>Launch in all 80 stores</b>Final cost $310,000.</span></li>
+</ol>
+</figure>
+
+<div class="prose">
+<h3>a) Planning: scope, WBS and the baseline</h3>
+<p>Daniel and Priya break the scope into a Work Breakdown Structure. Each box at the bottom is a <span class="t" data-k="workpackage">work package</span>: a piece of work with its own budget, owner, schedule and earning rule. The budgets come from bottom-up estimates by the people who will do the work, priced at blended team rates.</p>
+</div>
+
+<figure class="v" aria-labelledby="fig-wbs">
+<h4 id="fig-wbs">Work Breakdown Structure with budgets and earning rules</h4>
+<div class="wbs">
+<div class="root">1.0 Northfield Rewards<small>Budget at Completion $300,000</small></div>
+<div class="kids">
+<div class="wp"><b>1.1 Project management &amp; requirements</b><span class="bud">$21,000</span><div class="bar"><i class="ps-23"></i></div><span class="r">Level of effort · Daniel</span></div>
+<div class="wp"><b>1.2 UX/UI design</b><span class="bud">$24,000</span><div class="bar"><i class="ps-24"></i></div><span class="r">0/100 per story · designer</span></div>
+<div class="wp"><b>1.3 Backend &amp; loyalty engine</b><span class="bud">$48,000</span><div class="bar"><i class="ps-25"></i></div><span class="r">0/100 per story · Priya</span></div>
+<div class="wp"><b>1.4 POS integration</b><span class="bud">$36,000</span><div class="bar"><i class="ps-26"></i></div><span class="r">Weighted milestones · Leo</span></div>
+<div class="wp"><b>1.5 iOS app</b><span class="bud">$39,000</span><div class="bar"><i class="ps-27"></i></div><span class="r">0/100 per story · iOS dev</span></div>
+<div class="wp"><b>1.6 Android app</b><span class="bud">$39,000</span><div class="bar"><i class="ps-27"></i></div><span class="r">0/100 per story · Android dev</span></div>
+<div class="wp"><b>1.7 Admin web portal</b><span class="bud">$27,000</span><div class="bar"><i class="ps-28"></i></div><span class="r">0/100 per story · web dev</span></div>
+<div class="wp cut"><b>1.8 Referral &amp; badges</b><span class="bud">$30,000</span><div class="bar"><i class="ps-29"></i></div><span class="r">0/100 per story · planned for months 5–6. <b class="ps-30">Moved to Phase 2 in month 4.</b></span></div>
+<div class="wp"><b>1.9 Testing, security &amp; launch</b><span class="bud">$36,000</span><div class="bar"><i class="ps-26"></i></div><span class="r">50/50 per activity · QA</span></div>
+</div>
+</div>
+<figcaption>Bars show each work package’s share of the $300,000 budget. The nine budgets add up exactly to the Budget at Completion.</figcaption>
+</figure>
+
+<div class="prose">
+<p>Next, Daniel schedules every work package and spreads its budget across the six months. The month-by-month planned value is $30,000, $45,000, $60,000, $65,000, $60,000 and $40,000. Added up cumulatively, that gives <span class="pv">$30k, $75k, $135k, $200k, $260k and $300k</span>. Plotted, it forms the classic S-curve: a slow start while the team forms and designs, a steep middle when everyone is building, and a gentle finish during testing and launch. You can see it as the dashed blue line in the dashboard below.</p>
+
+<h3>b) Earning rules, and why these ones</h3>
+<ul>
+<li><b>Design and build work packages (1.2, 1.3, 1.5–1.8)</b> use <b>0/100 per user story</b>. A story earns its points only when it meets the team’s Definition of Done: code reviewed, automated tests passing, tested on real phones, accepted by the product owner from Marco’s team. A work package’s earned value is its budget × (story points done ÷ total story points). Stories are small, so 0/100 is accurate without being lumpy.</li>
+<li><b>POS integration (1.4)</b> depends on an outside vendor and cannot be split into stories neatly, so it uses <b>weighted milestones</b>: interface specification signed ($6,000), test connection working ($6,000), points earned on a real purchase end to end ($12,000), reward redeemed at a till ($6,000), pilot passed in three stores ($6,000).</li>
+<li><b>Testing, security and launch (1.9)</b> uses <b>50/50 per activity</b> (security review, performance test, app-store submission and so on), because each activity is short and clearly started or finished.</li>
+<li><b>Project management (1.1)</b> uses <b>level of effort</b>: it earns whatever it plans. Daniel accepts this because it is only 7% of the budget, and he notes that this slice can never show a problem.</li>
+</ul>
+</div>
+
+<figure class="v" aria-labelledby="fig-dash" id="dashboard">
+<h4 id="fig-dash">Dashboard: follow the project month by month</h4>
+<div class="dash">
+<div class="dctl">
+<div class="tabs" role="tablist" aria-label="Checkpoints">
+<button type="button" role="tab" data-m="2" aria-selected="true">Checkpoint 1 · month 2</button>
+<button type="button" role="tab" data-m="4" aria-selected="false">Checkpoint 2 · month 4</button>
+<button type="button" role="tab" data-m="7" aria-selected="false">Project close · month 7</button>
+</div>
+<label class="rng" for="mon">Month <input type="range" id="mon" min="0" max="7" step="1" value="2"><b id="monv">2</b></label>
+</div>
+<div class="lg" aria-hidden="true">
+<span><svg viewBox="0 0 30 10"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--pv)" stroke-width="3" stroke-dasharray="7 4"/></svg>Planned value, original</span>
+<span><svg viewBox="0 0 30 10"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--pv)" stroke-width="3" stroke-dasharray="2 3"/></svg>Planned value, revised</span>
+<span><svg viewBox="0 0 30 10"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--ev)" stroke-width="4"/></svg>Earned value</span>
+<span><svg viewBox="0 0 30 10"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--ac)" stroke-width="4"/></svg>Actual cost</span>
+</div>
+<div class="drow">
+<svg id="sc" role="img" aria-label="S-curve of planned value, earned value and actual cost for the case study"></svg>
+<div class="rd" aria-live="polite">
+<h5 id="rdh">End of month 2</h5>
+<p class="note" id="rdn"></p>
+<dl id="rdl"></dl>
+<div class="gauges" id="rdg"></div>
+</div>
+</div>
+<div class="drow">
+<svg id="qd" role="img" aria-label="Performance quadrant plotting cost index against schedule index, month by month"></svg>
+<div class="rd"><h5>Reading the quadrant</h5><p class="note ps-31">Each dot is one month-end, plotted by schedule index (across) and cost index (up). Top right is the place to be; bottom left means late <i>and</i> over cost. Watch the trail: it drops into “late and over cost” in months 3–4, then climbs back toward the line once the plan is fixed.</p></div>
+</div>
+</div>
+<figcaption>Values are cumulative. From month 5 the revised baseline (approved at checkpoint 2) is the yardstick; the original plan stays on the chart for comparison.</figcaption>
+</figure>
+
+<div class="prose">
+<h3>c) Checkpoint 1: end of month 2</h3>
+<p>Daniel collects the numbers. The plan said $75,000 of work should be done. Counting only stories that met the Definition of Done, plus completed milestones, the team has earned $63,000. Timesheets and invoices show $60,000 spent.</p>
+</div>
+<div class="kv"><div class="ps-4"><span>Planned value</span><b class="pv">$75,000</b></div><div class="ps-5"><span>Earned value</span><b class="ev">$63,000</b></div><div class="ps-6"><span>Actual cost</span><b class="ac">$60,000</b></div></div>
+<div class="gauges ps-32" data-spi="0.84" data-cpi="1.05"></div>
+<div class="ex"><b>The calculations</b>
+SV = 63,000 − 75,000 = <b>−$12,000</b> · CV = 63,000 − 60,000 = <b>+$3,000</b><br>
+SPI = 63,000 ÷ 75,000 = <b>0.84</b> · CPI = 63,000 ÷ 60,000 = <b>1.05</b><br>
+EAC typical = 300,000 ÷ 1.05 = <b>$285,714</b> · EAC atypical = 60,000 + 237,000 = <b>$297,000</b> · EAC with schedule pressure = 60,000 + 237,000 ÷ (1.05 × 0.84) = <b>$328,707</b><br>
+TCPI = 237,000 ÷ 240,000 = <b>0.99</b> · Earned Schedule = 1 + (63,000 − 30,000) ÷ (75,000 − 30,000) = <b>1.73 months</b>, so about a week behind (SV(t) = −0.27 months).</div>
+<div class="prose">
+<p><b>In plain language:</b> the project is behind schedule but under budget. On a traditional report, that reads as mixed-to-good news: “a little slow, but saving money.” The typical forecast even says the project will finish $14,000 <i>under</i> budget.</p>
+</div>
+<div class="co watch"><div><svg><use href="#i-watch"/></svg>Watch out: why “behind but under budget” can be a trap</div><p>Daniel asks <i>why</i> the cost index is above 1. The answer: the Android developer has not started yet, so a whole stream of work is not happening, and nobody is being paid for it. The project is not efficient; it is <b>understaffed</b>. Spending is low because work is low. When the Android developer joins, spending will rise to full speed, and the missed Android work still has to be caught up. The third forecast, which accounts for schedule pressure, already hints at this: $328,707, nearly 10% over budget.</p></div>
+<div class="prose">
+<p><b>Decision.</b> Daniel reports <b>amber</b>, not green, and explains the trap in one sentence to Grace. Actions: the Android developer starts at the end of month 2; Priya re-sequences stories so Android works first on what iOS has already proven; and Daniel escalates a risk that the POS vendor still has not delivered its interface documentation.</p>
+
+<h3>d) Checkpoint 2: end of month 4</h3>
+<p>Months 3 and 4 are hard. In month 3, the POS vendor finally provides its test system, and it turns out to be an older version than the stores run. Leo’s first integration has to be redone. Spending also jumps as the Android developer gets going. By the end of month 3, the cost index has fallen to 0.92. Then, in the middle of month 4, two things happen at once. Leo, the developer who knows the POS system best, resigns with two weeks’ notice. And Marco asks for “VIP tiers”: Gold and Silver membership levels with extra rewards, estimated at $25,000 and three weeks of work, ready for the spring campaign.</p>
+</div>
+<div class="kv"><div class="ps-4"><span>Planned value</span><b class="pv">$200,000</b></div><div class="ps-5"><span>Earned value</span><b class="ev">$150,000</b></div><div class="ps-6"><span>Actual cost</span><b class="ac">$180,000</b></div></div>
+<div class="gauges ps-32" data-spi="0.75" data-cpi="0.83"></div>
+<div class="ex"><b>The calculations</b>
+SV = 150,000 − 200,000 = <b>−$50,000</b> · CV = 150,000 − 180,000 = <b>−$30,000</b><br>
+SPI = 150,000 ÷ 200,000 = <b>0.75</b> · CPI = 150,000 ÷ 180,000 = <b>0.83</b><br>
+EAC typical = 300,000 ÷ 0.833 = <b>$360,000</b> · atypical = 180,000 + 150,000 = <b>$330,000</b> · with schedule pressure = 180,000 + 150,000 ÷ (0.833 × 0.75) = 180,000 + 240,000 = <b>$420,000</b><br>
+ETC (typical) = 360,000 − 180,000 = <b>$180,000</b> · VAC = 300,000 − 360,000 = <b>−$60,000</b> (20% over)<br>
+TCPI = (300,000 − 150,000) ÷ (300,000 − 180,000) = 150,000 ÷ 120,000 = <b>1.25</b><br>
+Earned Schedule = 3 + (150,000 − 135,000) ÷ (200,000 − 135,000) = <b>3.23 months</b>; SPI(t) = 3.23 ÷ 4 = <b>0.81</b>; finish forecast = 6 ÷ 0.81 ≈ <b>month 7.4</b> (the simpler 6 ÷ SPI gives month 8).</div>
+<div class="prose">
+<p><b>What it means.</b> Only half the work is done ($150,000 of $300,000) after two-thirds of the time. Each dollar now buys 83 cents of work. To finish within the original budget, every remaining dollar would have to buy $1.25 of work, which is 50% better than the team’s actual performance. That will not happen, and pretending otherwise would only delay the bad news.</p>
+<p>Which forecast should Daniel present? The “atypical” $330,000 assumes the problems vanish, but the POS problem is ongoing and its expert just left, so it is not credible. The “pressure” $420,000 applies if the month-6 deadline is held at any cost. The “typical” $360,000 is the honest central estimate. Daniel presents it as a range: <b>$330,000–$420,000, most likely about $360,000, finishing in month 7–8.</b></p>
+<p>Drilling down to work packages shows exactly where the problem lives:</p>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Work package</th><th>Budget</th><th>PV</th><th>EV</th><th>AC</th><th>SPI</th><th>CPI</th></tr></thead>
+<tbody>
+<tr><td>1.1 PM &amp; requirements</td><td>21</td><td>14</td><td>14</td><td>14</td><td>1.00</td><td>1.00</td></tr>
+<tr><td>1.2 UX/UI design</td><td>24</td><td>24</td><td>24</td><td>22</td><td>1.00</td><td>1.09</td></tr>
+<tr><td>1.3 Backend &amp; loyalty engine</td><td>48</td><td>36</td><td>32</td><td>38</td><td>0.89</td><td>0.84</td></tr>
+<tr class="ps-33"><td><b>1.4 POS integration</b></td><td>36</td><td>30</td><td>12</td><td>34</td><td><b>0.40</b></td><td><b>0.35</b></td></tr>
+<tr><td>1.5 iOS app</td><td>39</td><td>32</td><td>26</td><td>28</td><td>0.81</td><td>0.93</td></tr>
+<tr><td>1.6 Android app</td><td>39</td><td>32</td><td>20</td><td>22</td><td>0.63</td><td>0.91</td></tr>
+<tr><td>1.7 Admin web portal</td><td>27</td><td>22</td><td>18</td><td>18</td><td>0.82</td><td>1.00</td></tr>
+<tr><td>1.8 Referral &amp; badges</td><td>30</td><td>0</td><td>0</td><td>0</td><td>–</td><td>–</td></tr>
+<tr><td>1.9 Testing, security &amp; launch</td><td>36</td><td>10</td><td>4</td><td>4</td><td>0.40</td><td>1.00</td></tr>
+<tr><td><b>Total</b></td><td><b>300</b></td><td><b>200</b></td><td><b>150</b></td><td><b>180</b></td><td><b>0.75</b></td><td><b>0.83</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">All values in $ thousands, cumulative to the end of month 4. POS integration has earned only its first two milestones ($12,000) while spending $34,000; it accounts for $18,000 of the $50,000 schedule gap and $22,000 of the $30,000 cost overrun. Testing is behind only because it waits for features to test.</p>
+
+<figure class="v" aria-labelledby="fig-lead">
+<h4 id="fig-lead">What leadership sees: Daniel’s one-page summary</h4>
+<div class="lead">
+<h5>Northfield Rewards · month 4 <span class="pill bad"><svg><use href="#i-bad"/></svg>Red</span></h5>
+<ul>
+<li><b>Progress:</b> 50% of the work done after 67% of the time (schedule index 0.75).</li>
+<li><b>Cost:</b> 83 cents of work per dollar (cost index 0.83); $30,000 over on work done so far.</li>
+<li><b>Forecast:</b> $330,000–$420,000, most likely $360,000 (+20%); finish month 7–8 against a plan of month 6.</li>
+<li><b>Causes:</b> POS integration (vendor test system, rework, key person leaving); Android late start.</li>
+<li><b>Decisions needed:</b> how to recover (options attached) and what to do with the VIP tiers request.</li>
+</ul>
+</div>
+</figure>
+
+<div class="prose">
+<h3>e) Decisions and corrective actions</h3>
+<p>Grace calls a steering-committee meeting. Daniel brings four options, each with its effect on cost, time and risk.</p>
+</div>
+<div class="grid2 ps-9">
+<div class="card"><h4>A. Add people to hold month 6</h4><p>Two extra contractors for two months, about +$60,000. New people need weeks to learn the codebase and slow the existing team while they do (often summed up as Brooks’s law: adding people to a late software project makes it later). Cost would head toward the $420,000 scenario. <b>Rejected.</b></p></div>
+<div class="card"><h4>B. Cut scope</h4><p>Move 1.8 Referral &amp; badges ($30,000, not yet started) to a Phase 2. The core loyalty programme (earn, redeem, offers) is intact, and $30,000 of work comes off the remaining plan. <b>Accepted.</b></p></div>
+<div class="card"><h4>C. Extend time</h4><p>Launch at the end of month 7 instead of month 6. Avoids overtime and lets the pilot run properly in real stores. Costs about a month of a smaller team. <b>Accepted.</b></p></div>
+<div class="card"><h4>D. Accept the overrun, change nothing</h4><p>About $360,000 and month 7–8, with the same risks. This wastes the two months of warning EVM has just given. <b>Rejected.</b></p></div>
+</div>
+<div class="prose">
+<p><b>What about VIP tiers?</b> Marco’s request goes through the same <span class="t" data-k="changecontrol">change control</span> process as everything else: it is written up as a change request, estimated ($25,000, three weeks), and assessed. Adding new scope to a project that is already 25% behind would push everything further back. Grace decides it goes into the Phase 2 backlog, and Marco agrees once he sees the numbers.</p>
+<p><b>The decision.</b> A combination of B and C, plus a <i>targeted</i> version of A: one experienced POS-integration contractor replaces Leo for months 5–7, so the team stays the same size. Daniel forecasts the reduced scope using the typical formula: remaining work $270,000 − $150,000 = $120,000, at a cost index of 0.83, costs $144,000, so EAC = $180,000 + $144,000 = <b>$324,000</b>. Grace releases $25,000 of her management reserve, setting a funding limit of <b>$325,000</b>.</p>
+<p><b>Re-baselining, done properly.</b> All of this is recorded in change request CR-07 and approved by the steering committee:</p>
+<ul>
+<li><b>Scope:</b> 1.8 removed; Budget at Completion changes from $300,000 to <b>$270,000</b>.</li>
+<li><b>Schedule:</b> the finish moves from month 6 to month 7.</li>
+<li><b>Re-plan of remaining work:</b> the $120,000 of work not yet earned is time-phased over months 5–7 at $45,000, $45,000 and $30,000. The revised plan starts from where the project really is, $150,000 of earned value, so from month 5 the schedule numbers measure performance against a plan the team can actually hit.</li>
+<li><b>History untouched:</b> planned value, earned value and actual cost for months 1–4 stay exactly as reported. The original baseline is archived and still shown in reports, so nobody can claim the project was “always on track.”</li>
+<li><b>Overrun stays visible:</b> the extra $25,000 is <i>funding</i>, not baseline. It is not added to the Budget at Completion, so the cost variance (−$30,000 at month 4) stays on the books.</li>
+</ul>
+</div>
+<div class="co insight"><div><svg><use href="#i-insight"/></svg>Key insight: test the new target before you commit to it</div><p>Daniel checks the To-Complete Performance Index against two targets. Against the new $270,000 budget: (270,000 − 150,000) ÷ (270,000 − 180,000) = <b>1.33</b>, which is impossible for a team running at 0.83. Against the $325,000 funding limit: 120,000 ÷ (325,000 − 180,000) = <b>0.83</b>, which matches today’s performance. So the funding limit is a realistic commitment; pretending to hit $270,000 would have set the project up to fail again.</p></div>
+
+<div class="prose">
+<h3>f) Project close: month 7</h3>
+<p>The contractor gets the POS integration moving in month 5. Earned value is $42,000 against a revised plan of $45,000, for a cost of $50,000. In month 6 the pilot passes in three stores: earned $44,000 for $48,000, and the project is within $4,000 of the revised plan. In month 7 the last $34,000 of work is earned for $32,000, and the app launches in all 80 stores at the end of the month.</p>
+</div>
+<div class="kv"><div class="ps-3"><span>Revised budget</span><b>$270,000</b></div><div class="ps-5"><span>Earned value</span><b class="ev">$270,000</b></div><div class="ps-6"><span>Actual cost</span><b class="ac">$310,000</b></div><div class="ps-3"><span>Cost index</span><b>0.87</b></div></div>
+<div class="gauges ps-32" data-spi="1.00" data-cpi="0.87"></div>
+<figure class="v" aria-labelledby="fig-cmp">
+<h4 id="fig-cmp">Forecasts against the final actual cost</h4>
+<div class="cmp">
+<div class="ps-34"><span>Original budget</span><span class="tr"><i class="ps-35"></i></span><b>$300,000</b></div>
+<div class="ps-12"><span>Month 4 forecast, no action</span><span class="tr"><i class="ps-36"></i></span><b>$360,000</b></div>
+<div class="ps-12"><span>Month 4, deadline held</span><span class="tr"><i class="ps-37"></i></span><b>$420,000</b></div>
+<div class="ps-10"><span>Month 4 forecast, after CR-07</span><span class="tr"><i class="ps-38"></i></span><b>$324,000</b></div>
+<div class="ps-6"><span>Final actual cost</span><span class="tr"><i class="ps-39"></i></span><b>$310,000</b></div>
+</div>
+<figcaption>Bars share one scale, with $420,000 as the full width.</figcaption>
+</figure>
+<div class="prose">
+<p><b>Final results.</b> The core app launched one month later than originally planned, exactly on the revised date. It cost $310,000: $10,000 more than the original budget, $15,000 inside the approved funding limit, and for 90% of the original scope. Measured honestly against the original plan, the full scope will cost more once Phase 2 delivers referral and badges (budgeted at $30,000), so the total for the full scope will be at least $340,000. The difference from a failed project is that everyone knew this in month 4, not month 7.</p>
+<p><b>Forecast versus actual.</b> The month-4 forecast for the revised plan was $324,000; the actual was $310,000, about 4% better. The reason shows up in the numbers: the work after the decision earned $120,000 for $130,000, a cost index of 0.92 compared with 0.83 before. Replacing the lost expertise and freezing the scope removed most of the rework. Note also that Earned Schedule at month 4 predicted a finish around month 7.4 for the full scope; with 10% of the scope removed, the team finished in month 7.</p>
+<p><b>Lessons learned</b> (recorded by Daniel at the close-out review):</p>
+<ul>
+<li>“Under budget” at month 2 was a staffing gap, not efficiency. Always ask why an index is good.</li>
+<li>The POS integration should have had its vendor test system verified in month 1. External dependencies deserve their own early milestone.</li>
+<li>Strict earning rules made the bad news visible two months earlier than gut-feel reporting would have.</li>
+<li>Single points of knowledge, like Leo, are schedule risks. Pair people on critical integrations.</li>
+<li>Change control protected the team: VIP tiers and the scope cut were both decided on numbers, not on who shouted loudest.</li>
+<li>Keeping the original baseline visible kept the re-plan honest and the sponsor’s trust intact.</li>
+</ul>
+<h3>The complete data</h3>
+<p>Every figure in this case study comes from this table. Values are in $ thousands; SV, CV, SPI and CPI are cumulative.</p>
+</div>
+<div class="scroll">
+<table id="mtab">
+<thead><tr><th>Month</th><th class="pv">PV month</th><th class="pv">PV cum.</th><th class="ev">EV month</th><th class="ev">EV cum.</th><th class="ac">AC month</th><th class="ac">AC cum.</th><th>SV</th><th>CV</th><th>SPI</th><th>CPI</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>30</td><td>30</td><td>25</td><td>25</td><td>24</td><td>24</td><td>−5</td><td>+1</td><td>0.83</td><td>1.04</td></tr>
+<tr><td>2 · Checkpoint 1</td><td>45</td><td>75</td><td>38</td><td>63</td><td>36</td><td>60</td><td>−12</td><td>+3</td><td>0.84</td><td>1.05</td></tr>
+<tr><td>3</td><td>60</td><td>135</td><td>45</td><td>108</td><td>58</td><td>118</td><td>−27</td><td>−10</td><td>0.80</td><td>0.92</td></tr>
+<tr><td>4 · Checkpoint 2</td><td>65</td><td>200</td><td>42</td><td>150</td><td>62</td><td>180</td><td>−50</td><td>−30</td><td>0.75</td><td>0.83</td></tr>
+<tr><td>5 · revised plan</td><td>45</td><td>195*</td><td>42</td><td>192</td><td>50</td><td>230</td><td>−3</td><td>−38</td><td>0.98</td><td>0.83</td></tr>
+<tr><td>6</td><td>45</td><td>240*</td><td>44</td><td>236</td><td>48</td><td>278</td><td>−4</td><td>−42</td><td>0.98</td><td>0.85</td></tr>
+<tr><td>7 · Close</td><td>30</td><td>270*</td><td>34</td><td>270</td><td>32</td><td>310</td><td>0</td><td>−40</td><td>1.00</td><td>0.87</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">* From month 5, planned value follows the revised baseline in CR-07, which starts at $150k (the earned value at month 4) and adds $45k, $45k and $30k. The original baseline planned $60k and $40k for months 5–6, reaching $300k at month 6. Actual cost and cost variance carry straight through; nothing was reset.</p>
+</section>
+
+<section class="s" id="s8">
+<p class="kicker">8 · Common mistakes</p>
+<h2>Eight ways to get EVM wrong, and how to avoid each</h2>
+<div class="prose"><p>EVM rarely fails because the arithmetic is hard. It fails because of how people collect the numbers and what they do with them. These are the pitfalls seen most often on software projects.</p></div>
+<div class="grid2 ps-9">
+<div class="card"><h4>1. Measuring effort instead of output</h4><p>Earning value for hours worked, or for “70% done” estimates, turns EVM back into the “90% done” syndrome with extra steps. <b>Fix:</b> earn value only for completed, verifiable output, using 0/100 or weighted milestones and a strict Definition of Done.</p></div>
+<div class="card"><h4>2. No real baseline</h4><p>A plan built after work has started, never approved, or never time-phased gives you nothing to measure against. <b>Fix:</b> get the scope, schedule and budget signed off before the first reporting period, and store that version.</p></div>
+<div class="card"><h4>3. Ignoring quality and rework</h4><p>If a feature earns value and then comes back with defects, progress was overstated. <b>Fix:</b> include testing and acceptance in the Definition of Done; track rework as its own visible cost, and do not earn value twice for the same feature.</p></div>
+<div class="card"><h4>4. Re-baselining to hide problems</h4><p>Quietly redrawing the plan to match actual results makes every variance disappear, along with the reason for doing EVM at all. <b>Fix:</b> re-baseline only for approved scope or funding changes, keep history, and keep the old baseline visible (see the figure below).</p></div>
+<div class="card"><h4>5. Too much overhead for the project</h4><p>Weekly EVM reports on a six-week, three-person job cost more than they save. <b>Fix:</b> scale the method: monthly reporting, a few large work packages, or a burn-down chart instead.</p></div>
+<div class="card"><h4>6. Treating EVM as a reporting ritual</h4><p>Numbers go into a slide every month and nobody changes anything. <b>Fix:</b> every report ends with “so what”: the decision it triggers, an owner and a date.</p></div>
+<div class="card"><h4>7. Costs that do not match the plan’s structure</h4><p>If timesheets are booked to “general development” while the budget is split by feature, earned value and actual cost cannot be compared. <b>Fix:</b> make time-tracking codes mirror the work packages or sprints.</p></div>
+<div class="card"><h4>8. Reading one number in isolation</h4><p>A single cumulative CPI hides recent trends, SPI lies near the end, and one EAC formula hides uncertainty. <b>Fix:</b> look at the trend, use Earned Schedule late in the project, and report forecasts as a range.</p></div>
+</div>
+
+<figure class="v" aria-labelledby="fig-rb">
+<h4 id="fig-rb">Re-baselining: hiding the problem versus handling it honestly</h4>
+<div class="vs">
+<div>
+<h4>Hiding it <span class="pill ok"><svg><use href="#i-ok"/></svg>“Green”</span></h4>
+<svg class="ps-7" viewBox="0 0 320 200" role="img" aria-label="The plan has been redrawn to match earned value exactly, the original plan is deleted, and the budget is raised to match spending, so no variance is visible.">
+<line x1="30" y1="180" x2="300" y2="180" stroke="var(--line)"/>
+<polyline points="30,180 68,167.5 106,148.5 144,126 182,105 220,84 258,62 296,45" fill="none" stroke="var(--pv)" stroke-width="7" opacity=".35"/>
+<polyline points="30,180 68,167.5 106,148.5 144,126 182,105 220,84 258,62 296,45" fill="none" stroke="var(--ev)" stroke-width="3"/>
+<polyline points="30,180 68,168 106,150 144,121 182,90" fill="none" stroke="var(--ac)" stroke-width="3"/>
+<line x1="30" y1="25" x2="300" y2="25" stroke="var(--ink)" stroke-dasharray="4 4"/>
+<text x="34" y="20" font-size="12" fill="var(--ink)">Budget quietly raised to match spending</text>
+<text x="150" y="160" font-size="12" fill="var(--mute)">“Plan” copied from actuals</text>
+<line x1="182" y1="30" x2="182" y2="180" stroke="var(--mute)" stroke-dasharray="3 3"/><text x="186" y="176" font-size="11" fill="var(--mute)">month 4</text>
+</svg>
+<p>Original plan deleted, variances reset to zero, no approval trail. Next month the same problems return, now invisible.</p>
+</div>
+<div>
+<h4>Handling it honestly <span class="pill bad"><svg><use href="#i-bad"/></svg>Red, with a plan</span></h4>
+<svg class="ps-7" viewBox="0 0 320 200" role="img" aria-label="The original plan stays visible as a dashed line. A revised plan starts from the current earned value at month 4. Actual cost keeps running above earned value, so the overrun remains visible.">
+<line x1="30" y1="180" x2="300" y2="180" stroke="var(--line)"/>
+<polyline points="30,180 68,165 106,142.5 144,112.5 182,80 220,50 258,30" fill="none" stroke="var(--pv)" stroke-width="2.5" stroke-dasharray="7 5"/>
+<polyline points="182,105 220,82.5 258,60 296,45" fill="none" stroke="var(--pv)" stroke-width="3" stroke-dasharray="2 4"/>
+<polyline points="30,180 68,167.5 106,148.5 144,126 182,105 220,84 258,62 296,45" fill="none" stroke="var(--ev)" stroke-width="3"/>
+<polyline points="30,180 68,168 106,150 144,121 182,90 220,65 258,41 296,25" fill="none" stroke="var(--ac)" stroke-width="3"/>
+<text x="196" y="28" font-size="12" fill="var(--pv)">Original plan kept</text>
+<text x="226" y="112" font-size="12" fill="var(--pv)">Revised plan</text>
+<text x="150" y="40" font-size="12" fill="var(--ac)">Actual cost</text>
+<line x1="182" y1="30" x2="182" y2="180" stroke="var(--mute)" stroke-dasharray="3 3"/><text x="186" y="176" font-size="11" fill="var(--mute)">CR approved</text>
+</svg>
+<p>Change request approved, original baseline archived and still reported, revised plan for remaining work only, cost overrun still on the books.</p>
+</div>
+</div>
+<figcaption>The right-hand version uses the case-study numbers from section 7.</figcaption>
+</figure>
+</section>
+
+<section class="s" id="s9">
+<p class="kicker">9 · Summary</p>
+<h2>Everything on one page</h2>
+<div class="prose">
+<h3>Key takeaways</h3>
+<ul>
+<li><b>Three numbers tell the truth:</b> planned value (what should be done), earned value (what is done) and actual cost (what it cost). Compare earned value with each of the others; never compare spending with the plan alone.</li>
+<li><b>EVM integrates scope, schedule and cost</b> by pricing progress in the plan’s own money.</li>
+<li><b>Earning rules make or break it.</b> In software, your Definition of Done is your earning rule. Earn value for finished, accepted output only.</li>
+<li><b>Indices above 1 are good, below 1 are a problem,</b> and surprising values in either direction deserve a question: why?</li>
+<li><b>Forecast with a range.</b> Use the typical EAC as the central case, the other two as bounds, and TCPI to test whether a target is realistic.</li>
+<li><b>Fit matters.</b> EVM needs defined scope, a baseline, measurable progress and cost tracking. For research, operations or fluid startup scope, use burn-ups, flow metrics, OKRs or service metrics.</li>
+<li><b>Act, and change the baseline only through change control,</b> keeping history and the original plan visible.</li>
+</ul>
+</div>
+
+<div id="cheat">
+<h3>EVM cheat sheet</h3>
+<div class="ct"><button type="button" class="btn" id="csview" aria-pressed="false">Show cheat sheet only</button><button type="button" class="btn" id="cscopy">Copy as text</button><span class="small" id="csmsg" aria-live="polite"></span></div>
+<div class="scroll">
+<table>
+<thead><tr><th>Measure</th><th>Formula</th><th>Good when</th><th>Tells you</th></tr></thead>
+<tbody>
+<tr><td><b>Budget at Completion (BAC)</b></td><td>Sum of all work-package budgets</td><td>–</td><td>Total approved budget for the scope</td></tr>
+<tr><td class="pv"><b>Planned Value (PV)</b></td><td>Budget of work scheduled to date</td><td>–</td><td>Where the plan says you should be</td></tr>
+<tr><td class="ev"><b>Earned Value (EV)</b></td><td>Budget of work actually completed</td><td>–</td><td>What you really have, priced by the plan</td></tr>
+<tr><td class="ac"><b>Actual Cost (AC)</b></td><td>Money actually spent to date</td><td>–</td><td>What it really cost</td></tr>
+<tr><td><b>Schedule Variance (SV)</b></td><td>EV − PV</td><td>≥ 0</td><td>Value of work ahead (+) or behind (−)</td></tr>
+<tr><td><b>Cost Variance (CV)</b></td><td>EV − AC</td><td>≥ 0</td><td>Under (+) or over (−) cost on work done</td></tr>
+<tr><td><b>Schedule Performance Index (SPI)</b></td><td>EV ÷ PV</td><td>≥ 1</td><td>Rate of progress versus plan</td></tr>
+<tr><td><b>Cost Performance Index (CPI)</b></td><td>EV ÷ AC</td><td>≥ 1</td><td>Work earned per dollar spent</td></tr>
+<tr><td><b>EAC, typical</b></td><td>BAC ÷ CPI</td><td>≤ BAC</td><td>Final cost if efficiency continues (default)</td></tr>
+<tr><td><b>EAC, atypical</b></td><td>AC + (BAC − EV)</td><td>≤ BAC</td><td>Final cost if the problem was a one-off</td></tr>
+<tr><td><b>EAC, pressure</b></td><td>AC + (BAC − EV) ÷ (CPI × SPI)</td><td>≤ BAC</td><td>Final cost if the deadline is fixed</td></tr>
+<tr><td><b>Estimate to Complete (ETC)</b></td><td>EAC − AC</td><td>–</td><td>Money still needed</td></tr>
+<tr><td><b>Variance at Completion (VAC)</b></td><td>BAC − EAC</td><td>≥ 0</td><td>Expected overrun (−) or saving (+)</td></tr>
+<tr><td><b>To-Complete Perf. Index (TCPI)</b></td><td>(BAC − EV) ÷ (BAC − AC)</td><td>≤ CPI</td><td>Efficiency needed to hit the budget</td></tr>
+<tr><td><b>Earned Schedule (ES)</b></td><td>C + (EV − PV<sub>C</sub>) ÷ (PV<sub>C+1</sub> − PV<sub>C</sub>)</td><td>≥ time elapsed</td><td>When the plan expected today’s EV</td></tr>
+<tr><td><b>SPI(t), SV(t)</b></td><td>ES ÷ AT, ES − AT</td><td>≥ 1, ≥ 0</td><td>Schedule in time; reliable near the end</td></tr>
+</tbody>
+</table>
+</div>
+<p class="ft"><b>Status bands:</b> index ≥ 0.95 green · 0.90–0.95 amber · &lt; 0.90 red; far above 1.1, check estimates and quality. <b>Earning rules:</b> 0/100 small items · 20/80 or 50/50 short tasks · weighted milestones long work · level of effort only for support. <b>Re-baseline</b> only via approved change control; keep history.</p>
+</div>
+
+<div class="prose"><h3>Glossary</h3><p class="small">Dotted terms in the article show these definitions when you hover over or tap them.</p></div>
+<dl class="gl">
+<div><dt id="g-ac">Actual Cost (AC)</dt><dd>The money actually spent on the work performed to date.</dd></div>
+<div><dt id="g-agile">Agile</dt><dd>A family of approaches that deliver working software in short, repeated cycles and adapt the plan as they learn.</dd></div>
+<div><dt id="g-ansi">ANSI/EIA-748</dt><dd>The American industry standard that sets out 32 guidelines for a full earned value management system.</dd></div>
+<div><dt id="g-bac">Budget at Completion (BAC)</dt><dd>The total approved budget for all the work in the baseline.</dd></div>
+<div><dt id="g-baseline">Baseline</dt><dd>The approved version of the scope, schedule and budget that progress is measured against. Changed only through change control.</dd></div>
+<div><dt id="g-budget">Budget</dt><dd>The amount of money approved for a piece of work or for the whole project.</dd></div>
+<div><dt id="g-burnup">Burn-up / burn-down chart</dt><dd>A chart of work completed (burn-up) or remaining (burn-down) over time, common in Agile teams.</dd></div>
+<div><dt id="g-changecontrol">Change control</dt><dd>The formal process for proposing, assessing, approving and recording changes to scope, schedule or budget.</dd></div>
+<div><dt id="g-cpi">Cost Performance Index (CPI)</dt><dd>EV ÷ AC. The value of work earned per dollar spent.</dd></div>
+<div><dt id="g-cv">Cost Variance (CV)</dt><dd>EV − AC. Negative means the work done cost more than budgeted.</dd></div>
+<div><dt id="g-critical">Critical path</dt><dd>The longest chain of dependent tasks; any delay on it delays the finish date.</dd></div>
+<div><dt id="g-cfd">Cumulative flow diagram</dt><dd>A stacked chart showing how many items sit in each stage of work over time; widening bands reveal bottlenecks.</dd></div>
+<div><dt id="g-cycle">Cycle time and throughput</dt><dd>Flow metrics: how long one item takes from start to finish, and how many items finish per period.</dd></div>
+<div><dt id="g-dod">Definition of Done (DoD)</dt><dd>A team’s shared checklist that work must pass before it counts as finished. In software EVM it acts as the earning rule.</dd></div>
+<div><dt id="g-earningrule">Earning rule</dt><dd>The agreed method for converting progress into earned value, such as 0/100, 50/50 or weighted milestones.</dd></div>
+<div><dt id="g-ev">Earned Value (EV)</dt><dd>The budgeted value of the work actually completed to date.</dd></div>
+<div><dt id="g-es">Earned Schedule (ES)</dt><dd>The point in time at which the plan expected to have earned today’s earned value. Fixes SPI’s drift near the end.</dd></div>
+<div><dt id="g-evm">Earned Value Management (EVM)</dt><dd>A project control method that compares planned work, completed work and actual cost, all in money, to measure performance and forecast results.</dd></div>
+<div><dt id="g-eac">Estimate at Completion (EAC)</dt><dd>The forecast total cost of the project when it finishes.</dd></div>
+<div><dt id="g-etc">Estimate to Complete (ETC)</dt><dd>The forecast cost of the remaining work: EAC − AC.</dd></div>
+<div><dt id="g-hybrid">Hybrid approach</dt><dd>Combining a fixed, planned scope and baseline with Agile delivery in sprints.</dd></div>
+<div><dt id="g-loe">Level of effort</dt><dd>An earning rule for support work with no product of its own: earned value equals planned value.</dd></div>
+<div><dt id="g-mr">Management reserve</dt><dd>Money held by the sponsor outside the baseline for unforeseen work. Using it requires approval.</dd></div>
+<div><dt id="g-montecarlo">Monte Carlo forecasting</dt><dd>Running thousands of simulations from historical data to forecast dates or costs as probabilities.</dd></div>
+<div><dt id="g-okr">Objectives and Key Results (OKRs)</dt><dd>A goal-setting method pairing a qualitative objective with measurable results.</dd></div>
+<div><dt id="g-pv">Planned Value (PV)</dt><dd>The budgeted value of the work scheduled to be completed by a given date.</dd></div>
+<div><dt id="g-pos">Point of sale (POS)</dt><dd>The till system in a store that records purchases and payments.</dd></div>
+<div><dt id="g-pmbok">PMBOK</dt><dd>The Project Management Body of Knowledge, PMI’s standard guide to project management practice.</dd></div>
+<div><dt id="g-pmi">Project Management Institute (PMI)</dt><dd>A global professional body for project management; it issues the PMP certification.</dd></div>
+<div><dt id="g-rebaseline">Re-baselining</dt><dd>Formally replacing the baseline after an approved change, keeping the history and the old baseline for reference.</dd></div>
+<div><dt id="g-scurve">S-curve</dt><dd>The S-shaped line of cumulative planned value over time: slow start, steep middle, flat finish.</dd></div>
+<div><dt id="g-schedule">Schedule</dt><dd>The plan of when each piece of work will start and finish.</dd></div>
+<div><dt id="g-spi">Schedule Performance Index (SPI)</dt><dd>EV ÷ PV. The rate of progress compared with the plan.</dd></div>
+<div><dt id="g-sv">Schedule Variance (SV)</dt><dd>EV − PV. Negative means planned work is not yet done.</dd></div>
+<div><dt id="g-scope">Scope</dt><dd>Everything the project has agreed to deliver, and by implication what it will not.</dd></div>
+<div><dt id="g-sla">SLA / SLO</dt><dd>Service-level agreement / objective: committed or targeted levels of service such as uptime or response time.</dd></div>
+<div><dt id="g-spike">Spike</dt><dd>A short, time-boxed investigation to answer a technical question or reduce risk.</dd></div>
+<div><dt id="g-sprint">Sprint</dt><dd>A fixed, short period (often two weeks) in which an Agile team builds and finishes a set of work.</dd></div>
+<div><dt id="g-storypoint">Story point</dt><dd>A relative unit a team uses to size user stories by effort and complexity.</dd></div>
+<div><dt id="g-tcpi">To-Complete Performance Index (TCPI)</dt><dd>(BAC − EV) ÷ (BAC − AC). The efficiency needed on remaining work to hit a cost target.</dd></div>
+<div><dt id="g-vac">Variance at Completion (VAC)</dt><dd>BAC − EAC. The expected overrun (negative) or saving (positive) at the end.</dd></div>
+<div><dt id="g-velocity">Velocity</dt><dd>The story points a team completes per sprint, used to plan how much fits in future sprints.</dd></div>
+<div><dt id="g-waterfall">Waterfall</dt><dd>A sequential approach: requirements, design, build, test and deploy, each phase following the last.</dd></div>
+<div><dt id="g-wbs">Work Breakdown Structure (WBS)</dt><dd>A tree that breaks the total scope into smaller deliverables, down to work packages.</dd></div>
+<div><dt id="g-workpackage">Work package</dt><dd>The lowest level of the WBS, with its own budget, owner, schedule and earning rule.</dd></div>
+</dl>
+
+<div class="prose"><h3>Check yourself: five questions</h3><p class="small">Pick an answer to reveal the explanation.</p></div>
+<div class="qz" id="quiz">
+<fieldset><legend>1. At month 3, PV = $90,000, EV = $72,000, AC = $80,000. What is true?</legend><div class="op">
+<button type="button" data-c="1">Behind schedule and over cost</button><button type="button">Ahead of schedule and under cost</button><button type="button">Behind schedule but under cost</button><button type="button">On schedule but over cost</button></div>
+<p class="why">SPI = 72 ÷ 90 = 0.80 (behind). CPI = 72 ÷ 80 = 0.90 (over cost). Both are below 1.</p></fieldset>
+<fieldset><legend>2. Which comparison is the one that misleads traditional status reports?</legend><div class="op">
+<button type="button">Earned value against planned value</button><button type="button">Earned value against actual cost</button><button type="button" data-c="1">Actual cost against planned value</button><button type="button">Estimate at completion against budget</button></div>
+<p class="why">Comparing spending with the plan says nothing about how much work was done. You can spend exactly on plan and still deliver half the work.</p></fieldset>
+<fieldset><legend>3. BAC is $500,000 and CPI is 0.80. What is the typical Estimate at Completion?</legend><div class="op">
+<button type="button">$400,000</button><button type="button">$580,000</button><button type="button" data-c="1">$625,000</button><button type="button">$500,000</button></div>
+<p class="why">EAC = BAC ÷ CPI = 500,000 ÷ 0.80 = $625,000, assuming current efficiency continues.</p></fieldset>
+<fieldset><legend>4. Why does SPI become unreliable near the end of a project?</legend><div class="op">
+<button type="button">Actual costs stop being recorded</button><button type="button" data-c="1">Earned value and planned value both reach the full budget, so SPI returns to 1.0 even when late</button><button type="button">The team stops using story points</button><button type="button">CPI replaces it automatically</button></div>
+<p class="why">At completion EV = PV = BAC, so SPI = 1.0 regardless of lateness. Earned Schedule measures in time and fixes this.</p></fieldset>
+<fieldset><legend>5. Which of these is least suited to EVM?</legend><div class="op">
+<button type="button">A fixed-price accounting-system migration</button><button type="button">A government case-management system with agreed scope</button><button type="button" data-c="1">An ongoing IT help desk</button><button type="button">A hybrid app project with a fixed release scope</button></div>
+<p class="why">A help desk is ongoing operations with no end point or total budget. Service-level and flow metrics suit it better.</p></fieldset>
+</div>
+</section>
+
+<footer class="ps-40">
+<p><b>Further reading.</b> Project Management Institute, <i>A Guide to the Project Management Body of Knowledge</i> and <i>The Standard for Earned Value Management</i>. ANSI/EIA-748, Earned Value Management Systems. Walt Lipke, “Schedule is Different,” <i>The Measurable News</i> (2003), on Earned Schedule. Tamara Sulaiman, Brent Barton and Thomas Blackburn, “AgileEVM: Earned Value Management in Scrum Projects” (Agile 2006). David Christensen’s studies of cost-performance stability on US defence contracts (1990s).</p>
+</footer>
+</main>
+</div>
+<div id="tip" role="tooltip"></div>

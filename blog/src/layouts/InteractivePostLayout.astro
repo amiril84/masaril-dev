@@ -2,7 +2,7 @@
 /**
  * Frame for interactive posts that bring their own page design (ported single-file HTML).
  * The article keeps its own type, colours and global styles; this layout adds only the site bar,
- * the post's category/date/language with its disclaimer, the footer, SEO tags and the shared
+ * the post's category/date/language with an optional disclaimer, the footer, SEO tags and the shared
  * theme bootstrap. Its CSS is prefixed (ip-) so the two never restyle each other.
  * Metadata comes from src/content/posts/<slug>.md, like every other post. The page provides the
  * element with id="main" (target of the skip link).
@@ -18,8 +18,8 @@ import { BLOG_URL, formatPostDate, languageLabel, postPath } from '../../../src/
 
 interface Props {
   slug: string;
-  /** Shown under the post's meta line, before the article. */
-  disclaimer: string;
+  /** Shown under the post's meta line, before the article (e.g. for a vendor's product). */
+  disclaimer?: string;
   /** Font files (URLs) to preload. */
   preloads?: string[];
 }
@@ -107,7 +107,7 @@ const jsonLd = {
           <time datetime={isoDate}>{formatPostDate(meta.date)}</time>
           <span>{languageLabel(meta.language)}</span>
         </p>
-        <p class="ip-disclaimer">{disclaimer}</p>
+        {disclaimer && <p class="ip-disclaimer">{disclaimer}</p>}
       </div>
     </div>
     <slot />
