@@ -65,7 +65,7 @@ changes are needed.
 title: My New App
 slug: my-new-app # must match the file name; becomes /portfolio/my-new-app/
 oneLiner: One sentence, 140 characters at most.
-category: learning # ai-infra | learning | faith | media | professional
+category: learning # ai-infra | agents | learning | faith | media | professional
 visibility: public # public | private
 status: live # live | in-progress | archived
 liveUrl: https://myapp.masaril.dev
@@ -101,6 +101,7 @@ characters) so cards stay compact. Quote values that contain a colon.
 
 A portfolio placeholder (shown as "Coming soon", no links) sets `comingSoon: true` and
 `caseStudy: false`; fill in the real fields and set `comingSoon: false` when it is ready.
+`ai-agent-for-erp.md` (category `agents`) is one.
 
 **Video explainers** (`category: media`, e.g. `earned-value-management.md`): `visibility: public`,
 `caseStudy: false`, a `video` block with the YouTube ID, a `thumbnail` (a frame from the video) and

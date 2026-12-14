@@ -64,6 +64,12 @@ the video and the tools used (Claude AI, ElevenLabs, GPT Image 2.6):
 (YouTube `6nsMlsqCqfM`). The one-line descriptions are neutral placeholders: replace `oneLiner`
 (max 140 characters) with the text from each YouTube page when available.
 
+## AI Agent for ERP (placeholder)
+
+`src/content/projects/ai-agent-for-erp.md` shows a "Coming soon" card under "AI agents" in the
+portfolio. To publish it: a description, a screenshot (1440 × 900, no client data), and the
+case-study content if it gets its own page (then set `comingSoon: false` and `caseStudy: true`).
+
 ## Videos (Phase 3)
 
 | Project                                      | What to provide                                                           | Where it goes                                                                        |

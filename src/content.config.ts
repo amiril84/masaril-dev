@@ -18,7 +18,7 @@ const projects = defineCollection({
         title: z.string(),
         slug: z.string().regex(/^[a-z0-9-]+$/),
         oneLiner: z.string(),
-        category: z.enum(['ai-infra', 'learning', 'faith', 'media', 'professional']),
+        category: z.enum(['ai-infra', 'agents', 'learning', 'faith', 'media', 'professional']),
         visibility: z.enum(['public', 'private']).default('public'),
         status: z.enum(['live', 'in-progress', 'archived']).default('live'),
         liveUrl: z.url().optional(),
