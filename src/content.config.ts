@@ -18,7 +18,7 @@ const projects = defineCollection({
         title: z.string(),
         slug: z.string().regex(/^[a-z0-9-]+$/),
         oneLiner: z.string(),
-        category: z.enum(['ai-infra', 'agents', 'learning', 'faith', 'media', 'professional']),
+        category: z.enum(['ai-infra', 'agents', 'learning', 'faith', 'media', 'research', 'professional']),
         visibility: z.enum(['public', 'private']).default('public'),
         status: z.enum(['live', 'in-progress', 'archived']).default('live'),
         liveUrl: z.url().optional(),
@@ -73,6 +73,16 @@ const projects = defineCollection({
           .object({
             statement: z.string(),
             documents: z.array(z.string()).default([]),
+          })
+          .optional(),
+
+        /** Downloadable sample (a PDF in public/reports/), shown as a link on the card. */
+        download: z
+          .object({
+            href: z.string().regex(/^\/reports\/[a-z0-9-]+\.pdf$/),
+            /** What the PDF is: a slide deck or a written report. */
+            kind: z.enum(['slides', 'pages']),
+            pages: z.number().int().positive(),
           })
           .optional(),
 

@@ -7,7 +7,7 @@ test.describe('/portfolio/ filter (FR-6)', () => {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();
     await page.goto('/portfolio/?c=faith');
-    for (const g of ['ai-infra', 'agents', 'learning', 'faith', 'media']) {
+    for (const g of ['ai-infra', 'agents', 'learning', 'faith', 'media', 'research']) {
       await expect(page.locator(`[data-group="${g}"]`)).toBeVisible();
     }
     await ctx.close();

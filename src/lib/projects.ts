@@ -6,20 +6,35 @@ export type ProjectData = Project['data'];
 export type Category = ProjectData['category'];
 
 /** Display labels per category (REQUIREMENTS §6.5, FR-6). */
-export const categoryMeta: Record<Category, { group: string; filter: string; short: string }> = {
-  'ai-infra': {
-    group: 'AI Infrastructure learning',
-    filter: 'AI Infrastructure',
-    short: 'AI infrastructure',
-  },
-  agents: { group: 'AI agents', filter: 'AI agents', short: 'AI agents' },
-  learning: { group: 'Learning & family', filter: 'Learning & family', short: 'Learning & family' },
-  faith: { group: 'Faith', filter: 'Faith', short: 'Faith' },
-  media: { group: 'Video & media', filter: 'Video & media', short: 'Video & media' },
-  professional: { group: 'Professional work', filter: 'Professional work', short: 'Professional' },
-};
+export const categoryMeta: Record<Category, { group: string; filter: string; short: string; note?: string }> =
+  {
+    'ai-infra': {
+      group: 'AI Infrastructure learning',
+      filter: 'AI Infrastructure',
+      short: 'AI infrastructure',
+    },
+    agents: { group: 'AI agents', filter: 'AI agents', short: 'AI agents' },
+    learning: { group: 'Learning & family', filter: 'Learning & family', short: 'Learning & family' },
+    faith: { group: 'Faith', filter: 'Faith', short: 'Faith' },
+    media: { group: 'Video & media', filter: 'Video & media', short: 'Video & media' },
+    research: {
+      group: 'Research reports',
+      filter: 'Research reports',
+      short: 'Research',
+      note: 'Produced with AI, with the data validated for accuracy.',
+    },
+    professional: { group: 'Professional work', filter: 'Professional work', short: 'Professional' },
+  };
 
-export const categoryOrder: Category[] = ['ai-infra', 'agents', 'learning', 'faith', 'media', 'professional'];
+export const categoryOrder: Category[] = [
+  'ai-infra',
+  'agents',
+  'learning',
+  'faith',
+  'media',
+  'research',
+  'professional',
+];
 
 /** Portfolio categories (everything Amiril built himself), in display order. */
 export const portfolioCategories: Category[] = categoryOrder.filter((c) => c !== 'professional');

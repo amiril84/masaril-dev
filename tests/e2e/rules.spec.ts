@@ -35,7 +35,12 @@ test.describe('content rules (FR-3, FR-8, FR-9, privacy)', () => {
       expect(text, path).not.toMatch(/\bTBD\b|lorem ipsum/i);
       expect(html, path).not.toContain('english-quiz');
       expect(text, path).not.toMatch(/(\+62|\b08)\d[\d\s-]{7,}/);
-      expect(html, path).not.toMatch(/href="[^"]*\.(pdf|docx?)"/i);
+      // No CV download (FR-9). Sample research reports under /reports/ are the only allowed documents.
+      const docs = [...html.matchAll(/href="([^"]*\.(?:pdf|docx?))"/gi)].map((m) => m[1]);
+      expect(
+        docs.filter((h) => !/^\/reports\/[a-z0-9-]+\.pdf$/.test(h) || /cv|resume/i.test(h)),
+        path,
+      ).toEqual([]);
       expect(html, path).not.toContain('hi.amiril@gmail.com');
     }
   });

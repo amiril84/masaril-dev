@@ -2,6 +2,7 @@
 import type { Project } from '../lib/projects';
 import { categoryMeta, projectPath } from '../lib/projects';
 import { cardAppLink } from '../lib/links';
+import { downloadMeta } from '../lib/downloads';
 import StatusBadge from './StatusBadge.astro';
 import Thumbnail from './Thumbnail.astro';
 
@@ -14,6 +15,7 @@ const { project, headingLevel = 'h3', showCategory = false } = Astro.props;
 const p = project.data;
 const href = p.caseStudy ? projectPath(project) : undefined;
 const appLink = cardAppLink(p);
+const download = p.download ? { href: p.download.href, meta: downloadMeta(p.download) } : undefined;
 const Heading = headingLevel;
 const titleId = `card-${p.slug}`;
 const isVideo = p.category === 'media' && Boolean(p.video);
@@ -74,12 +76,25 @@ const videoAttrs =
         ))}
       </ul>
     )}
-    {(href || appLink) && (
+    {(href || appLink || download) && (
       <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-[0.9375rem]">
         {href && (
           <a href={href} class="link font-medium" aria-label={`Read case study: ${p.title}`}>
             Read case study <span aria-hidden="true">→</span>
           </a>
+        )}
+        {download && (
+          <span class="flex flex-wrap items-baseline gap-x-2">
+            <a
+              href={download.href}
+              class="link font-medium"
+              download
+              aria-label={`Download sample report: ${p.title} (${download.meta})`}
+            >
+              Download sample <span aria-hidden="true">↓</span>
+            </a>
+            <span class="font-mono text-[0.75rem] text-muted">{download.meta}</span>
+          </span>
         )}
         {appLink && (
           <a

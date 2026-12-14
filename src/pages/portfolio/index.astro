@@ -26,7 +26,7 @@ const listLd = {
 
 <BaseLayout
   title={`Portfolio · ${profile.name}`}
-  description="My personal portfolio: things I've built with AI for AI infrastructure learning, family, faith and video."
+  description="My personal portfolio: things I've built with AI for AI infrastructure learning, family, faith, video and research."
   path="/portfolio/"
   ogImage="/og/portfolio.png"
   ogImageAlt={`Portfolio — ${profile.name}`}
@@ -66,6 +66,7 @@ const listLd = {
           <h2 id={`group-${g.category}`} class="section-label mb-5 font-sans font-normal">
             {g.meta.group}
           </h2>
+          {g.meta.note && <p class="-mt-3 mb-5 text-[0.875rem] text-muted">{g.meta.note}</p>}
           <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {g.items.map((p) => (
               <ProjectCard project={p} />

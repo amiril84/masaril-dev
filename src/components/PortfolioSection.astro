@@ -20,7 +20,10 @@ const groups = groupByCategory(items);
   <div class="flex flex-col gap-12">
     {groups.map((g) => (
       <div class="grid gap-4 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-8" data-reveal>
-        <h3 class="section-label font-normal lg:pt-1">{g.meta.group}</h3>
+        <div class="lg:pt-1">
+          <h3 class="section-label font-normal">{g.meta.group}</h3>
+          {g.meta.note && <p class="mt-2 text-[0.8125rem] leading-snug text-muted">{g.meta.note}</p>}
+        </div>
         <div class="grid gap-5 sm:grid-cols-2">
           {g.items.map((p) => (
             <ProjectCard project={p} headingLevel="h4" />
