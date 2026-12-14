@@ -310,7 +310,7 @@ new MutationObserver((records) => {
     hps: {
       k: 'Storage',
       t: 'High Performance Storage',
-      what: `A parallel file system appliance from a certified storage partner (such as DDN, VAST Data, WEKA, NetApp, Pure Storage, IBM or Dell). It holds training datasets, model checkpoints and model weights for inference.`,
+      what: `A parallel file system appliance from a certified storage partner (such as DDN, VAST Data, WEKA, NetApp, Pure Storage or IBM). It holds training datasets, model checkpoints and model weights for inference.`,
       why: `Thousands of GPUs read and write at the same time. If storage is slow, very expensive GPUs sit idle waiting. Its job is to feed the GPUs fast enough that they never starve.`,
       how: `Files are split into pieces spread across many storage servers, so they all serve data in parallel. With GPUDirect Storage, data travels over RDMA straight into GPU memory, skipping the CPU. Connected to the storage leaves with high-speed optics: "varies, at least 100G DR1" (dashed lines), depending on the vendor.`,
       conn: [
@@ -420,7 +420,7 @@ new MutationObserver((records) => {
     oobdev: {
       k: 'Things on the OOB network',
       t: 'PDUs, iDRAC, iLO, BF3, COMe',
-      what: `The management ports the SN2201 switches connect to:<br>• <b>PDUs</b>: smart power strips that report power and can switch outlets.<br>• <b>iDRAC / iLO</b>: the BMC (a tiny management computer on a server board). iDRAC is Dell's name, iLO is HPE's. Both appear because the design is vendor-neutral.<br>• <b>BF3</b>: the BlueField-3 DPU's own BMC.<br>• <b>COMe</b>: the small COM Express management computer inside each NVLink switch tray.`,
+      what: `The management ports the SN2201 switches connect to:<br>• <b>PDUs</b>: smart power strips that report power and can switch outlets.<br>• <b>iDRAC / iLO</b>: the BMC (a tiny management computer on a server board). vendors name theirs differently (for example iDRAC or iLO). Both appear because the design is vendor-neutral.<br>• <b>BF3</b>: the BlueField-3 DPU's own BMC.<br>• <b>COMe</b>: the small COM Express management computer inside each NVLink switch tray.`,
       why: `Each of these lets operators manage hardware without relying on the hardware's own main network.`,
       how: `They're all low-bandwidth: commands, sensor readings, console text, firmware images. 1 Gb/s per port is plenty.`,
       conn: [['sn2201', '1 GbE each']],

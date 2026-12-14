@@ -23,6 +23,8 @@ test.describe('blog pages', () => {
         /^https:\/\/blog\.masaril\.dev\/og\/.+\.png$/,
       );
       expect(await page.locator('h1').count()).toBe(1);
+      // The author's current employer is never named (the hardware vendor is "HW Vendor").
+      expect(await page.content()).not.toMatch(/\bdell\b/i);
       await page.waitForLoadState('networkidle');
       expect(errors).toEqual([]);
       expect(external).toEqual([]);
@@ -120,11 +122,10 @@ test.describe('interactive post: GB300 SuperPOD explorer', () => {
 });
 
 test.describe('interactive post: Deploying GB300 NVL72 at scale', () => {
-  test('is interactive, with the disclaimer, and never names the hardware vendor', async ({ page }) => {
+  test('is interactive, with the disclaimer and the vendor named HW Vendor', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto('/deploying-gb300-nvl72-at-scale/');
     await expect(page.locator('.ip-disclaimer')).toContainText('illustrative scenario');
-    expect(await page.content()).not.toMatch(/dell/i);
     await expect(page.locator('#partyCards')).toContainText('HW Vendor');
     await page.locator('#btnSettings').click();
     await expect(page.locator('#settings')).toHaveAttribute('aria-hidden', 'false');
