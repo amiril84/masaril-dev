@@ -9,7 +9,13 @@ export const CASE_STUDIES = [
   'spelling-bee-coach',
   'hafalanku',
 ];
-export const PAGES = ['/', '/portfolio/', ...CASE_STUDIES.map((s) => `/portfolio/${s}/`)];
+export const ARTICLES = ['gb300-superpod-explorer'];
+export const PAGES = [
+  '/',
+  '/portfolio/',
+  ...CASE_STUDIES.map((s) => `/portfolio/${s}/`),
+  ...ARTICLES.map((s) => `/writing/${s}/`),
+];
 
 /**
  * Collect JS errors and console errors. Browser network messages for the (mocked) blog feed are

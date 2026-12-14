@@ -8,6 +8,9 @@
 import { profile } from '../data/profile';
 import { site } from '../data/site';
 import SectionHeading from './SectionHeading.astro';
+import Thumbnail from './Thumbnail.astro';
+import { articles, articlePath } from '../data/writing';
+import { formatPostDate } from '../lib/feed';
 ---
 
 <section
@@ -23,6 +26,43 @@ import SectionHeading from './SectionHeading.astro';
       ))}
     </ul>
   </SectionHeading>
+
+  {articles.length > 0 && (
+    <ul class="mb-8 flex flex-col gap-6" aria-label="Articles" data-articles>
+      {articles.map((a) => (
+        <li class="card group/thumb relative grid overflow-hidden md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <Thumbnail
+            title={a.title}
+            image={a.thumbnail}
+            alt={a.thumbnailAlt}
+            class="md:aspect-auto md:h-full md:min-h-64 md:border-r md:border-b-0 md:border-rule"
+            sizes="(min-width: 768px) 40vw, 100vw"
+          />
+          <div class="flex flex-col p-6 sm:p-8">
+            <p class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.75rem] text-muted">
+              <span>{a.category}</span>
+              {a.subcategory && <span>{a.subcategory}</span>}
+              <time datetime={a.date}>{formatPostDate(a.date)}</time>
+              <span>{a.language}</span>
+              {a.format && <span>{a.format}</span>}
+            </p>
+            <h3 class="mt-2 font-serif text-[1.5rem] leading-snug">
+              <a
+                href={articlePath(a.slug)}
+                class="no-underline decoration-1 underline-offset-4 after:absolute after:inset-0 hover:underline"
+              >
+                {a.title}
+              </a>
+            </h3>
+            <p class="mt-2 text-[0.9375rem] text-muted">{a.summary}</p>
+            <p class="mt-4 font-medium text-accent" aria-hidden="true">
+              Read the article <span>→</span>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )}
 
   <div
     class:list={['writing-feed', { 'writing-feed--live': site.blog.enabled }]}

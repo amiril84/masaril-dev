@@ -74,3 +74,32 @@ test.describe('Latest writing (FR-7)', () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe('Articles on masaril.dev', () => {
+  test('the Writing section links to the article with its category', async ({ page }) => {
+    await mockFeed(page);
+    await page.goto('/#writing');
+    const card = page.locator('[data-articles] li').first();
+    await expect(card).toContainText('Technology');
+    await expect(card).toContainText('AI Infrastructure');
+    await expect(card.getByRole('link')).toHaveAttribute('href', '/writing/gb300-superpod-explorer/');
+    // The fallback card still shows while the blog is not live.
+    await expect(page.locator('[data-writing-fallback]')).toBeVisible();
+  });
+
+  test('the GB300 SuperPOD explorer is interactive, with the disclaimer and sources', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/writing/gb300-superpod-explorer/');
+    await expect(page.getByText('Not affiliated with or endorsed by NVIDIA').first()).toBeVisible();
+    await expect(page.locator('footer')).toContainText('Sources:');
+    await page.locator('#net .node[data-k="spine"]').first().click();
+    await expect(page.locator('#pw h2')).toHaveText('Spine switches');
+    for (const tab of ['failures', 'traffic', 'rack', 'tray', 'fabric']) {
+      await page.locator(`.tabs button[data-tab="${tab}"]`).click();
+      await expect(page.locator(`.tabs button[data-tab="${tab}"]`)).toHaveAttribute('aria-selected', 'true');
+    }
+    // style="" attributes are blocked by the CSP; the port applies them through the CSSOM instead.
+    expect(await page.locator('[data-style]').count()).toBe(0);
+    expect(errors).toEqual([]);
+  });
+});

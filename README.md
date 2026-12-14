@@ -47,7 +47,7 @@ src/
 ├── components/              # Astro components (no content text in them)
 ├── layouts/BaseLayout.astro # <head>, SEO, theme bootstrap, header/footer
 ├── lib/                     # pure helpers: link rules, feed parser, OG renderer
-└── pages/                   # /, /portfolio/, /portfolio/[slug]/, /404, /og/[slug].png
+└── pages/                   # /, /portfolio/, /portfolio/[slug]/, /writing/<slug>/, /404, /og/[slug].png
 scripts/                     # build-headers (CSP), lighthouse, generate-icons
 tests/                       # unit (Vitest) and e2e (Playwright)
 ```
@@ -124,6 +124,26 @@ The card shows "Download sample" with "PDF · 20 slides · 698 KB" (the size is 
 at build time). Before publishing a deck, export a clean public copy as PDF: no "Confidential" or
 "internal use only" labels, no watermarked stock images, PDF author set to "Human and AI Collaboration". PDFs under
 `/reports/` are the only documents the site may link to (the CV stays email-only, FR-9).
+
+### Add an article to the Writing section
+
+Articles published on masaril.dev itself are listed in `src/data/writing.ts` (newest first) and
+show as cards above the blog feed (or its "coming soon" card) in the Writing section. Each entry
+has a `title`, `summary`, `date`, `category` (`Technology`, `Islam` or `Daily Life`), an optional
+`subcategory` (e.g. `AI Infrastructure`), `language` (`EN`/`ID`), an optional `format` label and a
+16:10 `thumbnail` in `src/assets/writing/`. The article itself is a page at
+`src/pages/writing/<slug>.astro` (URL `/writing/<slug>/`); its OG image is generated from the
+same entry.
+
+Interactive articles that come as one self-contained HTML file (like
+`gb300-superpod-explorer`) are ported as a standalone page that does not use `BaseLayout`, so their
+own global styles do not clash with the site's. The rules for the port: CSS to
+`src/styles/writing/<slug>.css`, JS to `src/scripts/writing/<slug>.js`, fonts self-hosted
+(`@fontsource-variable/*`, never Google Fonts), and no `style=""` in markup (the CSP blocks it; the
+explorer's script writes `data-style` and applies it through the CSSOM). The page keeps
+`ThemeBootstrap` and `HeadMeta` so the theme and SEO tags match the rest of the site, and a
+disclaimer when the subject is a vendor's product. Add the slug to `ARTICLES` in
+`tests/e2e/helpers.ts`.
 
 ### Logos (companies and certifications)
 
