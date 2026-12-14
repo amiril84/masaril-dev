@@ -27,6 +27,9 @@ test.describe('privacy and media (FR-5, FR-13, §10)', () => {
     await page.waitForLoadState('networkidle');
     expect(yt).toEqual([]);
     const play = page.getByRole('button', { name: 'Play video: Spelling Bee Coach — how it works' });
+    // The app screenshot is the poster (self-hosted), not the empty typographic panel.
+    await expect(play.locator('img')).toHaveAttribute('src', /^\/_astro\//);
+    await expect(play.getByText('Walkthrough')).toHaveCount(0);
     const box = await play.boundingBox();
     expect(box && Math.abs(box.width / box.height - 16 / 9)).toBeLessThan(0.02);
     await play.click();

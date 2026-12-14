@@ -133,7 +133,7 @@ const num = (id: string) => String(sections.findIndex((s) => s.id === id) + 1).p
     <!-- (2) Video / screenshot -->
     <div class="mt-10 max-w-[60rem] sm:mt-14">
       {p.video ? (
-        <VideoFacade id={p.video.id} title={p.video.title} poster={p.video.poster} />
+        <VideoFacade id={p.video.id} title={p.video.title} poster={p.video.poster ?? p.thumbnail} />
       ) : p.thumbnail ? (
         <div class="overflow-hidden rounded-lg border border-rule">
           <Thumbnail
