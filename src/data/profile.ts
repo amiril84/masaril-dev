@@ -46,8 +46,8 @@ export const profile = {
         body: 'Advice on business continuity planning (BCP) and disaster recovery planning (DRP).',
       },
       {
-        title: 'Claude AI workshops & consulting',
-        body: 'Hands-on workshops and consultation on using Claude AI in your work.',
+        title: 'Claude AI consulting',
+        body: 'With Claude AI: app development, media production (explainer videos, UGC ads, short stories), research reports and training.',
       },
     ],
   },
