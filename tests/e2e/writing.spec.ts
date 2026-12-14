@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { publishedPosts } from '../posts';
 
 test.describe('Writing (§6.9, decision 11)', () => {
   test('lists the latest blog posts: a title linking to blog.masaril.dev and a summary', async ({ page }) => {
@@ -9,7 +10,7 @@ test.describe('Writing (§6.9, decision 11)', () => {
     const first = items.first();
     await expect(first.getByRole('link')).toHaveAttribute(
       'href',
-      'https://blog.masaril.dev/earned-value-for-software/',
+      `https://blog.masaril.dev/${publishedPosts[0].slug}/`,
     );
     await expect(first.locator('p')).not.toBeEmpty();
     // Title and summary only: no images, no "coming soon" card.

@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { postCategories } from '../../src/lib/posts';
+import { publishedPosts } from '../posts';
 import { PAGES, POSTS, watchErrors } from './helpers';
 
 test.describe('blog pages', () => {
@@ -47,20 +49,22 @@ test.describe('blog pages', () => {
     expect(await items.getByRole('link').evaluateAll((a) => a.map((x) => x.getAttribute('href')))).toEqual(
       POSTS.map((s) => `/${s}/`),
     );
-    await expect(items.first()).toContainText('Project Management');
-    await expect(items.nth(1)).toContainText('Technology');
-    await expect(items.nth(1)).toContainText('AI Infrastructure');
+    for (const [i, post] of publishedPosts.entries()) {
+      await expect(items.nth(i)).toContainText(post.title);
+      await expect(items.nth(i)).toContainText(post.category);
+      if (post.subcategory) await expect(items.nth(i)).toContainText(post.subcategory);
+    }
     await expect(page.locator('main img')).toHaveCount(0);
   });
 
   test('category pages filter posts', async ({ page }) => {
-    await page.goto('/category/technology/');
-    await expect(page.locator('[data-post-list] li')).toHaveCount(3);
-    await page.goto('/category/project-management/');
-    await expect(page.locator('[data-post-list] li')).toHaveCount(1);
-    await page.goto('/category/islam/');
-    await expect(page.locator('[data-post-list] li')).toHaveCount(0);
-    await expect(page.getByText('No posts here yet.')).toBeVisible();
+    for (const category of postCategories) {
+      const slug = category.toLowerCase().replace(/\s+/g, '-');
+      const count = publishedPosts.filter((p) => p.category === category).length;
+      await page.goto(`/category/${slug}/`);
+      await expect(page.locator('[data-post-list] li')).toHaveCount(count);
+      if (!count) await expect(page.getByText('No posts here yet.')).toBeVisible();
+    }
   });
 
   test('feed.json follows JSON Feed 1.1 (Appendix A.4)', async ({ request }) => {
@@ -72,7 +76,7 @@ test.describe('blog pages', () => {
     const item = feed.items[0];
     expect(item.url).toBe(`https://blog.masaril.dev/${POSTS[0]}/`);
     expect(item.summary.length).toBeLessThanOrEqual(160);
-    expect(item.tags).toContain('Project Management');
+    expect(item.tags).toContain(publishedPosts[0].category);
     expect(item.language).toBe('en');
     expect(Date.parse(item.date_published)).not.toBeNaN();
   });

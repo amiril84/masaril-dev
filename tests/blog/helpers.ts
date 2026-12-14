@@ -1,12 +1,8 @@
 import type { Page } from '@playwright/test';
+import { publishedPosts } from '../posts';
 
-/** Newest first, as the index lists them. */
-export const POSTS = [
-  'earned-value-for-software',
-  'deploying-gb300-nvl72-at-scale',
-  'ai-pod-power-cooling-explorer',
-  'gb300-superpod-explorer',
-];
+/** Newest first, as the index lists them (read from blog/src/content/posts). */
+export const POSTS = publishedPosts.map((p) => p.slug);
 export const PAGES = [
   '/',
   '/category/technology/',
