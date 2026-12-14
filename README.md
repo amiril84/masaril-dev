@@ -94,7 +94,8 @@ learned: […, …] # "What I learned" (hidden while empty)
 A professional project card only needs `title`, `slug`, `oneLiner`, `category: professional`,
 `caseStudy: false`, `company` (`ibm`, `telkomtelstra`, `aws`, `seek` or `lki`) and `order`;
 `tags` lists the tools used, shown as small chips (leave it `[]` for none). Cards are grouped by
-company on the Home page, most recent employer first, in one row per company: equal columns on
+company on the Home page, most recent employer first, in one row per company (more than five wrap
+into balanced rows on desktop): equal columns on
 wide screens, a sideways swipe on phones. Keep `oneLiner` to one short sentence (about 80
 characters) so cards stay compact. Quote values that contain a colon.
 

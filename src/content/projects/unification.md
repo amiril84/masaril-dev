@@ -1,7 +1,7 @@
 ---
 title: 'Unification'
 slug: unification
-oneLiner: 'Moved a 1M-user platform from React Native to native Kotlin and Swift.'
+oneLiner: 'Migrated a production platform with 1M+ users from React Native to Kotlin and Swift.'
 category: professional
 caseStudy: false
 company: seek
