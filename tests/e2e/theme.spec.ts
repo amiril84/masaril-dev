@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import { mockFeed } from './helpers';
 
 /** Records data-theme at the moment <body> is first inserted, i.e. before first paint. */
 async function themeAtFirstBody(page: import('@playwright/test').Page) {
@@ -16,8 +15,6 @@ async function themeAtFirstBody(page: import('@playwright/test').Page) {
 }
 
 test.describe('dark mode (FR-10)', () => {
-  test.beforeEach(async ({ page }) => mockFeed(page));
-
   test('follows prefers-color-scheme with no flash', async ({ browser }) => {
     const ctx = await browser.newContext({ colorScheme: 'dark' });
     const page = await ctx.newPage();

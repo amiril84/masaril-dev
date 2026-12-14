@@ -508,6 +508,7 @@ masaril-dev/
 | 8 | Screenshot & video walkthrough | Screenshot dibuat dari situs public (GB300, NCA-AIIO); app private (English, Hafalanku) memakai placeholder sampai Amiril menyediakan screenshot/video yang sudah dibersihkan dari data pribadi |
 | 9 | "What I learned" per project | Section disembunyikan bila belum diisi |
 | 10 | Nama repo landing page | `amiril84/masaril-dev` |
+| 11 | Blog & section Writing (14 Des 2026) | Semua artikel (tulisan maupun HTML yang di-upload) ada di `blog.masaril.dev`, dibangun di repo yang sama (`blog/`, Worker `masaril-blog`). Section Writing di masaril.dev menampilkan 5 artikel terbaru (judul yang bisa diklik + deskripsi singkat, tanpa gambar), dibaca saat build. Kartu "The blog is coming soon" dihapus; FR-7 (fetch feed saat runtime) tidak dipakai lagi. `blog.masaril.dev/feed.json` tetap disediakan (Lampiran A.4). |
 
 Field konten yang masih kosong (screenshot, video, "What I learned") **tidak boleh** dirender sebagai teks "TBD" di situs; komponen menyembunyikan section atau menampilkan placeholder netral.
 

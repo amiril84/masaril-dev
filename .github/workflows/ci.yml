@@ -21,10 +21,15 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run check
+      - run: npm run check:blog
       - run: npm run test:unit
       - run: npx playwright install --with-deps chromium
       - name: Playwright smoke tests
         run: npm run test:e2e
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+      - name: Playwright smoke tests (blog)
+        run: npm run test:e2e:blog
         env:
           WRANGLER_SEND_METRICS: 'false'
       - name: Production build

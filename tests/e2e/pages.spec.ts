@@ -1,11 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { PAGES, mockFeed, watchErrors } from './helpers';
+import { PAGES, watchErrors } from './helpers';
 
 test.describe('pages (FR-1, FR-12, §10 SEO)', () => {
   for (const path of PAGES) {
     test(`${path} returns 200 with unique SEO tags and no errors`, async ({ page }) => {
       const errors = watchErrors(page);
-      await mockFeed(page);
       const res = await page.goto(path);
       expect(res?.status()).toBe(200);
       await expect(page.locator('main#main')).toBeVisible();
@@ -27,7 +26,6 @@ test.describe('pages (FR-1, FR-12, §10 SEO)', () => {
     const titles = new Set<string>();
     const descs = new Set<string>();
     for (const path of PAGES) {
-      await mockFeed(page);
       await page.goto(path);
       titles.add(await page.title());
       descs.add((await page.locator('meta[name="description"]').getAttribute('content')) ?? '');
@@ -37,7 +35,6 @@ test.describe('pages (FR-1, FR-12, §10 SEO)', () => {
   });
 
   test('home has the required title, description and Person JSON-LD', async ({ page }) => {
-    await mockFeed(page);
     await page.goto('/');
     await expect(page).toHaveTitle('Amiril Muslimin · AI Infrastructure');
     const ld = JSON.parse(

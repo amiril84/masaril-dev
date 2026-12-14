@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import { mockFeed } from './helpers';
 
 // Same order as the header nav and the sections on the home page.
 const sections = [
@@ -14,8 +13,6 @@ const sections = [
 ];
 
 test.describe('navigation anchors (FR-1)', () => {
-  test.beforeEach(async ({ page }) => mockFeed(page));
-
   test('all section ids exist on home', async ({ page }) => {
     await page.goto('/');
     for (const id of ['top', ...sections]) {

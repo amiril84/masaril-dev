@@ -1,14 +1,13 @@
 import { expect, test } from '@playwright/test';
-import { PAGES, mockFeed } from './helpers';
+import { PAGES } from './helpers';
 
 test.describe('privacy and media (FR-5, FR-13, §10)', () => {
   test('no third-party requests on load', async ({ page }) => {
     const external: string[] = [];
     page.on('request', (r) => {
       const host = new URL(r.url()).host;
-      if (!['127.0.0.1:8788', 'blog.masaril.dev'].includes(host)) external.push(r.url());
+      if (host !== '127.0.0.1:8788') external.push(r.url());
     });
-    await mockFeed(page);
     for (const path of PAGES) {
       await page.goto(path);
       await page.waitForLoadState('networkidle');
@@ -22,7 +21,6 @@ test.describe('privacy and media (FR-5, FR-13, §10)', () => {
       yt.push(route.request().url());
       return route.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' });
     });
-    await mockFeed(page);
     await page.goto('/portfolio/spelling-bee-coach/');
     await page.waitForLoadState('networkidle');
     expect(yt).toEqual([]);
@@ -39,7 +37,6 @@ test.describe('privacy and media (FR-5, FR-13, §10)', () => {
   });
 
   test('projects without video show their screenshot, and empty sections stay hidden', async ({ page }) => {
-    await mockFeed(page);
     await page.goto('/portfolio/hafalanku/');
     await expect(page.getByRole('img', { name: /Hafalanku's sign-in page/ })).toBeVisible();
     await expect(page.getByText('Walkthrough video coming soon')).toHaveCount(0);
@@ -47,7 +44,6 @@ test.describe('privacy and media (FR-5, FR-13, §10)', () => {
   });
 
   test('video cards play in a pop-up on the same page', async ({ page }) => {
-    await mockFeed(page);
     const yt: string[] = [];
     page.on('request', (r) => /youtube|ytimg/.test(r.url()) && yt.push(r.url()));
     await page.goto('/portfolio/');

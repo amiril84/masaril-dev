@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { mockFeed } from './helpers';
 
 test.describe('/portfolio/ filter (FR-6)', () => {
-  test.beforeEach(async ({ page }) => mockFeed(page));
   test('without JS every group is shown', async ({ browser }) => {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();

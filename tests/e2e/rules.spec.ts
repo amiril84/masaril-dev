@@ -1,9 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { PAGES, PRIVATE_HOSTS, mockFeed } from './helpers';
+import { PAGES, PRIVATE_HOSTS } from './helpers';
 
 test.describe('content rules (FR-3, FR-8, FR-9, privacy)', () => {
-  test.beforeEach(async ({ page }) => mockFeed(page));
-
   for (const path of ['/', '/portfolio/']) {
     test(`${path} never links directly to a private app (FR-3)`, async ({ page, request }) => {
       await page.goto(path);

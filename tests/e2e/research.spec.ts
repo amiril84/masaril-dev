@@ -1,9 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { mockFeed } from './helpers';
 
 test.describe('research reports (portfolio)', () => {
   test('each report card has a thumbnail and a working PDF download', async ({ page, request }) => {
-    await mockFeed(page);
     await page.goto('/portfolio/?c=research');
     const group = page.locator('[data-group="research"]');
     await expect(
@@ -25,7 +23,6 @@ test.describe('research reports (portfolio)', () => {
   });
 
   test('the home page shows the research group', async ({ page }) => {
-    await mockFeed(page);
     await page.goto('/');
     await expect(page.locator('#portfolio').getByRole('heading', { name: 'Research reports' })).toBeVisible();
     await expect(

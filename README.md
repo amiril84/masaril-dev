@@ -1,8 +1,9 @@
 # masaril.dev
 
-Personal landing page of Amiril Muslimin: profile, projects with case studies, experience, and a
-door to the blog. Static site built with **Astro + TypeScript + Tailwind CSS v4**, hosted on
-**Cloudflare Workers static assets**.
+Personal landing page of Amiril Muslimin (profile, projects with case studies, experience) and
+his blog at [blog.masaril.dev](https://blog.masaril.dev), both in this repository. Two static
+sites built with **Astro + TypeScript + Tailwind CSS v4**, hosted on **Cloudflare Workers static
+assets**.
 
 The single source of truth for content, design and rules is [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md).
 Images still to be supplied are listed in [`docs/ASSETS-TODO.md`](docs/ASSETS-TODO.md).
@@ -14,17 +15,20 @@ npm install
 npm run dev          # http://localhost:4321
 ```
 
-| Script                           | What it does                                                                               |
-| -------------------------------- | ------------------------------------------------------------------------------------------ |
-| `npm run dev`                    | Dev server with hot reload                                                                 |
-| `npm run build`                  | Production build to `dist/`, then writes `dist/_headers` (CSP)                             |
-| `npm run preview`                | Serve `dist/` with Astro (no `_headers`)                                                   |
-| `npx wrangler dev`               | Serve `dist/` exactly as Cloudflare will, including `_headers` and the 404 page            |
-| `npm run lint` / `npm run check` | ESLint / TypeScript + Astro diagnostics                                                    |
-| `npm run test:unit`              | Vitest (feed parsing, link rules)                                                          |
-| `npm run test:e2e`               | Playwright smoke tests. Builds with the blog feed enabled and serves it via `wrangler dev` |
-| `npm run test:lighthouse`        | Lighthouse mobile on 4 pages; fails below 95 in any category. Run after `npm run build`    |
-| `npm run ci:build`               | lint + check + unit tests + build (used by Workers Builds)                                 |
+| Script                           | What it does                                                                            |
+| -------------------------------- | --------------------------------------------------------------------------------------- |
+| `npm run dev`                    | Dev server with hot reload                                                              |
+| `npm run build`                  | Production build to `dist/`, then writes `dist/_headers` (CSP)                          |
+| `npm run preview`                | Serve `dist/` with Astro (no `_headers`)                                                |
+| `npx wrangler dev`               | Serve `dist/` exactly as Cloudflare will, including `_headers` and the 404 page         |
+| `npm run lint` / `npm run check` | ESLint / TypeScript + Astro diagnostics                                                 |
+| `npm run test:unit`              | Vitest (link rules, downloads, blog posts)                                              |
+| `npm run test:e2e`               | Playwright smoke tests for masaril.dev, served via `wrangler dev`                       |
+| `npm run test:lighthouse`        | Lighthouse mobile on 4 pages; fails below 95 in any category. Run after `npm run build` |
+| `npm run ci:build`               | lint + check + unit tests + build (used by Workers Builds)                              |
+| `npm run build:blog`             | Build the blog to `blog/dist/` and write its `_headers`                                 |
+| `npm run ci:build:blog`          | lint + blog check + unit tests + blog build (used by the blog's Workers Builds)         |
+| `npm run test:e2e:blog`          | Playwright smoke tests for the blog (`tests/blog`), served via `wrangler dev`           |
 
 Node 22.23.4 or newer is required (Astro 7).
 
@@ -47,7 +51,12 @@ src/
 ├── components/              # Astro components (no content text in them)
 ├── layouts/BaseLayout.astro # <head>, SEO, theme bootstrap, header/footer
 ├── lib/                     # pure helpers: link rules, feed parser, OG renderer
-└── pages/                   # /, /portfolio/, /portfolio/[slug]/, /writing/<slug>/, /404, /og/[slug].png
+└── pages/                   # /, /portfolio/, /portfolio/[slug]/, /404, /og/[slug].png
+blog/                        # blog.masaril.dev (second Astro site, its own Worker)
+├── src/content/posts/*.md   # one file per post (schema: src/lib/posts.ts)
+├── src/pages/               # /, /category/<cat>/, /<slug>/, interactive posts, feed.json, rss.xml
+├── astro.config.mjs
+└── wrangler.jsonc           # Worker "masaril-blog", custom domain blog.masaril.dev
 scripts/                     # build-headers (CSP), lighthouse, generate-icons
 tests/                       # unit (Vitest) and e2e (Playwright)
 ```
@@ -125,25 +134,37 @@ at build time). Before publishing a deck, export a clean public copy as PDF: no 
 "internal use only" labels, no watermarked stock images, PDF author set to "Human and AI Collaboration". PDFs under
 `/reports/` are the only documents the site may link to (the CV stays email-only, FR-9).
 
-### Add an article to the Writing section
+### Write a blog post (blog.masaril.dev)
 
-Articles published on masaril.dev itself are listed in `src/data/writing.ts` (newest first) and
-show as cards above the blog feed (or its "coming soon" card) in the Writing section. Each entry
-has a `title`, `summary`, `date`, `category` (`Technology`, `Islam` or `Daily Life`), an optional
-`subcategory` (e.g. `AI Infrastructure`), `language` (`EN`/`ID`), an optional `format` label and a
-16:10 `thumbnail` in `src/assets/writing/`. The article itself is a page at
-`src/pages/writing/<slug>.astro` (URL `/writing/<slug>/`); its OG image is generated from the
-same entry.
+Every post lives on the blog and is one Markdown file in `blog/src/content/posts/<slug>.md`
+(URL `https://blog.masaril.dev/<slug>/`). The Writing section on masaril.dev lists the 5 latest
+posts at build time (title and summary, no images), so a push to `main` updates both sites.
 
-Interactive articles that come as one self-contained HTML file (like
-`gb300-superpod-explorer`) are ported as a standalone page that does not use `BaseLayout`, so their
-own global styles do not clash with the site's. The rules for the port: CSS to
-`src/styles/writing/<slug>.css`, JS to `src/scripts/writing/<slug>.js`, fonts self-hosted
-(`@fontsource-variable/*`, never Google Fonts), and no `style=""` in markup (the CSP blocks it; the
-explorer's script writes `data-style` and applies it through the CSSOM). The page keeps
-`ThemeBootstrap` and `HeadMeta` so the theme and SEO tags match the rest of the site, and a
-disclaimer when the subject is a vendor's product. Add the slug to `ARTICLES` in
-`tests/e2e/helpers.ts`.
+```yaml
+---
+title: A short title
+summary: One sentence shown under the title in every list (160 characters at most).
+date: 2026-12-14
+category: Technology # Technology | Islam | Daily Life
+subcategory: AI Infrastructure # optional
+language: en # en | id
+# draft: true             # keeps it out of every list and the build
+---
+The post body, in Markdown.
+```
+
+**Uploaded HTML articles** (interactive pages, like `gb300-superpod-explorer`) get the same
+Markdown file with `interactive: true` and no body, plus their own page
+`blog/src/pages/<slug>.astro`. The page does not use `BlogLayout`, so the article's own global
+styles do not clash with the site's. Rules for the port: CSS to `blog/src/styles/<slug>.css`, JS to
+`blog/src/scripts/<slug>.js`, fonts self-hosted (`@fontsource-variable/*`, never Google Fonts), and
+no `style=""` in markup (the CSP blocks it; the explorer's script writes `data-style` and applies
+it through the CSSOM). Keep `ThemeBootstrap` and `HeadMeta` (with `siteUrl={BLOG_URL}`), and add a
+disclaimer when the subject is a vendor's product. Add the slug to `POSTS` in
+`tests/blog/helpers.ts`. A unit test fails if an interactive post has no page.
+
+Code blocks in posts are highlighted with Prism (classes), not Shiki: Shiki writes `style=""`
+attributes, which the CSP blocks and the build refuses.
 
 ### Logos (companies and certifications)
 
@@ -179,16 +200,6 @@ The case study then shows a **Try the demo** button. Cards on Home and `/portfol
 private app (FR-3). To also show the real app (labelled "Requires invitation") on the case study,
 set `showLiveLink: true`.
 
-### Turn on the blog feed (Phase 2)
-
-When `https://blog.masaril.dev/feed.json` is live (with `Access-Control-Allow-Origin: https://masaril.dev`),
-set `blog.enabled` to `true` in `src/data/site.ts`.
-
-While it is `false`, the Writing section shows the "coming soon" card and makes **no request at
-all**. A request to a blog that does not exist yet would make the browser log a network error,
-which hurts the Lighthouse Best Practices score. When it is `true`, the page fetches the feed with
-a 3-second timeout and keeps the fallback card on any failure.
-
 ### Cloudflare Web Analytics
 
 Either turn on **automatic setup** for the `masaril.dev` site in the Cloudflare dashboard
@@ -215,12 +226,20 @@ Either turn on **automatic setup** for the `masaril.dev` site in the Cloudflare 
 
 No secrets or tokens are stored in this repository; Workers Builds authenticates on its own.
 
+### The blog (second Worker)
+
+`blog/wrangler.jsonc` defines the assets-only Worker `masaril-blog`. Its Workers Builds project
+uses the same repository with **Build command** `npm run ci:build:blog` and **Deploy command**
+`npx wrangler deploy -c blog/wrangler.jsonc` (root directory `/`). Both projects build on every
+push to `main`: a new post changes the blog and the Writing list on masaril.dev.
+
 ### Custom domains
 
 `masaril.dev` and `www.masaril.dev` are attached to the Worker as custom domains and declared in
 `wrangler.jsonc` (`routes`), so every `wrangler deploy` keeps them. Cloudflare manages the DNS
-records for those two names only. The records for `gb300`, `nca-aiio`, `english`, `spellingbee`,
-`hafalanku` (and later `blog`) belong to other projects. Never add them to this config.
+records for those two names only. `blog.masaril.dev` is declared in `blog/wrangler.jsonc` and
+belongs to the blog Worker. The records for `gb300`, `nca-aiio`, `english`, `spellingbee` and
+`hafalanku` belong to other projects. Never add them to either config.
 
 `www.masaril.dev` is redirected to the apex by a zone **Redirect Rule** (Rules › Redirect Rules):
 _hostname equals `www.masaril.dev`_ → dynamic `concat("https://masaril.dev", http.request.uri.path)`,
@@ -257,12 +276,16 @@ It checks that:
 - every page returns 200 with a unique title and description;
 - the header anchors work from any page, and the mobile menu traps focus and closes on Escape;
 - no private-app link appears on Home or `/portfolio/` (FR-3);
-- the Writing section falls back cleanly when the feed fails, times out or is malformed (FR-7);
+- the Writing section lists the latest blog posts and `/writing/*` redirects to the blog;
 - dark mode applies before first paint;
 - the CSP and other headers are served;
 - no third-party request is made on load;
 - the video facade, the `/portfolio/` filter, the `/projects/` → `/portfolio/` redirects and the 404 page work;
 - there is no horizontal scroll from 360 to 1440 px.
 
-GitHub Actions (`.github/workflows/ci.yml`) runs lint, types, unit tests, Playwright and Lighthouse
-on every pull request.
+The blog suite (`tests/blog`, `npm run test:e2e:blog`) checks every blog page (200, canonical on
+blog.masaril.dev, no errors, no third-party request), the category filter, `feed.json`, `rss.xml`,
+the CSP, the 404 page, the interactive explorer and that nothing scrolls sideways.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, types, unit tests, both Playwright suites
+and Lighthouse on every pull request.
