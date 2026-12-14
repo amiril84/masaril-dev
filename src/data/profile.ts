@@ -63,7 +63,8 @@ export const profile = {
     title: 'Writing',
     subtitle: 'Writing on technology, Islam and daily life, in English and Bahasa Indonesia.',
     categories: ['Technology', 'Islam', 'Daily Life'],
-    fallback: 'The blog is coming soon. Topics: data centers, AI, technology, Islam, travel and food.',
+    /** How many of the latest blog posts the Writing section lists. */
+    maxPosts: 5,
   },
   contact: {
     title: 'Contact',

@@ -1,3 +1,6 @@
 # The portfolio used to live at /projects/ (first launch, Dec 2026).
 /projects /portfolio/ 301
 /projects/* /portfolio/:splat 301
+
+# Articles moved to the blog (Dec 2026).
+/writing/* https://blog.masaril.dev/:splat 301

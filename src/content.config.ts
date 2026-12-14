@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { companyIds } from './data/companies';
+import { postSchema } from './lib/posts';
 
 /** One step in an architecture diagram (rendered as HTML/CSS, FR-4 §6). */
 const archNode = z.object({
@@ -138,4 +139,10 @@ const projects = defineCollection({
       }),
 });
 
-export const collections = { projects };
+/** Blog posts, read here only to list the latest ones in the Writing section. */
+const posts = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './blog/src/content/posts' }),
+  schema: postSchema,
+});
+
+export const collections = { projects, posts };
