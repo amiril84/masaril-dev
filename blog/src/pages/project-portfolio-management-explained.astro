@@ -1,0 +1,24 @@
+---
+/**
+ * Interactive post: Project Portfolio Management, explained from scratch (Project Management).
+ * Ported by scripts/blog-port.mjs from the author's single-file HTML: its <style> and <script>
+ * blocks are ../styles/project-portfolio-management-explained.css and ../scripts/project-portfolio-management-explained.js, static style="" became classes,
+ * style="" built by the script is applied by ../scripts/data-style.js (CSP), and fonts are
+ * self-hosted. The article markup lives in ../fragments/ and is inserted as-is.
+ */
+import '@fontsource/archivo/400.css';
+import '@fontsource/archivo/600.css';
+import '@fontsource/archivo/800.css';
+import font0 from '@fontsource/archivo/files/archivo-latin-400-normal.woff2?url';
+import '../styles/project-portfolio-management-explained.css';
+import markup from '../fragments/project-portfolio-management-explained.html?raw';
+import InteractivePostLayout from '../layouts/InteractivePostLayout.astro';
+---
+
+<InteractivePostLayout slug="project-portfolio-management-explained" preloads={[font0]}>
+  <Fragment set:html={markup} />
+</InteractivePostLayout>
+
+<script>
+  import '../scripts/project-portfolio-management-explained.js';
+</script>

@@ -1,0 +1,998 @@
+<main id="main" tabindex="-1">
+<header class="hero">
+<div class="in hero-g">
+<div>
+<h1>Project Portfolio Management, explained from scratch</h1>
+<p class="deck">Why organisations with too many projects finish too few of them, and how choosing fewer, better projects fixes it. A plain-language guide with calculators, charts and one company followed from chaos to calm.</p>
+<p class="meta"><span id="rt">About 40 minutes to read</span> · Interactive charts and calculators · No project management or IT background needed</p>
+<nav aria-label="Contents">
+<ol class="toc">
+<li><a href="#intro">Too many projects, too few people</a></li>
+<li><a href="#what">What PPM is</a></li>
+<li><a href="#history">A short history</a></li>
+<li><a href="#problems">The problems it solves</a></li>
+<li><a href="#why">Why it matters</a></li>
+<li><a href="#fit">When it fits, and when it doesn't</a></li>
+<li><a href="#process">The process, step by step</a></li>
+<li><a href="#tools">Techniques and tools</a></li>
+<li><a href="#case">Case study: Larkspur Logistics</a></li>
+<li><a href="#mistakes">Common mistakes</a></li>
+<li><a href="#start">A 30-60-90-day start</a></li>
+<li><a href="#takeaways">Takeaways and glossary</a></li>
+<li><a href="#sources">Sources and further reading</a></li>
+</ol>
+</nav>
+</div>
+<figure class="board" id="hero-board">
+<div class="board-h">
+<h4 class="m0">The same 34 projects, two ways of running them</h4>
+<div class="seg" role="group" aria-label="Show the portfolio">
+<button type="button" id="hb-before" aria-pressed="true">Without PPM</button>
+<button type="button" id="hb-after" aria-pressed="false">With PPM</button>
+</div>
+</div>
+<p class="counts" id="hb-counts" aria-live="polite"></p>
+<ul class="tiles" id="hb-tiles" role="img" aria-label="Status of 34 projects"></ul>
+<ul class="key" aria-hidden="true">
+<li><i class="t-ok"></i>On track</li>
+<li><i class="t-late"></i>Late</li>
+<li><i class="t-stall"></i>Stalled</li>
+<li><i class="t-queue"></i>Waiting its turn</li>
+<li><i class="t-stop"></i>Stopped</li>
+</ul>
+<figcaption><b>Notice:</b> without PPM every project is “active” and most are late. After one round of portfolio decisions, fewer projects run at once, and most of those are on track. The stopped ones were not failures: they freed the people the others needed. Illustrative numbers from the case study in section 9.</figcaption>
+</figure>
+</div>
+</header>
+
+<section class="sec" id="intro" aria-labelledby="h-intro">
+<div class="in sec-g">
+<div class="num" aria-hidden="true">1</div>
+<div>
+<h2 id="h-intro">Too many projects, too few people</h2>
+<div class="prose">
+<p>It is Monday morning at Larkspur Logistics, a fictional delivery company with 600 staff, three warehouses and a fleet of vans. The weekly management meeting opens with the same question as last week: why is nothing finishing?</p>
+<p>The Sales Director wants the customer tracking app, promised to a big client “by spring”. The Operations Director needs new warehouse scanners, because pickers still tick paper lists. The Finance Director is two years into a finance system upgrade that nobody mentions any more. The IT team has six developers, and each of them is working on four projects at once. Everyone is busy. Everyone is late. When the Chief Executive asks how many projects the company is running, three people give three answers: “twelve”, “about twenty” and “honestly, no idea”.</p>
+<p>Nobody in that room is lazy or incompetent. The trouble is not inside any one project. It sits <em>between</em> the projects: too many started at once, no shared way of choosing, and nobody looking after the whole picture. That gap has a name, and a cure: <strong>project portfolio management</strong>, or PPM.</p>
+<p>By the end of this guide you will be able to explain PPM to a colleague, recognise the signs that your organisation needs it, and sketch how you would start. On the way you will:</p>
+<ul>
+<li>learn what PPM is, in plain words, and how it differs from managing a single project;</li>
+<li>see where it came from, and why it borrowed its big idea from investors;</li>
+<li>meet the problems it solves, and the situations where it is the wrong tool;</li>
+<li>walk through the ten-step process and the main techniques, with calculators you can play with;</li>
+<li>follow Larkspur from chaos to a working portfolio, then get a checklist for your own first 90 days.</li>
+</ul>
+</div>
+<aside class="call"><span class="cl">Key idea</span><p>PPM does not make people work harder. It makes the organisation <strong>choose</strong>: fewer things at once, the most valuable things first, and an honest “not now” for the rest.</p></aside>
+</div>
+</div>
+</section>
+
+<section class="sec alt" id="what" aria-labelledby="h-what">
+<div class="in sec-g">
+<div class="num" aria-hidden="true">2</div>
+<div>
+<h2 id="h-what">What is Project Portfolio Management?</h2>
+<aside class="call"><span class="cl">Analogy: the family budget</span><p>A family has a limited amount of money and time each year. This year they would like a newer car, a kitchen renovation, the children's school fees and a holiday. They cannot afford all four. So they sit down, look at all the wishes together, and decide: school fees are not optional; the car can wait a year; the kitchen gets a smaller version; the holiday is short and close to home. Nobody is “managing” the kitchen works yet. They are deciding <em>which</em> things to do, how much each gets, and in what order. That is portfolio thinking.</p></aside>
+<div class="prose">
+<p><strong>In plain words:</strong> PPM is how an organisation decides which projects to do, which to delay and which to stop, so that its limited money and people go to the work that matters most, and then keeps checking those choices as things change.</p>
+<p><strong>A more formal version:</strong> project portfolio management is the ongoing, centralised management of a collection of projects and programs, in which the organisation selects, prioritises, funds, balances and monitors that work against its strategic objectives and its capacity, so that the collection as a whole delivers the most value at an acceptable level of risk.</p>
+<p>A few words in that sentence need unpacking:</p>
+<ul>
+<li>A <strong>project</strong> is temporary work to create something specific, with a start and an end: a new app, a moved office, a trained team.</li>
+<li>A <strong>program</strong> (often written <em>programme</em> in British English) is a group of related projects managed together because they serve one shared goal and depend on each other.</li>
+<li>A <strong>portfolio</strong> is <em>all</em> the projects and programs an organisation (or a large part of it) is running or considering, whether or not they are related, managed as one collection.</li>
+<li><strong>Strategy</strong> is the organisation's plan for where it wants to be in a few years; <strong>strategic objectives</strong> are the specific goals that plan sets, such as “cut the cost per delivery”.</li>
+<li><strong>Capacity</strong> is how much work the available people, money and equipment can actually handle in a given period.</li>
+<li><strong>Risk</strong> is the chance that something goes wrong (or differently than planned) and how much it would hurt.</li>
+</ul>
+</div>
+
+<figure class="fig wide">
+<h4>One running example, three levels</h4>
+<div class="nest">
+<span class="lbl"><span class="lv">Portfolio</span>All change work at Larkspur Logistics this year</span>
+<div class="nest-in">
+<div class="prog">
+<span class="lbl"><span class="lv">Program</span>Warehouse modernisation</span>
+<div class="proj"><b>Scanners at the North depot</b>Project: buy, install, go live</div>
+<div class="proj"><b>Scanners at the two other depots</b>Project: roll out the same kit</div>
+<div class="proj"><b>Train 120 pickers</b>Project: courses and floor coaching</div>
+</div>
+<div class="prog">
+<span class="lbl"><span class="lv">Program</span>Better customer experience</span>
+<div class="proj"><b>Customer tracking app</b>Project</div>
+<div class="proj"><b>Self-service returns portal</b>Project</div>
+</div>
+<div class="solo">
+<div class="proj"><b>Route optimisation software</b>Stand-alone project</div>
+<div class="proj"><b>Finance system upgrade</b>Stand-alone project</div>
+<div class="proj"><b>Driver-hours compliance</b>Stand-alone, required by law</div>
+<div class="proj"><b>Electric van pilot</b>Stand-alone project</div>
+</div>
+</div>
+</div>
+<figcaption><b>Notice:</b> projects sit inside programs when they share a goal and depend on each other (no point training pickers before the scanners arrive). Some projects stand alone. The portfolio holds everything, related or not, because everything draws on the same money and the same people.</figcaption>
+</figure>
+
+<h3>Doing projects right vs doing the right projects</h3>
+<div class="prose">
+<p>People often confuse PPM with project management. The difference fits in one sentence: <strong>project management is about doing projects right; portfolio management is about doing the right projects.</strong></p>
+<p>A project manager asks: “Is the tracking app on time, on budget and good enough?” A portfolio manager asks: “Should we be building the tracking app at all, right now, instead of the returns portal? And do we have enough developers for both?” You need both. A perfectly run project that should never have started is still a waste. A brilliant portfolio of badly run projects still fails.</p>
+</div>
+<div class="fig scroll">
+<table class="stack">
+<thead><tr><th></th><th>Project management</th><th>Portfolio management</th></tr></thead>
+<tbody>
+<tr><td>Main question</td><td>Are we doing this project right?</td><td>Are we doing the right projects?</td></tr>
+<tr><td>Looks at</td><td>One project: scope, time, cost, quality</td><td>All projects together: value, risk, balance, capacity</td></tr>
+<tr><td>Success means</td><td>Delivered as agreed</td><td>The organisation reaches its strategic objectives</td></tr>
+<tr><td>Typical decision</td><td>Add a tester to finish the app by May</td><td>Pause the intranet so the app gets two more developers</td></tr>
+<tr><td>Time frame</td><td>Start to finish of the project</td><td>Continuous, reviewed every month or quarter</td></tr>
+</tbody>
+</table>
+<p class="hint">Read across a row to compare the two jobs.</p>
+</div>
+
+<h3>Who does what</h3>
+<div class="prose">
+<p>A <strong>stakeholder</strong> is anyone who affects or is affected by the work: staff, customers, managers, regulators. <strong>Governance</strong> means the agreed rules about who decides what, using which information, and how often. In PPM, governance usually involves these roles:</p>
+</div>
+<div class="g3">
+<div class="card"><h4>Executives and sponsors</h4><p>Senior leaders set the strategy and, sitting together as a <strong>portfolio board</strong>, make the final choices. A <strong>sponsor</strong> is the senior person who owns one project's business reason and fights for it.</p></div>
+<div class="card"><h4>Portfolio manager</h4><p>Runs the portfolio process day to day: collects proposals, prepares the scoring and the reports, and tells the board what decisions are needed. Advises; does not decide alone.</p></div>
+<div class="card"><h4>PMO</h4><p>A <strong>project (or portfolio) management office</strong> is a small team that sets common methods and templates, gathers status data and supports project managers. The portfolio manager often leads it.</p></div>
+<div class="card"><h4>Project managers</h4><p>Run individual projects and report honest status upward, including the bad news the board needs to make decisions.</p></div>
+<div class="card"><h4>Finance</h4><p>Checks the numbers in business cases, tracks spending against budgets and later helps confirm whether promised benefits really arrived.</p></div>
+<div class="card"><h4>Resource managers</h4><p>Line managers who “own” the people (developers, trainers, analysts) and know who is actually available and when.</p></div>
+</div>
+<aside class="call pit"><span class="cl">Common pitfall</span><p>Giving the portfolio manager the job of choosing projects. If the people who own the strategy and the budget do not make the calls themselves, the decisions will not stick. The portfolio manager prepares decisions; the board makes them.</p></aside>
+</div>
+</div>
+</section>
+
+<section class="sec" id="history" aria-labelledby="h-history">
+<div class="in sec-g">
+<div class="num" aria-hidden="true">3</div>
+<div>
+<h2 id="h-history">A short history of PPM</h2>
+<div class="prose">
+<p>PPM's big idea did not start in project management. It started in investing.</p>
+<aside class="call"><span class="cl">Analogy</span><p>“Don't put all your eggs in one basket.” If you carry all your eggs in one basket and trip, you lose them all. Spread them across several baskets and one fall costs you less. That folk wisdom is the heart of <strong>diversification</strong>: spreading your bets so that one bad outcome cannot sink you.</p></aside>
+<p>In 1952 the economist Harry Markowitz published “Portfolio Selection” in <em>The Journal of Finance</em>. He showed that investors should not judge each share on its own, but look at how all their holdings behave <em>together</em>. Mixing investments that do not all rise and fall at the same time can lower the overall risk without giving up much return. For each level of risk there is a best possible mix; the line joining those best mixes became known as the <strong>efficient frontier</strong>. Markowitz later shared the 1990 Nobel memorial prize in economic sciences for this work.</p>
+<p>Managers soon noticed that projects look a lot like investments: you put money in now, hoping for a return later, and some bets are safer than others. The ideas spread first to computer systems and to research and development (R&amp;D), the two places where companies ran many uncertain projects at once.</p>
+</div>
+
+<figure class="fig wide">
+<h4>From investment theory to everyday management</h4>
+<ol class="tl">
+<li class="k"><span class="when">1952</span><span class="what">Harry Markowitz, “Portfolio Selection”: judge investments as a group, balance risk against return, diversify.</span></li>
+<li><span class="when">1981</span><span class="what">F. Warren McFarlan, “Portfolio approach to information systems”, <em>Harvard Business Review</em>: treat a company's computer projects as a portfolio, and judge each by its risk as well as its benefit.</span></li>
+<li><span class="when">Late 1980s and 1990s</span><span class="what">Robert G. Cooper's Stage-Gate approach to new products; with Scott Edgett and Elko Kleinschmidt, research and a book (1998) on portfolio management for new products: scoring models, bubble charts, balancing.</span></li>
+<li><span class="when">1990s and 2000s</span><span class="what">Project management offices spread through large organisations; the first dedicated PPM software appears.</span></li>
+<li class="k"><span class="when">2006</span><span class="what">The Project Management Institute (PMI) publishes the first edition of <em>The Standard for Portfolio Management</em>. Later editions followed, the fourth in 2017.</span></li>
+<li><span class="when">2011</span><span class="what"><em>Management of Portfolios</em> (MoP) is published in the UK as government best-practice guidance; it is now part of the AXELOS family of methods.</span></li>
+<li><span class="when">2010s</span><span class="what">Agile teams scale up. Lean portfolio management (for example in SAFe, the Scaled Agile Framework) funds long-lived teams instead of single projects, and ranks work with WSJF, an idea from Donald Reinertsen's 2009 book on product development flow.</span></li>
+<li class="k"><span class="when">Today</span><span class="what">“Strategic portfolio management”: one view of projects, products and ongoing work, judged by outcomes, with funding reviewed continuously rather than once a year.</span></li>
+</ol>
+<figcaption><b>Notice:</b> the core idea never changed: judge the work as a set, balance risk and return, and keep re-deciding. What changed is the kind of work it is applied to, and how often the decisions are revisited. Red markers show the milestones most quoted today.</figcaption>
+</figure>
+<div class="prose">
+<p>McFarlan's article is worth a closer look, because it is the bridge. He argued that information-system projects fail for predictable reasons (they are large, the technology is new to the company, or the requirements are unclear), so risk should be judged at the portfolio level and the mix kept healthy, rather than every project being treated the same. Cooper and his colleagues brought the same thinking to new-product development, adding practical tools such as scoring models and risk-reward bubble charts that you will meet in section 8.</p>
+<p>Standards then turned the practice into a shared vocabulary. PMI's standard describes portfolio management as a set of processes tied to strategy and governance. MoP, from the UK, frames it around a cycle of “define” (understand, categorise, prioritise, balance, plan) and “deliver” (manage benefits, risks, resources and so on). The newest wave, from the agile world, asks a sharper question: if teams deliver in small slices every few weeks, why decide funding once a year?</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec alt" id="problems" aria-labelledby="h-problems">
+<div class="in sec-g">
+<div class="num" aria-hidden="true">4</div>
+<div>
+<h2 id="h-problems">What problems does PPM solve?</h2>
+<div class="prose">
+<p>Every organisation without portfolio management develops the same seven symptoms. You may recognise a few.</p>
+</div>
+<div class="g2">
+<div class="card"><h4>1. Too many projects at once</h4><p>Saying yes is easy; saying no is awkward, so everything gets started. <em>Example:</em> a hospital IT team of 15 has 40 “active” projects. Each gets a sliver of attention, so each takes three times longer than planned.</p></div>
+<div class="card"><h4>2. Projects that do not serve the strategy</h4><p>Work that made sense to one manager years ago keeps running. <em>Example:</em> a firm's strategy is to win online customers, yet a third of its project budget is going into a printed catalogue redesign.</p></div>
+<div class="card"><h4>3. Overloaded people and constant multitasking</h4><p>The same few experts are on every project. <em>Example:</em> the one data analyst who understands the billing system is booked at 170% next month. Every project that needs them waits.</p></div>
+<div class="card"><h4>4. Duplicated effort</h4><p>Two departments solve the same problem without knowing it. <em>Example:</em> Sales builds a “customer portal” while Operations builds a “tracking app”. Both show customers where their parcel is.</p></div>
+<div class="card"><h4>5. Zombie projects</h4><p>Projects that are dead in all but name, but nobody dares to stop them because of the money already spent. <em>Example:</em> a document system in its fourth year, two sponsors ago, still consuming two people.</p></div>
+<div class="card"><h4>6. The loudest voice wins</h4><p>Without shared criteria, priorities follow seniority, volume or the last meeting. <em>Example:</em> the most persuasive director gets their project moved to the top every quarter; quieter, more valuable ideas never start.</p></div>
+<div class="card"><h4>7. No single view of spend and risk</h4><p>Nobody can say what all the projects cost together or which ones are in trouble. <em>Example:</em> the board learns at year end that four projects each slipped six months, all for the same missing skill.</p></div>
+</div>
+
+<figure class="fig wide">
+<h4>Why starting everything at once makes everything late</h4>
+<p class="small mute">One team, three projects (A, B, C), each needing two months of the team's full attention. <span class="ill">Illustrative</span></p>
+<p class="small"><b>One at a time</b></p>
+<div class="rows" role="img" aria-label="Sequential: A finishes at month 2, B at month 4, C at month 6.">
+<div class="row r3 t3"><span>Project A</span><div class="track"><div class="fill w-a1"></div></div><b>month 2</b></div>
+<div class="row r3 t3"><span>Project B</span><div class="track"><div class="fill w-b1"></div></div><b>month 4</b></div>
+<div class="row r3 t3"><span>Project C</span><div class="track"><div class="fill w-c1"></div></div><b>month 6</b></div>
+</div>
+<p class="small"><b>All at once</b>, with time lost switching between them</p>
+<div class="rows" role="img" aria-label="In parallel: A, B and C all finish around month 6.6.">
+<div class="row r3 t3"><span>Project A</span><div class="track"><div class="fill r w-p"></div></div><b class="red">≈ month 6.6</b></div>
+<div class="row r3 t3"><span>Project B</span><div class="track"><div class="fill r w-p"></div></div><b class="red">≈ month 6.6</b></div>
+<div class="row r3 t3"><span>Project C</span><div class="track"><div class="fill r w-p"></div></div><b class="red">≈ month 6.6</b></div>
+</div>
+<div class="axis ax3 t3" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8 months</span></div>
+<figcaption><b>Notice:</b> the total work is the same, but in parallel nobody gets anything until the very end, and switching between tasks (re-reading notes, re-joining meetings, waiting for each other) adds time, here an assumed 10%. Run one at a time and project A starts paying back after two months instead of almost seven.</figcaption>
+</figure>
+<aside class="call"><span class="cl">Key idea</span><p>Each of these symptoms is a <em>between-projects</em> problem. No project manager can fix them from inside one project, because the cause is in how projects are chosen and staffed. That is why a portfolio level is needed.</p></aside>
+</div>
+</div>
+</section>
+
+<section class="sec" id="why" aria-labelledby="h-why">
+<div class="in sec-g">
+<div class="num" aria-hidden="true">5</div>
+<div>
+<h2 id="h-why">Why organisations need PPM, and what happens without it</h2>
+<aside class="call"><span class="cl">Analogy</span><p>Picture a restaurant kitchen that accepts every order the moment it arrives, with no head chef deciding what to cook first. Pans fight for the same burners, every dish is half-done, and the customers who ordered first wait longest. A head chef who controls the flow does not cook faster; they make sure the kitchen finishes dishes.</p></aside>
+<h3>What a working portfolio gives you</h3>
+<div class="g2">
+<div class="card"><h4>Strategic alignment</h4><p>Money and people flow to work that moves the strategic objectives. Projects that serve none of them must justify themselves.</p></div>
+<div class="card"><h4>Better use of money and people</h4><p>You start only what you can staff, so people finish work instead of juggling it.</p></div>
+<div class="card"><h4>Visibility</h4><p>One list, one dashboard: what is running, what it costs, what is at risk.</p></div>
+<div class="card"><h4>Faster, more transparent decisions</h4><p>With agreed criteria, a new idea gets a clear yes, no or “not yet”, and everyone can see why.</p></div>
+<div class="card"><h4>Balanced risk</h4><p>A healthy mix of safe improvements and bolder bets, instead of all one or all the other by accident.</p></div>
+<div class="card"><h4>More projects actually finished</h4><p>Fewer things in progress means more things done, and benefits that arrive sooner.</p></div>
+</div>
+
+<figure class="fig wide" id="donut-fig">
+<h4>Where the change budget goes, by strategic goal</h4>
+<div class="seg" role="group" aria-label="Show the budget split">
+<button type="button" id="dn-before" aria-pressed="true">Without PPM</button>
+<button type="button" id="dn-after" aria-pressed="false">With PPM</button>
+</div>
+<div class="dn">
+<svg id="donut" viewBox="0 0 200 200" role="img" aria-labelledby="dn-t"><title id="dn-t">Budget split by strategic goal</title></svg>
+<ul class="lg" id="dn-legend"></ul>
+</div>
+<figcaption><b>Notice:</b> without PPM, 42% of the money went to projects that could not name the strategic goal they served. After the first portfolio review it was 5%, and the freed money went to cost and customer goals. Illustrative numbers from the Larkspur case study.</figcaption>
+</figure>
+
+<h3>What happens without it</h3>
+<div class="prose">
+<p>The consequences are rarely a single dramatic failure. They are a slow leak. Each scenario below is fictional and its numbers are illustrative.</p>
+</div>
+<div class="fig scroll">
+<table class="stack">
+<thead><tr><th>Consequence</th><th>What it looks like</th><th>With PPM instead</th></tr></thead>
+<tbody>
+<tr><td>Money spent on the wrong things</td><td>A council spends $2M over three years on a staff app few use, while its permit system, the top citizen complaint, gets nothing.</td><td>The permit system scores highest against “faster citizen services” and is funded first.</td></tr>
+<tr><td>Burnout and lost staff</td><td>A software firm's two best engineers sit on nine projects between them. One resigns; four projects stall overnight.</td><td>A capacity check caps each person's projects; work beyond capacity queues visibly.</td></tr>
+<tr><td>Late benefits</td><td>A cost-saving project worth $50k a month is delayed six months by work juggling: $300k of savings never happen.</td><td>The saving project goes first because its delay is expensive.</td></tr>
+<tr><td>Hidden risk piling up</td><td>Every project depends on one outside contractor. When the contract ends, all of them slip at once.</td><td>The portfolio view shows the shared dependency; the board spreads the risk.</td></tr>
+<tr><td>Cynicism</td><td>Staff stop believing deadlines because priorities change after each meeting.</td><td>Priorities change at scheduled reviews, with reasons written down.</td></tr>
+</tbody>
+</table>
+</div>
+<aside class="call pit"><span class="cl">Common pitfall</span><p>Measuring success by how many projects are <em>running</em>. A long list of active projects feels productive but usually means the opposite. Count projects <em>finished</em> and benefits <em>delivered</em>.</p></aside>
+</div>
+</div>
+</section>
+
+<section class="sec alt" id="fit" aria-labelledby="h-fit">
+<div class="in sec-g">
+<div class="num" aria-hidden="true">6</div>
+<div>
+<h2 id="h-fit">When PPM fits, when it doesn't, and what to use instead</h2>
+<div class="prose">
+<p>PPM is a tool for one particular problem: many projects competing for the same limited resources. Where that problem does not exist, the process is overhead. A <strong>resource</strong> here means anything a project consumes: people's time, money, equipment, rooms.</p>
+<aside class="call"><span class="cl">Analogy</span><p>A family of three planning one holiday does not need a spreadsheet of weighted criteria. A school planning 40 trips for 1,200 pupils, with a fixed number of buses and teachers, does.</p></aside>
+</div>
+<div class="fig scroll">
+<table class="stack">
+<thead><tr><th>Situation</th><th>Fit</th><th>Why</th><th>Better choice</th></tr></thead>
+<tbody>
+<tr><td>Many projects at once (roughly ten or more)</td><td><span class="tag go">Good fit</span></td><td>Too many to compare in your head</td><td>PPM</td></tr>
+<tr><td>Projects share scarce experts, money or equipment</td><td><span class="tag go">Good fit</span></td><td>Choices in one project hurt another</td><td>PPM with capacity planning</td></tr>
+<tr><td>Several departments with competing priorities</td><td><span class="tag go">Good fit</span></td><td>Needs a neutral, shared way to decide</td><td>PPM with a portfolio board</td></tr>
+<tr><td>Regulated or investment-heavy (hospitals, utilities, government, banks)</td><td><span class="tag go">Good fit</span></td><td>Spending must be justified and traceable</td><td>PPM with stage gates</td></tr>
+<tr><td>Very small organisation (a handful of people)</td><td><span class="tag stop">Poor fit</span></td><td>Everyone already sees everything</td><td>A simple prioritised list, reviewed monthly</td></tr>
+<tr><td>A single project</td><td><span class="tag stop">Poor fit</span></td><td>There is nothing to choose between</td><td>Good project management</td></tr>
+<tr><td>Experimental start-up, pivoting weekly</td><td><span class="tag stop">Poor fit</span></td><td>Scores would be out of date before the meeting ends</td><td>A Kanban board plus short-cycle OKRs</td></tr>
+<tr><td>Agile product teams at scale</td><td><span class="tag hold">Adapt it</span></td><td>Work is continuous, not a list of projects</td><td>Lean portfolio management (e.g. SAFe), WSJF</td></tr>
+<tr><td>No basic project discipline yet</td><td><span class="tag stop">Not yet</span></td><td>No reliable data to compare projects with</td><td>Basic project management first, plus a project intake list</td></tr>
+</tbody>
+</table>
+</div>
+<div class="prose">
+<p>The alternatives in plain words:</p>
+<ul>
+<li>A <strong>prioritised backlog</strong> is a single ranked to-do list of all requested work. The top item is done next. Cheap, clear, enough for small teams.</li>
+<li>A <strong>Kanban board</strong> shows work as cards moving through columns (to do, doing, done), with a limit on how many cards may sit in “doing”. That limit is portfolio thinking in miniature.</li>
+<li><strong>OKRs</strong> (objectives and key results) are a goal-setting method: a few objectives per quarter, each with two to four measurable results. They give a fast-moving team direction without a heavy selection process.</li>
+<li><strong>Lean portfolio management</strong> funds long-lived teams or value streams (the chain of steps that delivers something a customer values) with a budget and some rules, then lets them rank their own work. Section 8 shows how.</li>
+<li>A <strong>project intake list</strong> is one shared register where every new project request is written down with an owner and a goal. It is often the first step towards PPM.</li>
+</ul>
+</div>
+
+<figure class="fig wide">
+<h4>Do you need PPM? Walk the questions</h4>
+<div class="dt" id="dtree">
+<div class="q" data-q="1"><p><span class="qn">Q1</span><span class="qq">Are you running more than about ten projects at the same time?</span></p><div class="ans"><button type="button" data-go="2"><b>Yes</b>→ go to Q2</button><button type="button" data-end="list"><b>No</b>→ a simple prioritised list is enough</button></div></div>
+<div class="q" data-q="2"><p><span class="qn">Q2</span><span class="qq">Do those projects compete for the same people, money or equipment?</span></p><div class="ans"><button type="button" data-go="3"><b>Yes</b>→ go to Q3</button><button type="button" data-end="pm"><b>No</b>→ focus on running each project well</button></div></div>
+<div class="q" data-q="3"><p><span class="qn">Q3</span><span class="qq">Does every project have an owner, a goal, a plan and an honest status?</span></p><div class="ans"><button type="button" data-go="4"><b>Yes</b>→ go to Q4</button><button type="button" data-end="basics"><b>No</b>→ build basic project discipline first, with an intake list</button></div></div>
+<div class="q" data-q="4"><p><span class="qn">Q4</span><span class="qq">Do your priorities stay roughly stable for at least a quarter?</span></p><div class="ans"><button type="button" data-go="5"><b>Yes</b>→ go to Q5</button><button type="button" data-end="kanban"><b>No</b>→ a Kanban board with short OKR cycles</button></div></div>
+<div class="q" data-q="5"><p><span class="qn">Q5</span><span class="qq">Is most work done by long-lived agile teams on ongoing products?</span></p><div class="ans"><button type="button" data-end="lean"><b>Yes</b>→ lean portfolio management</button><button type="button" data-end="ppm"><b>No</b>→ classic PPM: start with section 11</button></div></div>
+</div>
+<p class="dtout" id="dtout" aria-live="polite">Tap an answer to follow the path.</p>
+<figcaption><b>Notice:</b> PPM only appears at the end of the path. Two of the early exits (“not enough projects” and “no basic discipline yet”) are the most common reasons a PPM rollout fails.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="sec" id="process" aria-labelledby="h-process">
+<div class="in sec-g">
+<div class="num" aria-hidden="true">7</div>
+<div>
+<h2 id="h-process">The PPM process, step by step</h2>
+<aside class="call"><span class="cl">Analogy: the family again</span><p>The family first agrees what matters this year (safety, the children's education, some rest). They list every wish, compare them, pick the ones they can afford, check that the plan is not all fun or all duty, book the builders for when they are actually free, pay deposits, keep an eye on progress, change plans if the car breaks down, and at the end ask: was the new kitchen worth it?</p></aside>
+<div class="prose">
+<p>Organisations do the same ten things, just more formally. The steps form a loop rather than a line: the end of one cycle feeds the next. Most organisations run the full loop once a year and the review steps every month or quarter.</p>
+</div>
+
+<figure class="fig wide">
+<h4>The PPM lifecycle</h4>
+<div class="cyc"><svg class="chart" id="cycle" role="img" aria-labelledby="cy-t"><title id="cy-t">A loop of ten steps: strategy, intake, scoring, prioritising, balancing, capacity, funding, monitoring, review, benefits, then back to strategy.</title></svg></div>
+<figcaption><b>Notice:</b> benefits (step 10) feed back into strategy (step 1). What you learn from finished projects should change what you choose next. Steps 8 and 9 repeat every month or quarter inside the yearly loop.</figcaption>
+</figure>
+
+<figure class="fig wide">
+<h4>Who does what: the process in swimlanes</h4>
+<p class="hint">On a phone, swipe sideways inside the diagram.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Swimlane diagram, scrolls sideways">
+<div class="lane">
+<div class="e"></div><div class="ph">Set strategy</div><div class="ph">Intake</div><div class="ph">Evaluate and select</div><div class="ph">Plan capacity and fund</div><div class="ph">Deliver and report</div><div class="ph">Review and benefits</div>
+<div class="lh">Portfolio board</div><div>Set objectives and the change budget</div><div></div><div>Decide the ranking and the balance</div><div>Approve funding, one stage at a time</div><div>Act on exceptions only</div><div>Continue, pause or stop</div>
+<div class="lh">Portfolio manager and PMO</div><div>Turn objectives into scoring criteria</div><div>Run the intake form, check it is complete</div><div>Prepare scores and options</div><div>Build the capacity plan</div><div>Collect status, publish the dashboard</div><div>Prepare the review pack, track benefits</div>
+<div class="lh">Finance</div><div>Set the money envelope</div><div></div><div>Check business-case numbers</div><div>Release funds</div><div>Track spend</div><div>Confirm financial benefits</div>
+<div class="lh">Sponsors and idea owners</div><div></div><div>Submit proposals</div><div>Present the case</div><div></div><div>Make business decisions in the project</div><div>Own the benefits</div>
+<div class="lh">Project managers and teams</div><div></div><div></div><div>Estimate effort and skills</div><div>Confirm who is free, and when</div><div>Deliver; report honestly</div><div>Hand over; share lessons</div>
+</div>
+</div>
+<figcaption><b>Notice:</b> the board appears at the start and at every decision point, but not in day-to-day delivery. The PMO's row is full: it keeps the process running. Empty cells are as telling as full ones.</figcaption>
+</figure>
+
+<div class="prose"><p>Below, each step follows one idea through the process: the <strong>customer tracking app</strong> at Larkspur Logistics. Numbers are illustrative.</p></div>
+<ol class="steps">
+<li class="step"><div><h3>Set strategy and objectives</h3>
+<p>The leadership team states what the organisation is trying to achieve this year and how much money and people it can spend on change. Everything later is judged against this, so vague objectives poison the whole process.</p>
+<div class="facts"><p><b>Who</b>Executives, with finance and the portfolio manager</p><p><b>In → out</b>Strategy, last year's results → 3 to 5 measurable objectives, a change budget, a capacity figure</p></div>
+<p><b class="red">Pitfall:</b> objectives like “be the best”. You cannot score a project against a slogan.</p>
+<p><b>Larkspur:</b> the board agrees four objectives: cut the cost per delivery, deliver more parcels on time, raise customer satisfaction, stay legal and safe. It also fixes the money and people available: the eight projects followed in this guide compete for one pot of $1.2M and a 12-person shared change team.</p></div></li>
+
+<li class="step"><div><h3>Collect ideas (intake and demand management)</h3>
+<p><strong>Demand management</strong> means catching every request for project work in one place, in one format, before anyone starts. A short intake form asks: what problem, which objective, roughly what cost and effort, who owns it.</p>
+<div class="facts"><p><b>Who</b>Anyone with an idea; the PMO runs the form</p><p><b>In → out</b>Ideas, complaints, regulations → a list of proposals in a common format</p></div>
+<p><b class="red">Pitfall:</b> a 20-page form. People will bypass it and start projects quietly. One or two pages is enough at this stage.</p>
+<p><b>Larkspur:</b> the Sales Director submits a two-page proposal: a large share of customer calls ask “where is my parcel?”; an app showing live delivery status would cut those calls and please customers.</p></div></li>
+
+<li class="step"><div><h3>Evaluate and score</h3>
+<p>Each proposal gets a <strong>business case</strong> (a short argument for why it is worth its cost: benefits, costs, risks, options) and is scored against agreed criteria, such as fit with strategy, financial value, customer impact and ease of delivery.</p>
+<div class="facts"><p><b>Who</b>A small scoring panel, finance, technical experts</p><p><b>In → out</b>Proposals → scored proposals, with estimates and risks</p></div>
+<p><b class="red">Pitfall:</b> letting each sponsor score their own project. Use a panel, and ask for evidence behind each score.</p>
+<p><b>Larkspur:</b> the panel scores the app 4 for strategic fit, 3 for financial value, 5 for customer impact and 2 for ease (new technology for the team): a weighted score of 3.55 out of 5. Section 8 shows the sum.</p></div></li>
+
+<li class="step"><div><h3>Prioritise and select</h3>
+<p>Proposals are ranked, usually by score, and the board decides which to take forward. A <strong>mandatory</strong> project (required by law, safety or contract) skips the ranking and is funded first.</p>
+<div class="facts"><p><b>Who</b>The portfolio board, prepared by the PMO</p><p><b>In → out</b>Scored proposals → a ranked list and a draft selection</p></div>
+<p><b class="red">Pitfall:</b> treating the ranking as the decision. Scores inform; people decide, and write down why when they depart from the ranking.</p>
+<p><b>Larkspur:</b> after the mandatory driver-hours project, the app ranks fourth of eight candidates, behind route optimisation, a returns portal and warehouse scanners.</p></div></li>
+
+<li class="step"><div><h3>Balance the portfolio</h3>
+<p><strong>Balancing</strong> means checking the mix, not just the ranking: across strategic objectives, risk levels, sizes, departments and time horizons (quick wins vs long-term bets). A list of the top ten scores can still be lopsided.</p>
+<div class="facts"><p><b>Who</b>The board, with the portfolio manager</p><p><b>In → out</b>Draft selection → an adjusted, balanced selection</p></div>
+<p><b class="red">Pitfall:</b> a portfolio of only safe, small improvements. It feels efficient but leaves the organisation unprepared for the future.</p>
+<p><b>Larkspur:</b> the top three projects are mostly about cost. The board notes that the app is one of only two strong customer projects, so it keeps it in the plan even though it ranks fourth.</p></div></li>
+
+<li class="step"><div><h3>Plan resources and capacity</h3>
+<p>Before anything starts, check whether the people needed are actually free. This is where most portfolios quietly fail: they are funded in money but not in people.</p>
+<div class="facts"><p><b>Who</b>PMO, resource managers, project managers</p><p><b>In → out</b>Selection, skills needed, staff availability → a timed plan of what starts when</p></div>
+<p><b class="red">Pitfall:</b> counting people as 100% available. Everyone also has routine work, holidays and meetings.</p>
+<p><b>Larkspur:</b> the app needs four people. After the higher-ranked projects, only one is free until the scanner rollout ends in June. The plan: start the app in July.</p></div></li>
+
+<li class="step"><div><h3>Authorise and fund</h3>
+<p>The board formally approves each project, names its sponsor, and releases money, ideally one stage at a time rather than all up front.</p>
+<div class="facts"><p><b>Who</b>The board, finance, the sponsor</p><p><b>In → out</b>Timed plan → approved projects with budgets, sponsors and start dates</p></div>
+<p><b class="red">Pitfall:</b> approving the whole budget on day one, which makes stopping later feel like losing money already promised.</p>
+<p><b>Larkspur:</b> the app is approved to start in July with $120k for its first release (delivery-time text messages and a simple status page). The rest depends on results.</p></div></li>
+
+<li class="step"><div><h3>Monitor and report</h3>
+<p>Every project reports a few numbers in the same format each month, and the PMO rolls them up into one view. A common shorthand is <strong>RAG status</strong>: red (in trouble, needs a decision), amber (at risk), green (on track).</p>
+<div class="facts"><p><b>Who</b>Project managers report; the PMO consolidates</p><p><b>In → out</b>Project status → a portfolio dashboard and a short list of decisions needed</p></div>
+<p><b class="red">Pitfall:</b> reports that describe everything and ask for nothing. Each report should end with “decisions needed”.</p>
+<p><b>Larkspur:</b> each month the app reports one line: amber, spend on plan, testing two weeks late, no decision needed yet.</p></div></li>
+
+<li class="step"><div><h3>Review, rebalance and pass the gates</h3>
+<p>At set points (a <strong>stage gate</strong> is a planned checkpoint between phases of a project) and at each quarterly review, the board decides for each project: <strong>continue, pause or stop</strong>. It also re-checks the whole mix when strategy or circumstances change.</p>
+<div class="facts"><p><b>Who</b>The board, sponsors, the portfolio manager</p><p><b>In → out</b>Dashboard, gate reviews → continue, pause or stop decisions; freed people and money</p></div>
+<p><b class="red">Pitfall:</b> the <strong>sunk cost</strong> trap: continuing a project because of the money already spent, which cannot be recovered either way. Judge only the remaining cost against the remaining benefit.</p>
+<p><b>Larkspur:</b> at its gate, the first release has cut status calls in a pilot region. The board says “continue” and funds release two, and pauses the electric van pilot to free two people.</p></div></li>
+
+<li class="step"><div><h3>Realise the benefits</h3>
+<p><strong>Benefits</strong> are the measurable improvements a project was meant to bring (less cost, more sales, fewer complaints). <strong>Benefits realisation</strong> means checking, after delivery, that they really arrived. A <strong>benefit owner</strong>, usually a manager in the business, is accountable for this.</p>
+<div class="facts"><p><b>Who</b>Benefit owners, finance, the PMO</p><p><b>In → out</b>Delivered projects, baseline numbers → measured benefits and lessons for the next cycle</p></div>
+<p><b class="red">Pitfall:</b> declaring victory at go-live. A delivered app that nobody uses has cost money and delivered nothing.</p>
+<p><b>Larkspur:</b> the Head of Customer Service owns the target: “where is my parcel?” calls down by a third within six months of launch. Progress is reported at every quarterly review.</p></div></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="sec alt" id="tools" aria-labelledby="h-tools">
+<div class="in sec-g">
+<div class="num" aria-hidden="true">8</div>
+<div>
+<h2 id="h-tools">PPM techniques and tools</h2>
+<div class="prose">
+<p>The techniques below are the toolbox for steps 3 to 9. You do not need all of them. Most organisations start with a weighted scoring model, a capacity view and a simple dashboard, and add the rest as they mature. All examples use the eight Larkspur projects that compete for the same pot ($1.2M and a 12-person change team), plus the mandatory driver-hours project. All numbers are illustrative.</p>
+</div>
+
+<h3>Weighted scoring model</h3>
+<div class="prose">
+<p><strong>How it works.</strong> Choose a few <strong>criteria</strong> (the things you care about), give each a <strong>weight</strong> (how much it matters, adding up to 100%), score every project on each criterion from 1 to 5, then multiply each score by its weight and add them up.</p>
+<aside class="call"><span class="cl">Analogy</span><p>Choosing a flat: location matters most to you (40%), then price (30%), size (20%) and light (10%). Rate each flat 1 to 5 on each, weight the ratings, and the best overall flat may not be the cheapest or the biggest.</p></aside>
+<p><strong>Worked example.</strong> Larkspur's criteria and weights: strategic fit 35%, financial value 25%, customer impact 20%, ease of delivery (5 = easy, low risk) 20%. For route optimisation: 5 × 0.35 + 5 × 0.25 + 3 × 0.20 + 3 × 0.20 = 1.75 + 1.25 + 0.60 + 0.60 = <strong>4.20</strong>.</p>
+</div>
+<div class="fig scroll">
+<table class="stack" id="score-tbl">
+<thead><tr><th>Project</th><th class="n">Fit 35%</th><th class="n">Value 25%</th><th class="n">Customer 20%</th><th class="n">Ease 20%</th><th class="n">Score</th><th class="n">Rank</th></tr></thead>
+<tbody>
+<tr><td>Route optimisation</td><td class="n">5</td><td class="n">5</td><td class="n">3</td><td class="n">3</td><td class="n"><b>4.20</b></td><td class="n">1</td></tr>
+<tr><td>Self-service returns portal</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n"><b>4.00</b></td><td class="n">2</td></tr>
+<tr><td>Warehouse scanners</td><td class="n">4</td><td class="n">4</td><td class="n">2</td><td class="n">5</td><td class="n"><b>3.80</b></td><td class="n">3</td></tr>
+<tr><td>Customer tracking app</td><td class="n">4</td><td class="n">3</td><td class="n">5</td><td class="n">2</td><td class="n"><b>3.55</b></td><td class="n">4</td></tr>
+<tr><td>Finance system upgrade</td><td class="n">3</td><td class="n">3</td><td class="n">1</td><td class="n">3</td><td class="n"><b>2.60</b></td><td class="n">5</td></tr>
+<tr><td>Electric van pilot</td><td class="n">3</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n"><b>2.35</b></td><td class="n">6</td></tr>
+<tr><td>New intranet</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td class="n">5</td><td class="n"><b>2.15</b></td><td class="n">7</td></tr>
+<tr><td>Office refurbishment</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">4</td><td class="n"><b>1.60</b></td><td class="n">8</td></tr>
+</tbody>
+</table>
+<p class="hint">Scores 1 (poor) to 5 (excellent). The driver-hours compliance project is mandatory, so it is not scored.</p>
+</div>
+
+<figure class="fig wide" id="calc">
+<h4>Try it: change the weights, watch the ranking move</h4>
+<div class="wts">
+<div><label for="w0"><span>Strategic fit</span><output id="o0">35%</output></label><input type="range" id="w0" min="0" max="10" value="7"></div>
+<div><label for="w1"><span>Financial value</span><output id="o1">25%</output></label><input type="range" id="w1" min="0" max="10" value="5"></div>
+<div><label for="w2"><span>Customer impact</span><output id="o2">20%</output></label><input type="range" id="w2" min="0" max="10" value="4"></div>
+<div><label for="w3"><span>Ease of delivery</span><output id="o3">20%</output></label><input type="range" id="w3" min="0" max="10" value="4"></div>
+</div>
+<div class="ctl"><button type="button" class="btn" id="w-reset">Reset to Larkspur's weights</button><button type="button" class="btn" id="w-cust">Try: customers first</button></div>
+<div class="rows" id="calc-list" aria-live="polite"></div>
+<figcaption><b>Notice:</b> push customer impact up and the tracking app climbs from fourth to joint second, while the scanners drop. The weights <em>are</em> the strategy: agree them before anyone sees the scores, or people will tune the weights to favour their own project.</figcaption>
+</figure>
+<div class="facts"><p><b>Use it when</b>you have more than a handful of proposals and several things you care about.</p><p><b>Pros</b>transparent, easy to explain, forces a conversation about what matters.</p><p><b>Cons</b>false precision; scores can be gamed; too many criteria blur everything. Keep to four to six.</p></div>
+
+<h3>Strategic alignment matrix</h3>
+<div class="prose">
+<p><strong>How it works.</strong> List projects down the side and strategic objectives across the top. Mark how strongly each project supports each objective. Projects with an empty row support nothing the organisation says it wants. Use it early, as a quick filter before detailed scoring.</p>
+</div>
+<div class="fig scroll">
+<table>
+<thead><tr><th>Project</th><th>Lower cost</th><th>On time</th><th>Customers</th><th>Legal, safe</th></tr></thead>
+<tbody>
+<tr><td>Route optimisation</td><td><b>Strong</b></td><td><b>Strong</b></td><td>Some</td><td>–</td></tr>
+<tr><td>Returns portal</td><td>Some</td><td>–</td><td><b>Strong</b></td><td>–</td></tr>
+<tr><td>Warehouse scanners</td><td><b>Strong</b></td><td>Some</td><td>–</td><td>–</td></tr>
+<tr><td>Tracking app</td><td>–</td><td>Some</td><td><b>Strong</b></td><td>–</td></tr>
+<tr><td>Finance upgrade</td><td>Some</td><td>–</td><td>–</td><td>Some</td></tr>
+<tr><td>Electric van pilot</td><td>Some</td><td>–</td><td>–</td><td>Some</td></tr>
+<tr><td>Driver-hours compliance</td><td>–</td><td>–</td><td>–</td><td><b>Strong</b></td></tr>
+<tr class="hi"><td class="red">New intranet</td><td class="red">–</td><td class="red">–</td><td class="red">–</td><td class="red">–</td></tr>
+<tr class="hi"><td class="red">Office refurbishment</td><td class="red">–</td><td class="red">–</td><td class="red">–</td><td class="red">–</td></tr>
+</tbody>
+</table>
+<p class="hint">Notice the last two rows: no link to any objective. They must either be justified differently (for example as routine upkeep) or dropped. The empty “Customers” column for most projects also shows where the portfolio is thin.</p>
+</div>
+<div class="facts"><p><b>Pros</b>fast, visual, great for starting conversations.</p><p><b>Cons</b>no sense of size, cost or risk; “some” is subjective.</p></div>
+
+<h3>Value vs risk bubble chart</h3>
+<div class="prose">
+<p><strong>How it works.</strong> Plot each project as a bubble: value across, risk up, bubble size for cost. Then read the four corners. A classic version, described by Cooper, Edgett and Kleinschmidt, names them: <strong>pearls</strong> (high value, low risk: do them), <strong>oysters</strong> (high value, high risk: worth it, but manage the risk), <strong>bread and butter</strong> (low value, low risk: only if cheap) and <strong>white elephants</strong> (low value, high risk: challenge them hard). Use it at the balancing step.</p>
+</div>
+<figure class="fig wide">
+<h4>Larkspur's candidates: value, risk and cost</h4>
+<svg class="chart" id="bubble" role="img" aria-labelledby="bb-t"><title id="bb-t">Bubble chart of eight projects by value and risk</title></svg>
+<figcaption><b>Notice:</b> returns and scanners are pearls; route optimisation and the tracking app are oysters; the electric van pilot sits among the white elephants, unless the board consciously keeps it as a small bet on the future (it did, in a smaller form: see section 9). Value here is the weighted score without the ease criterion; risk is from the risk review (1 low, 5 high).</figcaption>
+</figure>
+<div class="facts"><p><b>Pros</b>shows balance at a glance; reveals a portfolio that is all safe or all risky.</p><p><b>Cons</b>only shows three dimensions; positions depend on honest risk ratings.</p></div>
+
+<h3>Financial methods in plain language</h3>
+<div class="prose">
+<p>Three numbers answer “is it worth the money?”, each from a different angle.</p>
+<ul>
+<li><strong>ROI</strong> (return on investment): how much you gain compared with what you spent. ROI = (total benefits − cost) ÷ cost.</li>
+<li><strong>Payback period</strong>: how long until the benefits have paid back the cost.</li>
+<li><strong>NPV</strong> (net present value): all future benefits converted into today's money, minus the cost. Money later is worth less than money now (you could have invested it, and prices rise), so each future year is shrunk by a <strong>discount rate</strong>. A positive NPV means the project earns more than that rate.</li>
+</ul>
+<aside class="call"><span class="cl">Analogy</span><p>Would you rather have $100 today or $100 in four years? Today, obviously. The question NPV answers is: how much is that future $100 worth <em>to me now</em>? At 8% a year, about $73.50.</p></aside>
+<p><strong>Worked example</strong> (8% discount rate): route optimisation costs $400k now and saves $180k a year for four years in fuel and overtime. The tracking app costs $300k and brings $100k a year (fewer call-centre hours, kept customers).</p>
+</div>
+<div class="fig scroll">
+<table class="stack">
+<thead><tr><th></th><th class="n">Year 0</th><th class="n">Year 1</th><th class="n">Year 2</th><th class="n">Year 3</th><th class="n">Year 4</th><th class="n">Result</th></tr></thead>
+<tbody>
+<tr><td>Discount factor at 8%</td><td class="n">1.000</td><td class="n">0.926</td><td class="n">0.857</td><td class="n">0.794</td><td class="n">0.735</td><td class="n"></td></tr>
+<tr><td>Route: cash flow</td><td class="n">−400</td><td class="n">180</td><td class="n">180</td><td class="n">180</td><td class="n">180</td><td class="n">ROI 80% · payback 2.2 yrs</td></tr>
+<tr class="hi"><td>Route: today's value</td><td class="n">−400</td><td class="n">167</td><td class="n">154</td><td class="n">143</td><td class="n">132</td><td class="n">NPV +196</td></tr>
+<tr><td>Tracking app: cash flow</td><td class="n">−300</td><td class="n">100</td><td class="n">100</td><td class="n">100</td><td class="n">100</td><td class="n">ROI 33% · payback 3 yrs</td></tr>
+<tr class="hi"><td>Tracking app: today's value</td><td class="n">−300</td><td class="n">93</td><td class="n">86</td><td class="n">79</td><td class="n">74</td><td class="n">NPV +31</td></tr>
+</tbody>
+</table>
+<p class="hint">Thousands of dollars, rounded. Route ROI = (720 − 400) ÷ 400 = 80%. Payback = 400 ÷ 180 ≈ 2.2 years.</p>
+</div>
+<div class="prose">
+<p>Route optimisation wins easily on money. Yet the board still funded the tracking app, because customer satisfaction is a strategic objective that money alone does not capture. That is why financial measures are usually <em>one</em> criterion in a scoring model rather than the whole decision.</p>
+</div>
+<div class="facts"><p><b>Pros</b>speaks the language of finance; NPV accounts for timing.</p><p><b>Cons</b>only as good as the benefit estimates, which are often optimistic; ignores non-financial value.</p></div>
+
+<h3>Pairwise comparison and MoSCoW</h3>
+<div class="prose">
+<p><strong>Pairwise comparison</strong>: when scoring feels too abstract, compare projects two at a time (“if we could only do one of these two, which?”) and count the wins. People find a choice between two far easier than a score from 1 to 5. It works for up to about ten items; beyond that the number of pairs explodes (ten items make 45 pairs).</p>
+</div>
+<figure class="fig wide">
+<h4>Four projects, six head-to-head choices</h4>
+<div class="g2">
+<ul class="small">
+<li>Route vs Returns → <b>Route</b></li><li>Route vs Tracking → <b>Route</b></li><li>Route vs Finance → <b>Route</b></li>
+<li>Returns vs Tracking → <b>Returns</b></li><li>Returns vs Finance → <b>Returns</b></li><li>Tracking vs Finance → <b>Tracking</b></li>
+</ul>
+<div class="rows" role="img" aria-label="Wins: Route 3, Returns 2, Tracking 1, Finance 0">
+<div class="row"><span>Route</span><div class="track"><div class="fill w100">3 wins</div></div></div>
+<div class="row"><span>Returns</span><div class="track"><div class="fill w67">2 wins</div></div></div>
+<div class="row"><span>Tracking</span><div class="track"><div class="fill w33">1 win</div></div></div>
+<div class="row"><span>Finance</span><div class="track"><div class="fill g w0"></div></div></div>
+</div>
+</div>
+<figcaption><b>Notice:</b> the head-to-head order matches the weighted scores. When the two methods disagree, that disagreement is worth a conversation: it often reveals a criterion nobody wrote down.</figcaption>
+</figure>
+<div class="prose">
+<p><strong>MoSCoW</strong> sorts items into four buckets: <strong>M</strong>ust have, <strong>S</strong>hould have, <strong>C</strong>ould have, <strong>W</strong>on't have this time. It was popularised by the DSDM agile method in the 1990s. It is quick and works well for scope inside a project, or as a first rough cut of a portfolio. Its weakness: everyone argues their item is a “must”. Reserve “must” for things that are truly not optional, such as legal duties.</p>
+</div>
+<div class="fig msc">
+<div><b>Must</b>Not optional<ul><li>Driver-hours compliance</li></ul></div>
+<div><b>Should</b>High value<ul><li>Route optimisation</li><li>Returns portal</li><li>Warehouse scanners</li></ul></div>
+<div><b>Could</b>If capacity allows<ul><li>Tracking app</li><li>Finance upgrade</li></ul></div>
+<div><b>Won't</b>Not this year<ul><li>Electric van pilot</li><li>New intranet</li><li>Office refurbishment</li></ul></div>
+</div>
+
+<h3>Capacity planning and resource heatmaps</h3>
+<div class="prose">
+<p><strong>How it works.</strong> Add up the people each project needs, month by month and by skill, and compare it with the people you actually have. Show it as a <strong>heatmap</strong>: a grid of teams against months, coloured by how loaded they are. Anything above 100% is <strong>over-allocation</strong>: more work booked than people available. Something will slip; the only question is what.</p>
+<aside class="call"><span class="cl">Analogy</span><p>A lift that holds eight people. You can sell twelve tickets, but only eight people go up. Over-allocation is selling the extra tickets and pretending they will fit.</p></aside>
+</div>
+<figure class="fig wide">
+<h4>Larkspur's change teams, booked load by month</h4>
+<div class="seg" role="group" aria-label="Show the heatmap">
+<button type="button" id="hm-before" aria-pressed="true">Before rebalancing</button>
+<button type="button" id="hm-after" aria-pressed="false">After rebalancing</button>
+</div>
+<div class="hm" id="heat" role="group" aria-label="Load in percent of capacity, teams by month"></div>
+<p class="small mute">Percent of available capacity. Light: up to 85%. Grey: 86 to 100%. Red with “!”: over 100%.</p>
+<figcaption><b>Notice:</b> before, developers were over-booked every month, and data, warehouse leads and trainers all peaked in the spring, when three projects needed them at once. After pausing and resequencing projects, no team exceeds 100%, and most sit below it, leaving room for the unexpected. Illustrative.</figcaption>
+</figure>
+
+<figure class="fig wide" id="capfig">
+<h4>Try it: how many projects fit in your team?</h4>
+<div class="ctl"><label for="cap">Change team size</label><input type="range" id="cap" min="4" max="24" value="12"><output id="cap-o">12 people</output></div>
+<div class="rows" id="cap-list" aria-live="polite"></div>
+<p class="res" id="cap-res"></p>
+<figcaption><b>Notice:</b> projects are taken in rank order. A higher-ranked project that does not fit leaves a gap a smaller, lower-ranked one can slip into. Whether you should fill that gap, or keep it as slack for surprises, is a real decision. Bars show the people each project needs, in full-time equivalents (FTE: one FTE is one person's full working time).</figcaption>
+</figure>
+<div class="facts"><p><b>Pros</b>the single most effective check against overload; makes “not now” easy to explain.</p><p><b>Cons</b>needs reasonably honest effort estimates and a list of who has which skills.</p></div>
+
+<h3>Stage-gate reviews</h3>
+<div class="prose">
+<p><strong>How it works.</strong> Split each project into stages and put a decision gate between them. At each gate, the project shows evidence and the board chooses: <strong>go</strong> (fund the next stage), <strong>hold</strong> (pause, keep the work), <strong>recycle</strong> (go back and rework) or <strong>kill</strong> (stop). The approach was popularised by Robert G. Cooper for new products.</p>
+<aside class="call"><span class="cl">Analogy</span><p>A driving test has stages: theory, then practical. You do not pay for the practical lessons until you pass the theory.</p></aside>
+</div>
+<figure class="fig wide">
+<h4>Stages, gates and the questions asked at each gate</h4>
+<ol class="gates">
+<li><b>Idea</b>One-page proposal</li><li class="gt">Gate 1</li>
+<li><b>Business case</b>Costs, benefits, options</li><li class="gt">Gate 2</li>
+<li><b>Build</b>Design and delivery</li><li class="gt">Gate 3</li>
+<li><b>Launch</b>Go live, hand over</li><li class="gt">Gate 4</li>
+<li><b>Benefits review</b>Did it work?</li>
+</ol>
+<div class="g3 small mt">
+<p><b>Gate 1:</b> does the idea fit our strategy enough to spend a little on a business case?</p>
+<p><b>Gate 2:</b> is the case solid, and do we have the people? Release build funding.</p>
+<p><b>Gate 3:</b> is it ready, and are users ready for it? Approve launch.</p>
+</div>
+<figcaption><b>Notice:</b> money is released stage by stage. Stopping at gate 2 costs a business case, not a half-built system. Gate 4 checks benefits, which is where many organisations stop looking.</figcaption>
+</figure>
+<div class="facts"><p><b>Pros</b>limits money at risk; creates natural moments to stop.</p><p><b>Cons</b>can turn into bureaucracy if gates need huge documents; slow for fast-moving work.</p></div>
+
+<h3>The efficient frontier: the most value for each budget</h3>
+<div class="prose">
+<p><strong>How it works.</strong> This is Markowitz's idea applied to projects. Take every possible combination of candidate projects, add up the cost and the value of each combination, and plot them. For any budget, one combination gives the most value: the line joining these best combinations is the <strong>efficient frontier</strong>. Any portfolio below the line is wasting money: another mix gives more for the same budget. Here value is NPV; you can use total score in the same way.</p>
+</div>
+<figure class="fig wide" id="frontfig">
+<h4>Try it: move the budget, see the best mix</h4>
+<div class="ctl"><label for="bud">Budget</label><input type="range" id="bud" min="0" max="1900" step="50" value="1050"><output id="bud-o">$1,050k</output></div>
+<svg class="chart" id="front" role="img" aria-labelledby="fr-t"><title id="fr-t">Every combination of eight projects by cost and NPV, with the efficient frontier</title></svg>
+<p class="res" id="bud-res" aria-live="polite"></p>
+<figcaption><b>Notice:</b> each grey dot is one of the 256 possible combinations of the eight projects. At $1,050k (Larkspur's $1.2M minus the $150k mandatory project) the best mix for money includes the finance upgrade, not the tracking app, even though the app scored higher. The frontier is advice, not a verdict: the board weighed it against the customer objective. Also notice how the line flattens: the last few hundred thousand buy very little extra value.</figcaption>
+</figure>
+<div class="facts"><p><b>Pros</b>shows the price of each choice; stops “one more project” thinking.</p><p><b>Cons</b>needs a single value measure; ignores people capacity unless you add it; real tools need software for many projects.</p></div>
+
+<h3>Portfolio dashboards and KPIs</h3>
+<div class="prose">
+<p>A <strong>KPI</strong> (key performance indicator) is a number you track because it tells you whether you are reaching a goal. A <strong>dashboard</strong> puts a handful of them on one screen. A good portfolio dashboard answers four questions: Are we doing the right things? Are they going well? Do we have the capacity? Are the benefits arriving? And it ends with the decisions needed.</p>
+</div>
+<figure class="fig wide">
+<h4>Larkspur portfolio, end of quarter 2 <span class="ill">Illustrative</span></h4>
+<div class="kpis">
+<div class="kpi"><span class="v">12 of 16</span><span class="l">projects on track (green)</span></div>
+<div class="kpi"><span class="v">$2.9M</span><span class="l">spent, against $3.1M planned</span></div>
+<div class="kpi"><span class="v">94%</span><span class="l">of change-team capacity booked</span></div>
+<div class="kpi w"><span class="v">$0.6M</span><span class="l">benefits confirmed, of $1.4M expected so far</span></div>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Decision needed</th><th>Status</th><th>Options</th></tr></thead>
+<tbody>
+<tr><td>Scanners, third depot: supplier delay of 8 weeks</td><td><span class="tag stop">Red</span></td><td>Accept the delay, or move 2 people to the returns portal meanwhile</td></tr>
+<tr><td>Tracking app: gate 3 next month</td><td><span class="tag hold">Amber</span></td><td>Approve launch if testing completes</td></tr>
+<tr><td>New proposal: depot solar panels</td><td><span class="tag">New</span></td><td>Score at the next intake round</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption><b>Notice:</b> four numbers, then decisions. Statuses carry words as well as colours. Benefits get a red border because they are behind expectations, the earliest warning that a project “finished” but did not work.</figcaption>
+</figure>
+<div class="facts"><p><b>Useful KPIs</b>share of spend linked to objectives; projects finished per quarter; capacity booked; benefits realised vs planned; time from idea to decision.</p><p><b>Avoid</b>dozens of indicators; “number of projects active” as a success measure.</p></div>
+
+<h3>Agile and lean variants</h3>
+<div class="prose">
+<p><strong>Agile</strong> teams deliver work in small increments every few weeks and adjust as they learn. <strong>Lean</strong> thinking focuses on flow and on removing waste. When most work is done this way, classic yearly project selection fits badly, so two ideas take its place.</p>
+<p><strong>Lean portfolio budgets.</strong> Instead of funding projects, the organisation funds long-lived teams grouped around value streams, for a period such as a quarter or a year. Spending within that budget follows agreed <strong>guardrails</strong> (rules such as “any initiative above a set size needs portfolio approval” or “keep a share of capacity for maintenance”). Big initiatives still get a lightweight business case and are reviewed regularly. This is the model described as lean portfolio management in SAFe.</p>
+<p><strong>WSJF</strong> (weighted shortest job first) ranks work by its <strong>cost of delay</strong> (how much value you lose for every week it is not done) divided by its size. Jobs that are both valuable and small go first. In SAFe's version, cost of delay is the sum of three relative scores: business value, time criticality, and risk reduction or opportunity enablement.</p>
+</div>
+<div class="fig scroll">
+<table class="stack">
+<thead><tr><th>Feature of the tracking app</th><th class="n">Business value</th><th class="n">Time critical</th><th class="n">Risk / opportunity</th><th class="n">Cost of delay</th><th class="n">Size</th><th class="n">WSJF</th></tr></thead>
+<tbody>
+<tr class="hi"><td>Delivery-window text message</td><td class="n">5</td><td class="n">8</td><td class="n">2</td><td class="n">15</td><td class="n">3</td><td class="n">5.0</td></tr>
+<tr><td>Driver photo on arrival</td><td class="n">3</td><td class="n">1</td><td class="n">1</td><td class="n">5</td><td class="n">2</td><td class="n">2.5</td></tr>
+<tr><td>Live delivery map</td><td class="n">8</td><td class="n">5</td><td class="n">3</td><td class="n">16</td><td class="n">8</td><td class="n">2.0</td></tr>
+</tbody>
+</table>
+<p class="hint">Relative scores; higher WSJF goes first. The live map has the highest value but is big, so the small, urgent text message goes first.</p>
+</div>
+<div class="facts"><p><b>Pros</b>fits continuous delivery; quick; rewards splitting big work into small pieces.</p><p><b>Cons</b>relative scores drift between teams; needs a mature agile organisation; still needs strategy and capacity limits above it.</p></div>
+
+<h3>A note on PPM software</h3>
+<div class="prose"><p>Software supports PPM; it does not create it. Start with whatever your organisation already uses, and buy a tool only once the process works on paper and the spreadsheet has become the bottleneck.</p></div>
+<div class="fig scroll">
+<table class="stack">
+<thead><tr><th>Category</th><th>Good for</th><th>Watch out for</th></tr></thead>
+<tbody>
+<tr><td>Spreadsheets and shared documents</td><td>Starting out; up to a few dozen projects</td><td>Version chaos; no history of decisions</td></tr>
+<tr><td>Work-management tools with portfolio views</td><td>Teams already tracking tasks in one tool</td><td>Shows activity well, value and capacity less well</td></tr>
+<tr><td>Dedicated PPM or strategic portfolio platforms</td><td>Large portfolios, scoring, capacity, financials in one place</td><td>Cost, set-up effort, buying before the process exists</td></tr>
+<tr><td>Agile planning tools with portfolio layers</td><td>Organisations working in agile teams at scale</td><td>Fits project-style work less well</td></tr>
+<tr><td>Business-intelligence dashboards</td><td>Combining data from several systems into one view</td><td>Reporting only; decisions still happen elsewhere</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="case" aria-labelledby="h-case">
+<div class="in sec-g">
+<div class="num" aria-hidden="true">9</div>
+<div>
+<h2 id="h-case">Case study: Larkspur Logistics, from 34 projects to a working portfolio</h2>
+<aside class="call"><span class="cl">Illustrative case</span><p>Larkspur Logistics is fictional, and so are its people and numbers. The story is built from patterns common in organisations that introduce PPM, to show how the process and techniques from sections 7 and 8 fit together.</p></aside>
+
+<figure class="fig wide">
+<h4>The rollout, month by month</h4>
+<ol class="tl">
+<li class="k"><span class="when">Month 0 · Trigger</span><span class="what">A key client complains, an analyst resigns, three reporting tools are found. The Chief Executive asks the Chief Operating Officer to fix how projects are chosen.</span></li>
+<li><span class="when">Month 1 · Governance</span><span class="what">Portfolio board formed; a two-person PMO set up; decision rules agreed on one page.</span></li>
+<li><span class="when">Months 1–2 · Inventory</span><span class="what">Every project found and described on one page: 34 in total.</span></li>
+<li><span class="when">Month 2 · Criteria</span><span class="what">Four objectives turned into four weighted scoring criteria, agreed before any scoring.</span></li>
+<li class="k"><span class="when">Month 3 · Decisions</span><span class="what">Scoring workshop and board meeting: 16 continue, 8 pause, 10 stop.</span></li>
+<li><span class="when">Months 3–4 · Capacity</span><span class="what">People moved from stopped projects; rollouts resequenced; nobody on more than two projects.</span></li>
+<li class="k"><span class="when">Month 6 · First quarterly review</span><span class="what">12 of 16 on track; 2 projects finished; one paused project restarted; one new idea stopped at gate 2.</span></li>
+<li><span class="when">Month 9 · Second review</span><span class="what">Benefits tracking begins for finished projects; the electric van pilot is paused to staff the tracking app's second release.</span></li>
+<li class="k"><span class="when">Month 12 · Results</span><span class="what">11 projects finished in the year, against 3 the year before.</span></li>
+</ol>
+<figcaption><b>Notice:</b> the first real decisions came in month 3, not month 12. A working first version in one quarter beats a perfect design in a year.</figcaption>
+</figure>
+
+<h3>The situation before</h3>
+<div class="prose">
+<p>Larkspur had grown quickly. Every director had a few projects, and each had started for a good reason. Nobody had a full list. Managers estimated “12 to 20 projects”. The IT team of six developers, two data analysts, two trainers and four project managers shared all of them. Status meetings ran long; deadlines slipped by months; the same few experts were on everything; and two of the projects quietly did the same job.</p>
+</div>
+
+<h3>The trigger</h3>
+<div class="prose">
+<p>In a single month, three things happened. The biggest client warned that it would not renew its contract without live delivery updates, which had been “three months away” for a year. A senior data analyst resigned, citing workload. And the Finance Director found that three separate projects had each bought a different reporting tool. The Chief Executive asked the Chief Operating Officer (COO) to sponsor a fix, with one instruction: “I want to know what we are doing, and I want us to finish things.”</p>
+</div>
+
+<h3>Governance and a small PMO</h3>
+<div class="prose">
+<p>The COO set up a <strong>portfolio board</strong>: the Chief Executive (chair), the COO, and the directors of Finance, Sales, Operations and HR. It meets monthly for 90 minutes and quarterly for half a day. An experienced project manager became <strong>portfolio manager</strong>, with one analyst: that two-person team was the whole PMO. The board agreed its rules on one page: the board decides; the PMO prepares; mandatory projects are funded first; every project has a sponsor and a benefit owner; nobody starts a project without board approval.</p>
+</div>
+
+<h3>Building the inventory</h3>
+<div class="prose">
+<p>The PMO asked every manager for a one-page description of each piece of work that was not routine operations: owner, goal, objective served, money spent so far, money and people still needed, status. Six weeks later the list held <strong>34 projects</strong>. Seven had no clear owner. Two pairs overlapped. The remaining cost of all 34 was about $9.5M, against a yearly change budget of $6.2M, and together they needed roughly 160% of the change team's capacity.</p>
+</div>
+
+<h3>Defining the scoring criteria</h3>
+<div class="prose">
+<p>The board turned its four objectives into four criteria and fixed the weights <em>before</em> seeing any project scores: strategic fit 35%, financial value 25%, customer impact 20%, ease of delivery 20%. Projects required by law or safety were marked mandatory and not scored. Each criterion got a short description of what 1, 3 and 5 mean, so scorers would read the scale the same way.</p>
+</div>
+
+<h3>Scoring and ranking</h3>
+<div class="prose"><p>A one-day workshop scored all 34 projects. Each sponsor presented; a panel of three (not including the sponsor) scored; finance checked the numbers. Here are 12 of the 34, including the eight from section 8.</p></div>
+<div class="fig scroll">
+<table class="stack">
+<thead><tr><th>Project</th><th class="n">Fit</th><th class="n">Value</th><th class="n">Cust.</th><th class="n">Ease</th><th class="n">Score</th><th>Decision</th></tr></thead>
+<tbody>
+<tr><td>Driver-hours compliance</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">Mandatory</td><td><span class="tag go">Continue</span></td></tr>
+<tr><td>Depot fire-safety upgrade</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">Mandatory</td><td><span class="tag go">Continue</span></td></tr>
+<tr><td>Route optimisation</td><td class="n">5</td><td class="n">5</td><td class="n">3</td><td class="n">3</td><td class="n"><b>4.20</b></td><td><span class="tag go">Continue</span></td></tr>
+<tr><td>Self-service returns portal</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n"><b>4.00</b></td><td><span class="tag go">Continue</span></td></tr>
+<tr><td>Warehouse scanners</td><td class="n">4</td><td class="n">4</td><td class="n">2</td><td class="n">5</td><td class="n"><b>3.80</b></td><td><span class="tag go">Continue</span></td></tr>
+<tr><td>Customer tracking app</td><td class="n">4</td><td class="n">3</td><td class="n">5</td><td class="n">2</td><td class="n"><b>3.55</b></td><td><span class="tag go">Continue</span> from July</td></tr>
+<tr><td>Customer portal (Sales)</td><td class="n">3</td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n"><b>3.20</b></td><td><span class="tag stop">Stop</span> merged into the app</td></tr>
+<tr><td>Finance system upgrade</td><td class="n">3</td><td class="n">3</td><td class="n">1</td><td class="n">3</td><td class="n"><b>2.60</b></td><td><span class="tag hold">Pause</span> restart month 6</td></tr>
+<tr><td>Electric van pilot</td><td class="n">3</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n"><b>2.35</b></td><td><span class="tag go">Continue</span> smaller, as a future bet</td></tr>
+<tr><td>New intranet</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td class="n">5</td><td class="n"><b>2.15</b></td><td><span class="tag stop">Stop</span></td></tr>
+<tr><td>Legacy report rewrite</td><td class="n">2</td><td class="n">2</td><td class="n">1</td><td class="n">3</td><td class="n"><b>2.00</b></td><td><span class="tag stop">Stop</span></td></tr>
+<tr><td>Office refurbishment</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">4</td><td class="n"><b>1.60</b></td><td><span class="tag stop">Stop</span></td></tr>
+</tbody>
+</table>
+</div>
+<figure class="fig wide">
+<h4>All 34 decisions</h4>
+<div class="seg-bar" role="img" aria-label="16 continue, 8 pause, 10 stop"><span class="sb-a w47">16 continue</span><span class="sb-x w24">8 pause</span><span class="sb-b w29">10 stop</span></div>
+<figcaption><b>Notice:</b> the board stopped or paused more than half of what was running. Two decisions departed from the ranking, and both were written down with a reason: the tracking app was kept (the customer objective and the client at risk), and the electric van pilot was kept small as a deliberate bet on the future.</figcaption>
+</figure>
+
+<h3>The tough decisions</h3>
+<div class="prose">
+<p>Stopping projects was the hardest part. The intranet's sponsor pointed out that $180k had already been spent. The portfolio manager's answer was the sunk-cost rule: that money is gone whatever we decide; the only question is whether the <em>remaining</em> cost buys enough value. It did not. Two other sponsors argued for their projects and were heard; one won a pause instead of a stop. The Sales and Operations directors agreed to merge the customer portal into the tracking app, with Sales as the app's sponsor.</p>
+<p>Every decision was sent to all staff in a short note: what stops, what pauses, why, and where the people go next. Nobody was blamed for a stopped project. Stopping was presented as the portfolio working, not as failure.</p>
+</div>
+
+<h3>Capacity rebalancing</h3>
+<div class="prose">
+<p>The freed people were moved to the top-ranked projects: two developers from the intranet to route optimisation, an analyst from the report rewrite to the scanners. The three scanner rollouts were staggered so the two trainers were not needed in three depots at once. A new rule capped everyone at two projects. The heatmap in section 8 shows the result: no team above 100%.</p>
+</div>
+
+<h3>The first quarterly review</h3>
+<div class="prose">
+<p>At month 6, the board reviewed the dashboard: 12 of 16 projects green, 4 amber or red, two finished (the driver-hours project and the returns portal). It restarted the paused finance upgrade as the scanner team freed up. It looked at nine new ideas from the intake form, queued three and turned down the rest with reasons. One new idea, a customer service chatbot, reached gate 2 and was stopped there when its business case could not show a benefit: a cheap “no” that would once have been an expensive half-built project.</p>
+</div>
+
+<h3>Results after 12 months</h3>
+<figure class="fig wide">
+<h4>Before vs after <span class="ill">Illustrative</span></h4>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Measure</th><th class="n">Before</th><th class="n">After 12 months</th></tr></thead>
+<tbody>
+<tr><td>Projects running at once</td><td class="n">34</td><td class="n"><b>16</b></td></tr>
+<tr><td>Projects finished in the year</td><td class="n">3</td><td class="n"><b>11</b></td></tr>
+<tr><td>Team-months booked above 100%</td><td class="n">45%</td><td class="n"><b>10%</b></td></tr>
+<tr><td>Budget on projects linked to an objective</td><td class="n">58%</td><td class="n"><b>95%</b></td></tr>
+<tr><td>Projects with a named benefit owner</td><td class="n">4</td><td class="n"><b>all</b></td></tr>
+<tr><td>Time for a new idea to get an answer</td><td class="n">often never</td><td class="n"><b>within a quarter</b></td></tr>
+<tr><td>Portfolio report</td><td class="n">40-page deck, no decisions</td><td class="n"><b>1 page, decisions logged</b></td></tr>
+</tbody>
+</table>
+</div>
+<figcaption><b>Notice:</b> the company did not hire anyone. It finished almost four times as many projects with the same people, by running fewer at once.</figcaption>
+</figure>
+
+<h3>Lessons learned</h3>
+<ul class="prose">
+<li><strong>The inventory was the turning point.</strong> Seeing all 34 projects on one page convinced the board faster than any argument.</li>
+<li><strong>Agreeing the weights first prevented most arguments.</strong> Disputes were about evidence for a score, not about whose project mattered.</li>
+<li><strong>Capacity, not money, was the real limit.</strong> Most projects were funded; few were staffed.</li>
+<li><strong>Stopping needs a ritual.</strong> A clear note, no blame, and a new home for the people made the next stop easier.</li>
+<li><strong>Depart from the scores openly.</strong> Two overrides, written down with reasons, kept trust in the process.</li>
+<li><strong>Start light.</strong> A spreadsheet and a monthly meeting did the job for the first year; a tool was considered only after that.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="sec alt" id="mistakes" aria-labelledby="h-mistakes">
+<div class="in sec-g">
+<div class="num" aria-hidden="true">10</div>
+<div>
+<h2 id="h-mistakes">Common mistakes and how to avoid them</h2>
+<div class="prose"><p>Most PPM failures are not technical. They are about people, habits and courage. Here are ten that come up again and again, each with the fix in the grey box.</p>
+<aside class="call"><span class="cl">Analogy</span><p>Buying a gym membership does not make you fit. Going three times a week does. PPM is the same: the habit matters more than the equipment.</p></aside></div>
+<div class="mk">
+<article><h3>Treating PPM as a software purchase</h3><p><b>Looks like:</b> a new tool, the same old decisions.</p><p><b>Why:</b> buying something feels like progress; changing how leaders decide feels hard.</p><p><b>Example:</b> a firm spends a year configuring a portfolio platform; the board still approves projects by email.</p><p class="fix"><b>Fix:</b> run the process in a spreadsheet for two or three cycles first. Buy a tool to support a working habit.</p></article>
+<article><h3>Too many or vague criteria</h3><p><b>Looks like:</b> 15 criteria, all scored 3 or 4.</p><p><b>Why:</b> everyone wants their concern represented.</p><p><b>Example:</b> with 15 criteria each weighted about 7%, every project scores between 3.1 and 3.6, and the ranking means nothing.</p><p class="fix"><b>Fix:</b> four to six criteria, each with a description of what 1, 3 and 5 mean.</p></article>
+<article><h3>No executive sponsorship</h3><p><b>Looks like:</b> the PMO ranks projects; directors ignore the ranking.</p><p><b>Why:</b> leaders see PPM as an admin task, not their job.</p><p><b>Example:</b> a director restarts a stopped project with their own budget a week after the board meeting.</p><p class="fix"><b>Fix:</b> a senior sponsor, a board that makes the decisions itself, and a rule that no project starts without board approval.</p></article>
+<article><h3>Never killing projects</h3><p><b>Looks like:</b> the list only ever grows.</p><p><b>Why:</b> sunk cost, fear of blame, the awkwardness of telling a colleague no.</p><p><b>Example:</b> a zombie project in its fourth year still holds two experts “until it is finished”.</p><p class="fix"><b>Fix:</b> stage gates with real stop options, a no-blame stop note, and judging only remaining cost against remaining value.</p></article>
+<article><h3>Ignoring resource capacity</h3><p><b>Looks like:</b> the money adds up, the people do not.</p><p><b>Why:</b> budgets are tracked; people's time usually is not.</p><p><b>Example:</b> eight projects approved, all needing the same two data analysts in the same quarter.</p><p class="fix"><b>Fix:</b> a capacity check (even a rough heatmap) before every approval.</p></article>
+<article><h3>Reporting without decisions</h3><p><b>Looks like:</b> long status meetings, nothing changes.</p><p><b>Why:</b> reporting feels safe; deciding feels risky.</p><p><b>Example:</b> a 40-page monthly deck shows the same red project for six months.</p><p class="fix"><b>Fix:</b> every report ends with “decisions needed”, and every meeting with a decision log.</p></article>
+<article><h3>Overly heavy bureaucracy</h3><p><b>Looks like:</b> 20-page forms, six approval steps.</p><p><b>Why:</b> each past mistake adds another check.</p><p><b>Example:</b> teams rename projects “business as usual” to avoid the process.</p><p class="fix"><b>Fix:</b> match the effort to the size: a one-page form for small work, a full case only for big bets.</p></article>
+<article><h3>Not measuring benefits after delivery</h3><p><b>Looks like:</b> success is declared at go-live.</p><p><b>Why:</b> the project team has moved on; nobody owns the result.</p><p><b>Example:</b> a self-service portal is launched; calls to the help desk do not fall, and nobody notices for a year.</p><p class="fix"><b>Fix:</b> a named benefit owner, a baseline measured before the project, and benefits on the quarterly agenda.</p></article>
+<article><h3>Letting politics override the scores</h3><p><b>Looks like:</b> the ranking is quietly rearranged after the meeting.</p><p><b>Why:</b> power and relationships do not disappear because a spreadsheet exists.</p><p><b>Example:</b> a low-scoring project of a senior director jumps to the top without explanation; trust in the process collapses.</p><p class="fix"><b>Fix:</b> overrides are allowed but must be made openly by the board and written down with a reason.</p></article>
+<article><h3>Rolling out PPM all at once</h3><p><b>Looks like:</b> a year of design before the first decision.</p><p><b>Why:</b> wanting to get it perfect; consultants' frameworks with dozens of processes.</p><p><b>Example:</b> a 14-step method is designed for months; by launch, the sponsor has left.</p><p class="fix"><b>Fix:</b> inventory, criteria and one decision round in the first 90 days; improve each quarter.</p></article>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="start" aria-labelledby="h-start">
+<div class="in sec-g">
+<div class="num" aria-hidden="true">11</div>
+<div>
+<h2 id="h-start">Getting started: a 30-60-90-day plan</h2>
+<div class="prose">
+<p>You do not need permission to start everything, but you do need a senior sponsor for the decisions. This plan assumes you have one, or that finding one is your first job. Tick items as you go; the ticks are not saved.</p>
+<aside class="call"><span class="cl">Analogy</span><p>Clearing a cluttered garage: first take everything out and look at it (discover), then decide what stays, what goes and what waits (decide), then build shelves so the clutter does not come back (embed).</p></aside>
+</div>
+<figure class="fig wide" id="plan">
+<div class="plan">
+<div><h3>Days 1–30</h3><p class="small mute">Discover</p><ul>
+<li><label><input type="checkbox">Find a senior sponsor and agree who sits on the portfolio board</label></li>
+<li><label><input type="checkbox">List every project on one page each: owner, goal, cost so far and to go, people, status</label></li>
+<li><label><input type="checkbox">Write down 3 to 5 measurable strategic objectives with the board</label></li>
+<li><label><input type="checkbox">Make a rough count of available people by skill</label></li>
+<li><label><input type="checkbox">Agree 4 to 6 scoring criteria and their weights, before scoring</label></li>
+</ul></div>
+<div><h3>Days 31–60</h3><p class="small mute">Decide</p><ul>
+<li><label><input type="checkbox">Score every project in a workshop, with a panel rather than the sponsors</label></li>
+<li><label><input type="checkbox">Rank, then check balance and capacity</label></li>
+<li><label><input type="checkbox">Hold the board meeting: continue, pause or stop for each project</label></li>
+<li><label><input type="checkbox">Tell everyone what changed and why; move freed people</label></li>
+<li><label><input type="checkbox">Launch a one-page intake form for new ideas</label></li>
+</ul></div>
+<div><h3>Days 61–90</h3><p class="small mute">Embed</p><ul>
+<li><label><input type="checkbox">Publish a one-page monthly dashboard ending in “decisions needed”</label></li>
+<li><label><input type="checkbox">Name a benefit owner and a baseline for the top projects</label></li>
+<li><label><input type="checkbox">Add simple stage gates to new projects</label></li>
+<li><label><input type="checkbox">Hold the first quarterly review</label></li>
+<li><label><input type="checkbox">Ask the board and project managers what to simplify; then decide whether you need a tool</label></li>
+</ul></div>
+</div>
+<p class="prog-l" id="plan-n" aria-live="polite">0 of 15 done</p>
+<figcaption><b>Notice:</b> real decisions happen by day 60. If your plan has no stopped or paused project by then, the process has not started yet; it is only collecting data.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="sec alt" id="takeaways" aria-labelledby="h-take">
+<div class="in sec-g">
+<div class="num" aria-hidden="true">12</div>
+<div>
+<h2 id="h-take">Key takeaways and glossary</h2>
+<figure class="fig wide">
+<h4>PPM on one page</h4>
+<div class="fun">
+<div>Every request and running project, in one list</div>
+<div>Linked to a strategic objective, or challenged</div>
+<div>Scored, ranked and balanced</div>
+<div>Funded and staffed: only what fits (16 at a time at Larkspur)</div>
+<div>Finished, with benefits measured (11 in year one)</div>
+</div>
+<figcaption><b>Notice:</b> the funnel narrows on purpose. Each step removes work, and the narrowing is what lets the last step happen. Larkspur numbers are illustrative.</figcaption>
+</figure>
+<ol class="take">
+<li><span><strong>PPM is choosing.</strong> It decides which projects to do, delay or stop so that limited money and people go to what matters most.</span></li>
+<li><span><strong>Project management does projects right; portfolio management does the right projects.</strong> You need both.</span></li>
+<li><span><strong>The idea comes from investing.</strong> Markowitz (1952) showed that a set of bets should be judged together; McFarlan (1981) and Cooper and colleagues brought that to IT and new products.</span></li>
+<li><span><strong>Fewer projects at once means more finished.</strong> Multitasking across projects delays everything.</span></li>
+<li><span><strong>Capacity is usually the real limit,</strong> more often than money. Check people before you approve.</span></li>
+<li><span><strong>Agree criteria and weights before scoring,</strong> keep them few, and let scores inform rather than replace decisions.</span></li>
+<li><span><strong>Stopping projects is a success of the process,</strong> not a failure. Ignore sunk costs.</span></li>
+<li><span><strong>Benefits are the point.</strong> Name a benefit owner and measure after delivery.</span></li>
+<li><span><strong>It is not for everyone.</strong> Small, single-project or fast-pivoting teams do better with a backlog, Kanban or OKRs; agile organisations adapt it as lean portfolio management.</span></li>
+<li><span><strong>Start light and decide early.</strong> An inventory, a few criteria and one round of decisions within 90 days.</span></li>
+</ol>
+
+<h3>Glossary</h3>
+<dl class="gl-l">
+<div><dt>Agile</dt><dd>working in small increments every few weeks, adjusting as you learn.</dd></div>
+<div><dt>Backlog</dt><dd>a single ranked list of requested work; the top item is done next.</dd></div>
+<div><dt>Balancing</dt><dd>checking the mix of the portfolio across objectives, risk, size and time horizon, not just the ranking.</dd></div>
+<div><dt>Benefit</dt><dd>a measurable improvement a project is meant to bring.</dd></div>
+<div><dt>Benefit owner</dt><dd>the business manager accountable for making sure the benefits arrive.</dd></div>
+<div><dt>Benefits realisation</dt><dd>checking after delivery that the promised benefits really happened.</dd></div>
+<div><dt>Bubble chart</dt><dd>a chart that plots projects by two measures (such as value and risk), with bubble size for a third (such as cost).</dd></div>
+<div><dt>Business case</dt><dd>a short argument for why a project is worth its cost: benefits, costs, risks and options.</dd></div>
+<div><dt>Capacity</dt><dd>how much work available people, money and equipment can handle in a period.</dd></div>
+<div><dt>Cost of delay</dt><dd>the value lost for each period a piece of work is not done.</dd></div>
+<div><dt>Criteria (criterion)</dt><dd>the things you judge projects by, such as strategic fit or customer impact.</dd></div>
+<div><dt>Dashboard</dt><dd>one screen showing a few key numbers and the decisions needed.</dd></div>
+<div><dt>Demand management (intake)</dt><dd>collecting every request for project work in one place and format before anything starts.</dd></div>
+<div><dt>Discount rate</dt><dd>the yearly rate used to shrink future money into today's value.</dd></div>
+<div><dt>Diversification</dt><dd>spreading bets so that one bad outcome cannot sink you.</dd></div>
+<div><dt>Efficient frontier</dt><dd>the line of combinations that give the most value for each level of budget (or risk).</dd></div>
+<div><dt>FTE</dt><dd>full-time equivalent: one person's full working time.</dd></div>
+<div><dt>Governance</dt><dd>the agreed rules about who decides what, with what information, and how often.</dd></div>
+<div><dt>Guardrails</dt><dd>spending rules within a lean portfolio budget.</dd></div>
+<div><dt>Heatmap</dt><dd>a grid coloured by value, here teams by months coloured by workload.</dd></div>
+<div><dt>Kanban board</dt><dd>a board of cards moving through columns, with a limit on work in progress.</dd></div>
+<div><dt>KPI</dt><dd>key performance indicator: a number tracked because it shows progress towards a goal.</dd></div>
+<div><dt>Lean</dt><dd>a way of working focused on smooth flow and removing waste.</dd></div>
+<div><dt>Lean portfolio management</dt><dd>funding long-lived teams or value streams with budgets and guardrails instead of funding single projects.</dd></div>
+<div><dt>Mandatory project</dt><dd>a project required by law, safety or contract; funded before ranking.</dd></div>
+<div><dt>MoSCoW</dt><dd>sorting items into Must, Should, Could and Won't have this time.</dd></div>
+<div><dt>MoP</dt><dd>Management of Portfolios, UK best-practice guidance on portfolio management (2011).</dd></div>
+<div><dt>Multitasking</dt><dd>splitting people across several projects at once; switching between them costs time.</dd></div>
+<div><dt>NPV</dt><dd>net present value: future benefits converted into today's money, minus the cost.</dd></div>
+<div><dt>OKRs</dt><dd>objectives and key results: a few goals per period, each with measurable results.</dd></div>
+<div><dt>Over-allocation</dt><dd>more work booked for a person or team than they have time for.</dd></div>
+<div><dt>Pairwise comparison</dt><dd>comparing items two at a time and counting the wins.</dd></div>
+<div><dt>Payback period</dt><dd>how long until the benefits have repaid the cost.</dd></div>
+<div><dt>PMO</dt><dd>project (or portfolio) management office: the small team that runs common methods and portfolio reporting.</dd></div>
+<div><dt>Portfolio</dt><dd>all the projects and programs an organisation runs or considers, managed as one collection.</dd></div>
+<div><dt>Portfolio board</dt><dd>the group of senior leaders who make portfolio decisions.</dd></div>
+<div><dt>Portfolio manager</dt><dd>the person who runs the portfolio process and prepares the board's decisions.</dd></div>
+<div><dt>PPM</dt><dd>project portfolio management: selecting, prioritising, balancing, funding and monitoring projects as a set to meet strategic objectives.</dd></div>
+<div><dt>Program (programme)</dt><dd>a group of related projects managed together for a shared goal.</dd></div>
+<div><dt>Project</dt><dd>temporary work to create something specific, with a start and an end.</dd></div>
+<div><dt>Project manager</dt><dd>the person who runs one project day to day.</dd></div>
+<div><dt>RAG status</dt><dd>red, amber, green: a quick rating of whether a project is in trouble, at risk or on track.</dd></div>
+<div><dt>Resource</dt><dd>anything a project consumes: people's time, money, equipment.</dd></div>
+<div><dt>Risk</dt><dd>the chance that something goes wrong or differently, and how much it would hurt.</dd></div>
+<div><dt>ROI</dt><dd>return on investment: (total benefits − cost) ÷ cost.</dd></div>
+<div><dt>SAFe</dt><dd>the Scaled Agile Framework, a method for agile work at scale that includes lean portfolio management.</dd></div>
+<div><dt>Sponsor</dt><dd>the senior person who owns a project's business reason and supports it.</dd></div>
+<div><dt>Stage gate</dt><dd>a planned checkpoint between project phases where the board decides go, hold, recycle or kill.</dd></div>
+<div><dt>Stakeholder</dt><dd>anyone who affects or is affected by the work.</dd></div>
+<div><dt>Strategic alignment</dt><dd>how well a project supports the strategic objectives.</dd></div>
+<div><dt>Strategic objective</dt><dd>a specific, measurable goal set by the strategy.</dd></div>
+<div><dt>Strategy</dt><dd>the organisation's plan for where it wants to be in a few years.</dd></div>
+<div><dt>Sunk cost</dt><dd>money already spent, which cannot be recovered whatever you decide.</dd></div>
+<div><dt>Value stream</dt><dd>the chain of steps that delivers something a customer values.</dd></div>
+<div><dt>Weight</dt><dd>how much a criterion counts in the total score.</dd></div>
+<div><dt>Weighted scoring model</dt><dd>scoring projects on several criteria, multiplying by weights and adding up.</dd></div>
+<div><dt>WSJF</dt><dd>weighted shortest job first: rank work by cost of delay divided by size.</dd></div>
+<div><dt>Zombie project</dt><dd>a project that is effectively dead but still consumes people and money.</dd></div>
+</dl>
+</div>
+</div>
+</section>
+
+<section class="sec" id="sources" aria-labelledby="h-sources">
+<div class="in sec-g">
+<div class="num" aria-hidden="true">13</div>
+<div>
+<h2 id="h-sources">Sources and further reading</h2>
+<div class="prose"><p>Where to go next, by what you want to learn. All the people, organisations and numbers in the examples of this guide are fictional and illustrative; the sources below support the historical and methodological points.</p></div>
+<div class="fig scroll src">
+<table class="stack">
+<thead><tr><th>Source</th><th>Read it for</th></tr></thead>
+<tbody>
+<tr><td>Markowitz, H. (1952). “Portfolio Selection.” <em>The Journal of Finance</em>, 7(1), 77–91.</td><td>The origin of portfolio thinking: diversification, risk and return, the efficient frontier.</td></tr>
+<tr><td>McFarlan, F. W. (1981). “Portfolio approach to information systems.” <em>Harvard Business Review</em>, 59(5), 142–150.</td><td>The bridge from finance to managing a set of IT projects by risk.</td></tr>
+<tr><td>Cooper, R. G. (1990). “Stage-gate systems: a new tool for managing new products.” <em>Business Horizons</em>, 33(3), 44–54.</td><td>Stages, gates and go/kill decisions.</td></tr>
+<tr><td>Cooper, R. G., Edgett, S. J., &amp; Kleinschmidt, E. J. (1998; 2nd ed. 2001). <em>Portfolio Management for New Products</em>.</td><td>Scoring models, bubble charts, balancing, and portfolio practice in R&amp;D.</td></tr>
+<tr><td>Project Management Institute. <em>The Standard for Portfolio Management</em> (1st ed. 2006; 4th ed. 2017).</td><td>The formal standard: portfolio processes, governance and roles.</td></tr>
+<tr><td>Office of Government Commerce (2011). <em>Management of Portfolios</em> (MoP). The Stationery Office; now maintained in the AXELOS portfolio.</td><td>A practical, principles-based method with define and deliver cycles.</td></tr>
+<tr><td>Reinertsen, D. G. (2009). <em>The Principles of Product Development Flow</em>. Celeritas Publishing.</td><td>Cost of delay, queues and the reasoning behind WSJF.</td></tr>
+<tr><td>Scaled Agile Framework (SAFe): the Lean Portfolio Management and WSJF articles in its online guidance.</td><td>Lean portfolio budgets, guardrails and WSJF in practice.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<p class="end in">Larkspur Logistics and every person, project and number in its examples are fictional and illustrative.</p>
+</main>
