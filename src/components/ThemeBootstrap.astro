@@ -1,0 +1,23 @@
+---
+/**
+ * Applies the stored (or OS) theme to <html data-theme> before first paint (REQUIREMENTS §5.5).
+ * Shared by every layout so the inline script stays byte-identical and the CSP needs one hash.
+ */
+---
+
+<script is:inline>
+  (function () {
+    const d = document.documentElement;
+    let t;
+    try {
+      t = localStorage.getItem('theme');
+    } catch {
+      t = null;
+    }
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    d.setAttribute('data-theme', t);
+    d.classList.add('js');
+  })();
+</script>
