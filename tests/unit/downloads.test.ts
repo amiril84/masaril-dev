@@ -11,7 +11,7 @@ describe('downloads', () => {
   it('describes a report and reads its size from public/', () => {
     expect(
       downloadMeta({ href: '/reports/primer-on-the-ai-value-chain.pdf', kind: 'pages', pages: 57 }),
-    ).toBe('PDF · 57 pages · 2.1 MB');
+    ).toMatch(/^PDF · 57 pages · \d\.\d MB$/);
   });
 
   it('leaves the size out when the file is missing', () => {

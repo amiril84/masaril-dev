@@ -6,7 +6,9 @@ test.describe('research reports (portfolio)', () => {
     await mockFeed(page);
     await page.goto('/portfolio/?c=research');
     const group = page.locator('[data-group="research"]');
-    await expect(group.getByText('Produced with AI, with the data validated for accuracy.')).toBeVisible();
+    await expect(
+      group.getByText('Human and AI collaboration: produced with AI, with the data validated for accuracy.'),
+    ).toBeVisible();
     const cards = group.locator('article');
     await expect(cards).toHaveCount(4);
     for (const card of await cards.all()) {

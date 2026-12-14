@@ -21,7 +21,7 @@ export const categoryMeta: Record<Category, { group: string; filter: string; sho
       group: 'Research reports',
       filter: 'Research reports',
       short: 'Research',
-      note: 'Produced with AI, with the data validated for accuracy.',
+      note: 'Human and AI collaboration: produced with AI, with the data validated for accuracy.',
     },
     professional: { group: 'Professional work', filter: 'Professional work', short: 'Professional' },
   };

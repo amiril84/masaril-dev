@@ -122,7 +122,7 @@ download:
 
 The card shows "Download sample" with "PDF · 20 slides · 698 KB" (the size is read from the file
 at build time). Before publishing a deck, export a clean public copy as PDF: no "Confidential" or
-"internal use only" labels, no watermarked stock images, author set to Amiril Muslimin. PDFs under
+"internal use only" labels, no watermarked stock images, PDF author set to "Human and AI Collaboration". PDFs under
 `/reports/` are the only documents the site may link to (the CV stays email-only, FR-9).
 
 ### Logos (companies and certifications)
