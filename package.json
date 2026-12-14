@@ -16,7 +16,8 @@
     "build:blog": "astro build --root blog && node scripts/build-headers.mjs blog/dist",
     "check:blog": "astro check --root blog",
     "ci:build:blog": "npm run lint && npm run check:blog && npm run test:unit && npm run build:blog",
-    "test:lighthouse": "node scripts/lighthouse.mjs"
+    "test:lighthouse": "node scripts/lighthouse.mjs",
+    "blog:port": "node scripts/blog-port.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
