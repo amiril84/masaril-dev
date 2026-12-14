@@ -1,0 +1,16 @@
+{
+  // blog.masaril.dev on Cloudflare Workers static assets (REQUIREMENTS Appendix A, decision 11).
+  // Deploy from the repo root: npx wrangler deploy -c blog/wrangler.jsonc
+  // Custom domain: only blog.masaril.dev. Never list masaril.dev or another subdomain here.
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "masaril-blog",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [{ "pattern": "blog.masaril.dev", "custom_domain": true }],
+}

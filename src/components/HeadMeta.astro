@@ -15,11 +15,23 @@ interface Props {
   ogType: 'website' | 'article' | 'profile';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[] | undefined;
   noindex: boolean;
+  /** Origin for canonical and og:url; the blog passes https://blog.masaril.dev. */
+  siteUrl?: string;
 }
 
-const { title, description, path, ogImage, ogImageAlt, ogType, jsonLd, noindex } = Astro.props;
-const canonical = new URL(path, site.url).href;
-const ogImageUrl = new URL(ogImage, site.url).href;
+const {
+  title,
+  description,
+  path,
+  ogImage,
+  ogImageAlt,
+  ogType,
+  jsonLd,
+  noindex,
+  siteUrl = site.url,
+} = Astro.props;
+const canonical = new URL(path, siteUrl).href;
+const ogImageUrl = new URL(ogImage, siteUrl).href;
 const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 

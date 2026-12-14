@@ -8,9 +8,12 @@
  */
 import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 
-const DIST = new URL('../dist/', import.meta.url).pathname;
+// The landing page builds to dist/; the blog passes its own output folder (blog/dist).
+const DIST = process.argv[2]
+  ? new URL(`../${process.argv[2].replace(/\/?$/, '/')}`, import.meta.url).pathname
+  : new URL('../dist/', import.meta.url).pathname;
 
 async function htmlFiles(dir) {
   const out = [];
@@ -54,7 +57,7 @@ const csp = [
   "style-src 'self'",
   "img-src 'self'",
   "font-src 'self'",
-  "connect-src 'self' https://blog.masaril.dev https://cloudflareinsights.com",
+  "connect-src 'self' https://cloudflareinsights.com",
   'frame-src https://www.youtube-nocookie.com',
   "media-src 'none'",
   "object-src 'none'",
@@ -87,4 +90,6 @@ https://:version.:subdomain.workers.dev/*
 `;
 
 await writeFile(join(DIST, '_headers'), headers);
-console.log(`[build-headers] wrote dist/_headers (${scriptHashes.size} inline script hash)`);
+console.log(
+  `[build-headers] wrote ${relative(process.cwd(), join(DIST, '_headers'))} (${scriptHashes.size} inline script hash)`,
+);

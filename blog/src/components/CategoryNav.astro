@@ -1,0 +1,28 @@
+---
+import { categorySlug, postCategories, type PostCategory } from '../../../src/lib/posts';
+
+interface Props {
+  current?: PostCategory;
+}
+const { current } = Astro.props;
+const items = [
+  { label: 'All', href: '/', active: !current },
+  ...postCategories.map((c) => ({ label: c, href: `/category/${categorySlug(c)}/`, active: c === current })),
+];
+---
+
+<nav aria-label="Categories" class="mt-6">
+  <ul class="flex flex-wrap gap-2">
+    {items.map((i) => (
+      <li>
+        <a
+          href={i.href}
+          class:list={['chip no-underline', { 'border-ink text-ink': i.active }]}
+          aria-current={i.active ? 'page' : undefined}
+        >
+          {i.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

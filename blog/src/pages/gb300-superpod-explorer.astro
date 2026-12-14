@@ -1,23 +1,28 @@
 ---
 /**
- * Article: GB300 SuperPOD Explorer (Writing › Technology › AI Infrastructure).
- * A standalone, interactive page ported from the author's single-file HTML. It does not use
- * BaseLayout: the explorer has its own type, colours and global styles, which would clash with the
- * site's. It shares the theme bootstrap and SEO tags, and its CSS/JS are external files (CSP).
+ * Interactive post: GB300 SuperPOD Explorer (Technology › AI Infrastructure).
+ * Ported from the author's single-file HTML. It does not use BlogLayout: the explorer has its own
+ * type, colours and global styles, which would clash with the site's. It shares the theme
+ * bootstrap and SEO tags, and its CSS/JS are external files (CSP). Metadata comes from
+ * src/content/posts/gb300-superpod-explorer.md, like every other post.
  */
 import '@fontsource-variable/hanken-grotesk/wght.css';
 import hankenLatin from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
-import '../../styles/writing/gb300-superpod-explorer.css';
-import ThemeBootstrap from '../../components/ThemeBootstrap.astro';
-import HeadMeta from '../../components/HeadMeta.astro';
-import Icon from '../../components/Icon.astro';
-import { articles, articlePath } from '../../data/writing';
-import { profile } from '../../data/profile';
-import { site } from '../../data/site';
-import { formatPostDate } from '../../lib/feed';
+import '../styles/gb300-superpod-explorer.css';
+import { getEntry } from 'astro:content';
+import ThemeBootstrap from '../../../src/components/ThemeBootstrap.astro';
+import HeadMeta from '../../../src/components/HeadMeta.astro';
+import Icon from '../../../src/components/Icon.astro';
+import { profile } from '../../../src/data/profile';
+import { site } from '../../../src/data/site';
+import { BLOG_URL, formatPostDate, languageLabel, postPath } from '../../../src/lib/posts';
 
-const meta = articles.find((a) => a.slug === 'gb300-superpod-explorer')!;
-const path = articlePath(meta.slug);
+const slug = 'gb300-superpod-explorer';
+const entry = await getEntry('posts', slug);
+if (!entry) throw new Error(`Missing src/content/posts/${slug}.md`);
+const meta = entry.data;
+const path = postPath(slug);
+const isoDate = meta.date.toISOString().slice(0, 10);
 const published = formatPostDate(meta.date);
 const disclaimer =
   'Independent learning project, built from NVIDIA’s publicly available reference architectures and documentation. Not affiliated with or endorsed by NVIDIA or any vendor named here. Not an installation or safety reference.';
@@ -26,9 +31,9 @@ const jsonLd = {
   '@type': 'TechArticle',
   headline: meta.title,
   description: meta.summary,
-  datePublished: meta.date,
-  inLanguage: 'en',
-  url: new URL(path, site.url).href,
+  datePublished: isoDate,
+  inLanguage: meta.language,
+  url: `${BLOG_URL}${path}`,
   articleSection: [meta.category, meta.subcategory].filter(Boolean).join(' / '),
   author: { '@type': 'Person', name: profile.name, url: site.url },
 };
@@ -44,11 +49,12 @@ const jsonLd = {
       title={`${meta.title} · ${profile.name}`}
       description={meta.summary}
       path={path}
-      ogImage={`/og/${meta.slug}.png`}
+      ogImage={`/og/${slug}.png`}
       ogImageAlt={meta.title}
       ogType="article"
       jsonLd={jsonLd}
       noindex={false}
+      siteUrl={BLOG_URL}
     />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1a1a19" media="(prefers-color-scheme: dark)" />
@@ -70,8 +76,8 @@ const jsonLd = {
           {profile.name}
         </a>
         <nav aria-label="Site">
-          <a href="/#writing" class="back-link">
-            <span aria-hidden="true">←</span> Writing
+          <a href="/" class="back-link">
+            <span aria-hidden="true">←</span> All posts
           </a>
           <button
             type="button"
@@ -92,8 +98,8 @@ const jsonLd = {
           <p class="kick article-meta">
             <span>{meta.category}</span>
             {meta.subcategory && <span>{meta.subcategory}</span>}
-            <time datetime={meta.date}>{published}</time>
-            <span>{meta.language}</span>
+            <time datetime={isoDate}>{published}</time>
+            <span>{languageLabel(meta.language)}</span>
           </p>
           <h1>{meta.title}</h1>
           <p>
@@ -304,14 +310,14 @@ const jsonLd = {
             .
           </p>
           <p class="sig">
-            © {profile.footer.year} <a href="/">{profile.name}</a> · <a href="/#writing">More writing</a>
+            © {profile.footer.year} <a href={site.url}>{profile.name}</a> · <a href="/">More posts</a>
           </p>
         </div>
       </footer>
     </main>
     <script>
-      import '../../scripts/writing/gb300-superpod-explorer.js';
-      import { initThemeToggles } from '../../scripts/theme';
+      import '../scripts/gb300-superpod-explorer.js';
+      import { initThemeToggles } from '../../../src/scripts/theme';
       initThemeToggles();
     </script>
   </body>

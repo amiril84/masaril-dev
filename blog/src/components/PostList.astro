@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatPostDate, languageLabel, postPath } from '../../../src/lib/posts';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+}
+const { posts } = Astro.props;
+---
+
+{posts.length > 0 ? (
+  <ol class="flex flex-col divide-y divide-rule border-y border-rule" data-post-list>
+    {posts.map((p) => (
+      <li class="py-6">
+        <p class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.75rem] text-muted">
+          <time datetime={p.data.date.toISOString().slice(0, 10)}>{formatPostDate(p.data.date)}</time>
+          <span>{p.data.category}</span>
+          {p.data.subcategory && <span>{p.data.subcategory}</span>}
+          <span>{languageLabel(p.data.language)}</span>
+        </p>
+        <h2 class="mt-1 font-serif text-[1.5rem] leading-snug" lang={p.data.language}>
+          <a href={postPath(p.id)} class="no-underline decoration-1 underline-offset-4 hover:underline">
+            {p.data.title}
+          </a>
+        </h2>
+        <p class="prose-measure mt-1 text-muted" lang={p.data.language}>
+          {p.data.summary}
+        </p>
+      </li>
+    ))}
+  </ol>
+) : (
+  <p class="text-muted">No posts here yet.</p>
+)}

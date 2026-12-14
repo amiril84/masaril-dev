@@ -1,0 +1,31 @@
+---
+import ThemeToggle from '../../../src/components/ThemeToggle.astro';
+import { profile } from '../../../src/data/profile';
+import { site } from '../../../src/data/site';
+---
+
+<header class="sticky top-0 z-50 border-b border-rule bg-bg">
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a href="/" class="group flex items-center gap-3 no-underline" aria-label={`${profile.name}, blog home`}>
+      <span
+        class="inline-flex size-8 items-center justify-center rounded-[5px] border border-ink font-serif text-[0.9375rem] font-semibold tracking-tight"
+        aria-hidden="true"
+      >
+        AM
+      </span>
+      <span class="font-serif text-lg font-medium tracking-tight group-hover:underline group-hover:underline-offset-4">
+        {profile.name}
+        <span class="text-muted"> · Blog</span>
+      </span>
+    </a>
+    <div class="flex items-center gap-1">
+      <a
+        href={site.url}
+        class="hidden rounded-md px-3 py-2 text-[0.9375rem] text-muted no-underline transition-colors hover:text-ink sm:inline-flex"
+      >
+        <span aria-hidden="true">←&nbsp;</span>masaril.dev
+      </a>
+      <ThemeToggle />
+    </div>
+  </div>
+</header>
