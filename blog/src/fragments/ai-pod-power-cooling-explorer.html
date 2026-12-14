@@ -1,0 +1,51 @@
+<header class="top">
+  <div>
+    <h1>Inside one 2.26 MW AI pod: power and liquid cooling, part by part</h1>
+    <p>This drawing is one building block of a 100 MW AI campus. Click any box, line or pipe to learn what it does in plain language. Then break things on purpose with the failure scenarios and watch what the design does about it.</p>
+  </div>
+</header>
+<div class="legend">
+  <span><i class="ps-1"></i>Power (grid or generator)</span>
+  <span><i class="ps-2"></i>Power from UPS battery</span>
+  <span><i class="ps-3"></i>Coolant supply (cooler)</span>
+  <span><i class="ps-4"></i>Coolant return (warmer)</span>
+  <span><i class="ps-5"></i>No power / no flow</span>
+  <span><i class="ps-6"></i>Fault</span>
+  <span><i class="ps-7"></i>Rack on one cord</span>
+  <span><i class="ps-8"></i>Running hot / slowed</span>
+  <div class="zoom"><button class="btn" id="zfit">Fit width</button><button class="btn" id="zin">Zoom in</button></div>
+</div>
+<figure class="ps-9">
+<div class="sheetwrap" id="wrap"><svg id="dia" viewBox="0 0 1890 690" role="img" aria-label="One-line diagram of a 2,256 kW AI pod: four redundant power paths A to D feeding 32 racks, and a liquid cooling loop with three CDUs"></svg></div>
+<figcaption class="hint">Tip: hover for a name, click for the explanation. Dots on the lines are where a rack or switch taps into a power path.</figcaption>
+</figure>
+
+<div class="grid">
+  <section class="card" id="ex" aria-live="polite"></section>
+  <section class="card">
+    <h2>Failure scenarios</h2>
+    <p class="kick ps-10">Pick one, then step through it. The drawing and the meters change at each step.</p>
+    <div class="scen" id="scenList"></div>
+    <div class="player" id="player" hidden>
+      <div class="stepn" id="pName"></div>
+      <div class="clock" id="pClock"></div>
+      <h3 class="ps-11" id="pHead"></h3>
+      <p id="pText"></p>
+      <div class="lesson" id="pLesson" hidden></div>
+      <div class="ctrl">
+        <button class="btn" id="bPrev">Back</button>
+        <button class="btn pri" id="bNext">Next step</button>
+        <button class="btn" id="bPlay">Auto-play</button>
+        <button class="btn" id="bExit">Reset to normal</button>
+      </div>
+    </div>
+    <div class="meters">
+      <h3 class="ps-12">Live meters</h3>
+      <div id="meters"></div>
+    </div>
+  </section>
+</div>
+<details>
+  <summary>How this model simplifies reality</summary>
+  <p class="ps-13">The layout and all loads come from the original drawing. Some things the drawing does not say, so the simulation assumes them: which two paths each rack plugs into (shown under each rack), which paths each CDU transfer switch can use, a rating of 850 kW per power path, about 5 minutes of UPS battery at full load, and that any 3 of the 4 cooling plants can reject the full heat load. CDU pump power and the facility-water piping between the cooling plant and the CDUs are left out. Times in the scenarios are typical values, not guarantees.</p>
+</details>

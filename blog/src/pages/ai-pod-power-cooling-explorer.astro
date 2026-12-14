@@ -1,0 +1,39 @@
+---
+/**
+ * Interactive post: AI Pod Power & Cooling Explorer (Technology › AI Infrastructure).
+ * Ported from the author's single-file HTML with the same steps as every interactive post:
+ * CSS and JS are external files, static style="" became classes, style="" built by the script
+ * is applied by ../scripts/data-style.js (CSP), and Barlow / Barlow Condensed are self-hosted.
+ * The article markup lives in ../fragments/ and is inserted as-is.
+ */
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/500.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow/700.css';
+import '@fontsource/barlow-condensed/500.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import barlowLatin from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
+import barlowCondensedLatin from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
+import '../styles/ai-pod-power-cooling-explorer.css';
+import markup from '../fragments/ai-pod-power-cooling-explorer.html?raw';
+import InteractivePostLayout from '../layouts/InteractivePostLayout.astro';
+
+const disclaimer =
+  'Independent learning project, built from a publicly available NVIDIA reference design. Not affiliated with or endorsed by NVIDIA or any vendor named here. Not an installation or safety reference.';
+---
+
+<InteractivePostLayout
+  slug="ai-pod-power-cooling-explorer"
+  disclaimer={disclaimer}
+  preloads={[barlowLatin, barlowCondensedLatin]}
+>
+  <main id="main" tabindex="-1">
+    <Fragment set:html={markup} />
+  </main>
+  <p slot="footer">{disclaimer}</p>
+</InteractivePostLayout>
+
+<script>
+  import '../scripts/ai-pod-power-cooling-explorer.js';
+</script>
