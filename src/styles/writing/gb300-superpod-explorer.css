@@ -1,0 +1,914 @@
+/*
+ * GB300 SuperPOD Explorer (article: /writing/gb300-superpod-explorer/).
+ * Ported from the author's single-file page: Google Fonts replaced by the self-hosted variable
+ * font, and the page follows the site's theme choice through [data-theme] on <html>.
+ */
+/* VOICE: a patient field engineer explaining to a newcomer; plain words, exact numbers.
+   IDEA: the annotated network drawing from an engineering binder, but you can poke it.
+   PICTURE: the reference architecture redrawn large and live: parts light up, links break, traffic moves.
+   COLOUR and TYPE: white, black, concrete planes; safety yellow only on the selected part; link hues from the original legend; Hanken Grotesk.
+   LAYOUT: modest title, tabs, the big drawing, the explanation directly under it, glossary last. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #1a1a19);
+  --ink: light-dark(#141414, #ecebe6);
+  --muted: light-dark(#5d5d59, #a5a49e);
+  --concrete: light-dark(#d8d8d4, #33332f);
+  --plane: light-dark(#f1f1ee, #232321);
+  --line: light-dark(#c9c9c4, #3b3b37);
+  --yellow: #ffe600;
+  --rack: light-dark(#262626, #0c0c0b);
+  --tray: light-dark(#6a6a66, #4c4c47);
+  --sw: light-dark(#9d9d97, #6e6e68);
+  --red: light-dark(#d4231b, #ff5a4e);
+  --amber: light-dark(#d98200, #ffb02e);
+  --l400: light-dark(#2c9640, #5fc66e);
+  --lo: light-dark(#d4621c, #f08a45);
+  --lgr: light-dark(#8e8e89, #85847e);
+  --lk: light-dark(#141414, #e2e1dc);
+  --lb: light-dark(#2a6bd4, #6d9ff2);
+  --llg: light-dark(#8cc978, #5d9d4c);
+  --f-read: light-dark(#0090b8, #3cc6ee);
+  --f-write: light-dark(#e0531f, #ff7a45);
+  --f-user: light-dark(#b0369f, #e46ad4);
+  --f-mgmt: light-dark(#4b4b48, #d0cfca);
+  --f-oob: light-dark(#7a9a2e, #a9d04d);
+  --f-gpu: light-dark(#2c9640, #5fc66e);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 'Hanken Grotesk Variable',
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+.band {
+  padding: clamp(20px, 3vw, 44px) max(4vw, 16px);
+}
+.wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+h1 {
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.05;
+  margin: 0 0 12px;
+  font-weight: 600;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 28px;
+  line-height: 1.1;
+  margin: 0 0 14px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 16px;
+  margin: 18px 0 4px;
+  font-weight: 700;
+}
+p {
+  margin: 0 0 10px;
+  max-width: 70ch;
+}
+.top {
+  padding-bottom: 12px;
+}
+.top p {
+  color: var(--muted);
+  font-size: 17px;
+}
+.top b {
+  color: var(--ink);
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 2px solid var(--ink);
+  margin-top: 18px;
+}
+.tabs button {
+  font:
+    600 16px 'Hanken Grotesk Variable',
+    sans-serif;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  padding: 12px 18px;
+  min-height: 46px;
+  cursor: pointer;
+  border-bottom: 5px solid transparent;
+  margin-bottom: -2px;
+}
+.tabs button[aria-selected='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.tabs button:focus-visible,
+.chip:focus-visible,
+.btn:focus-visible,
+.go:focus-visible,
+.lg:focus-visible,
+.node:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+.stage {
+  padding-top: 16px;
+  padding-bottom: 8px;
+}
+.ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  min-height: 48px;
+  margin-bottom: 10px;
+}
+.chip {
+  font:
+    500 14.5px 'Hanken Grotesk Variable',
+    sans-serif;
+  background: var(--plane);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 9px 14px;
+  min-height: 44px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.chip[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.sev {
+  display: inline-flex;
+  gap: 2px;
+}
+.sev i {
+  width: 5px;
+  height: 12px;
+  background: var(--line);
+  border-radius: 1px;
+}
+.sev i.on {
+  background: var(--red);
+}
+.chip[aria-pressed='true'] .sev i:not(.on) {
+  background: #666;
+}
+.btn {
+  font:
+    700 15px 'Hanken Grotesk Variable',
+    sans-serif;
+  background: var(--ink);
+  color: var(--bg);
+  border: 0;
+  border-radius: 4px;
+  padding: 11px 18px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.btn.alt {
+  background: none;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+.btn.break {
+  background: var(--red);
+  color: #fff;
+}
+.status {
+  font-weight: 600;
+  font-size: 15px;
+  margin-left: 6px;
+}
+.status.bad {
+  color: var(--red);
+}
+.figwrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.figwrap svg {
+  display: block;
+  width: 100%;
+  min-width: 980px;
+  height: auto;
+}
+.hint {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 10px;
+  align-items: center;
+}
+.lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font:
+    500 14px 'Hanken Grotesk Variable',
+    sans-serif;
+  padding: 6px 2px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.lg:hover span {
+  text-decoration: underline;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.phases {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+}
+.ph {
+  position: relative;
+  overflow: hidden;
+}
+.ph b {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--yellow);
+  width: 0;
+}
+.panel {
+  background: var(--plane);
+  border-top: 1px solid var(--line);
+}
+.panel .wrap {
+  min-height: 320px;
+}
+.kick {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 56px);
+}
+.conn {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+}
+.conn li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15.5px;
+}
+.go {
+  font:
+    700 15px 'Hanken Grotesk Variable',
+    sans-serif;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--yellow);
+  color: var(--ink);
+  padding: 2px 0;
+  cursor: pointer;
+  margin-right: 4px;
+}
+.ana {
+  background: var(--bg);
+  border-left: 4px solid var(--ink);
+  padding: 4px 16px 8px;
+  margin-top: 18px;
+}
+.exam {
+  font-size: 15px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--concrete);
+}
+.meter {
+  display: flex;
+  gap: 4px;
+  margin: 4px 0 2px;
+}
+.meter i {
+  flex: 1;
+  height: 10px;
+  background: var(--line);
+}
+.meter i.on {
+  background: var(--red);
+}
+.sevl {
+  font-weight: 700;
+  color: var(--red);
+}
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+}
+.tags span {
+  font-size: 13.5px;
+  border: 1px solid var(--ink);
+  padding: 3px 10px;
+  border-radius: 14px;
+}
+ol.nets {
+  padding-left: 20px;
+}
+ol.nets li {
+  margin: 0 0 8px;
+}
+.pill {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+.pill.in {
+  background: var(--yellow);
+  color: #141414;
+}
+.pill.out {
+  background: var(--concrete);
+}
+.back {
+  margin-bottom: 10px;
+}
+.gloss dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 4px 32px;
+  margin: 0;
+}
+.gloss dt {
+  font-weight: 700;
+  margin-top: 12px;
+}
+.gloss dd {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+footer {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+footer a {
+  color: var(--ink);
+}
+/* svg */
+svg text {
+  font-family: 'Hanken Grotesk Variable', sans-serif;
+  fill: var(--ink);
+}
+.lb {
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.sm {
+  font-size: 12.5px;
+  text-anchor: middle;
+  fill: var(--muted) !important;
+}
+.ann {
+  font-size: 12px;
+  fill: var(--muted) !important;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.cap {
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.body {
+  fill: var(--concrete);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.dev {
+  fill: var(--concrete);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.led {
+  fill: var(--l400);
+}
+.pp {
+  fill: var(--ink);
+  opacity: 0.45;
+}
+.rk-b {
+  fill: var(--rack);
+}
+.rk-t {
+  fill: var(--tray);
+}
+.rk-s {
+  fill: var(--sw);
+}
+.su-b {
+  fill: var(--plane);
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  stroke-dasharray: 7 5;
+}
+.cl-o {
+  fill: var(--plane);
+  stroke: var(--ink);
+  stroke-width: 2.6;
+}
+.cl-f {
+  fill: var(--plane);
+}
+.node {
+  cursor: pointer;
+}
+.node .hl {
+  fill: none;
+  stroke: none;
+}
+.node:hover .hl {
+  fill: var(--yellow);
+  fill-opacity: 0.18;
+}
+.node.sel .hl {
+  fill: var(--yellow);
+  fill-opacity: 0.35;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.node.sel .body,
+.node.sel .cl-o,
+.node.sel .cl-f {
+  fill: var(--yellow);
+}
+.node.sel .body + rect + text,
+.node.sel .cl-t {
+  fill: #141414;
+}
+.node.warn .hl {
+  fill: var(--amber);
+  fill-opacity: 0.22;
+  stroke: var(--amber);
+  stroke-width: 2.5;
+}
+.node.down .hl {
+  fill: var(--red);
+  fill-opacity: 0.12;
+  stroke: var(--red);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+}
+.node.down .art {
+  opacity: 0.35;
+}
+.xm {
+  display: none;
+  stroke: var(--red);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.node.down .xm {
+  display: inline;
+}
+.link {
+  cursor: pointer;
+}
+.link .hit {
+  stroke: transparent;
+  stroke-width: 14;
+  fill: none;
+}
+.link .v {
+  fill: none;
+  transition: opacity 0.25s;
+}
+.c-g {
+  stroke: var(--l400);
+}
+.c-o {
+  stroke: var(--lo);
+}
+.c-gr {
+  stroke: var(--lgr);
+}
+.c-k {
+  stroke: var(--lk);
+}
+.c-b {
+  stroke: var(--lb);
+}
+.c-lg {
+  stroke: var(--llg);
+}
+.dim .link .v {
+  opacity: 0.18;
+}
+.dim .link.on .v {
+  opacity: 1;
+  stroke-width: 3.5;
+}
+.link.down .v {
+  stroke: var(--red) !important;
+  opacity: 0.85 !important;
+  stroke-dasharray: 3 5;
+}
+.link.flap .v {
+  stroke: var(--red) !important;
+  animation: flap 1s steps(2) infinite;
+}
+@keyframes flap {
+  50% {
+    opacity: 0.1;
+  }
+}
+.link:hover .v {
+  opacity: 1;
+}
+circle.f {
+  stroke: var(--bg);
+  stroke-width: 1;
+  pointer-events: none;
+}
+.f-read {
+  fill: var(--f-read);
+}
+.f-write {
+  fill: var(--f-write);
+}
+.f-user {
+  fill: var(--f-user);
+}
+.f-mgmt {
+  fill: var(--f-mgmt);
+}
+.f-oob {
+  fill: var(--f-oob);
+}
+.f-gpu {
+  fill: var(--f-gpu);
+}
+circle.f.dead {
+  fill: var(--red);
+}
+.cool-s {
+  stroke: #2a6bd4;
+  stroke-width: 4;
+}
+.cool-r {
+  stroke: #e0531f;
+  stroke-width: 4;
+}
+.box {
+  fill: var(--plane);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.gpu {
+  fill: #141414;
+  stroke: var(--l400);
+  stroke-width: 2;
+}
+.gpu-t {
+  fill: #fff !important;
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.wire {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  fill: none;
+}
+.nvb {
+  stroke: var(--l400);
+  stroke-width: 3;
+  fill: none;
+}
+.el {
+  cursor: pointer;
+  transition: opacity 0.25s;
+}
+.el .hit,
+.gdot .hit {
+  stroke: transparent;
+  stroke-width: 14;
+  fill: none;
+}
+.tw {
+  fill: none;
+}
+#tray.dim .el {
+  opacity: 0.15;
+}
+#tray.dim .el.on {
+  opacity: 1;
+}
+.el:hover {
+  opacity: 1 !important;
+}
+.el.sel rect {
+  stroke: var(--yellow) !important;
+  stroke-width: 4;
+}
+.el.sel .tw {
+  stroke-width: 6;
+}
+.dk {
+  fill: #111 !important;
+}
+.wt {
+  fill: #fff !important;
+}
+.mesh {
+  stroke: var(--l400);
+  stroke-width: 0.6;
+  opacity: 0.08;
+  fill: none;
+}
+.nvA {
+  stroke: var(--f-gpu);
+  stroke-width: 1.8;
+}
+.nvB {
+  stroke: var(--f-read);
+  stroke-width: 1.8;
+}
+.gdot {
+  cursor: pointer;
+}
+.gdot circle {
+  fill: #141414;
+  stroke: var(--l400);
+  stroke-width: 2;
+}
+.gdot text {
+  fill: #fff !important;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+.gdot:hover circle {
+  stroke: var(--yellow);
+  stroke-width: 3;
+}
+.gdot.a circle {
+  fill: var(--f-gpu);
+  stroke: var(--ink);
+}
+.gdot.b circle {
+  fill: var(--f-read);
+  stroke: var(--ink);
+}
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 6px 0 4px;
+}
+.path i {
+  font-style: normal;
+  color: var(--muted);
+}
+.step {
+  font:
+    600 14px 'Hanken Grotesk Variable',
+    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid;
+  border-radius: 4px;
+  padding: 7px 10px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.skip {
+  font-size: 13.5px;
+  color: var(--muted);
+  text-decoration: line-through;
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  padding: 5px 9px;
+}
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 12em) minmax(0, 1fr) 5.5em;
+  gap: 10px;
+  align-items: center;
+  font-size: 14.5px;
+  margin: 7px 0;
+}
+.bar b {
+  height: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  display: block;
+}
+.bar b i {
+  display: block;
+  height: 100%;
+}
+.bar em {
+  font-style: normal;
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+}
+h3 .dot {
+  vertical-align: -1px;
+  margin-right: 4px;
+}
+@media (max-width: 760px) {
+  .cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  h2 {
+    font-size: 24px;
+  }
+  .tabs button {
+    padding: 10px 12px;
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link.flap .v {
+    animation: none;
+    stroke-dasharray: 2 3;
+  }
+}
+
+/* ---- site frame around the explorer (masaril.dev) ---- */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 10;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 12px;
+}
+main:focus {
+  outline: none;
+}
+.site-bar {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.site-bar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.site-bar a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 17px;
+}
+.brand .mono {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.site-bar nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.back-link {
+  font-weight: 600;
+  font-size: 15.5px;
+  padding: 10px 12px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.back-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.theme-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.theme-btn:hover {
+  color: var(--ink);
+}
+.brand:focus-visible,
+.back-link:focus-visible,
+.theme-btn:focus-visible,
+footer a:focus-visible,
+.top a:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+.i-sun {
+  display: none;
+}
+:root[data-theme='dark'] .i-sun {
+  display: block;
+}
+:root[data-theme='dark'] .i-moon {
+  display: none;
+}
+.article-meta > :not(:first-child)::before {
+  content: '·';
+  margin-right: 10px;
+}
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  text-transform: none;
+  margin-bottom: 10px;
+}
+.disclaimer {
+  font-size: 14.5px;
+  border-left: 4px solid var(--yellow);
+  padding: 4px 0 4px 12px;
+  margin-top: 14px;
+}
+footer .sig {
+  margin-top: 14px;
+}

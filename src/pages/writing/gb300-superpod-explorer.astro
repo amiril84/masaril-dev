@@ -1,0 +1,318 @@
+---
+/**
+ * Article: GB300 SuperPOD Explorer (Writing › Technology › AI Infrastructure).
+ * A standalone, interactive page ported from the author's single-file HTML. It does not use
+ * BaseLayout: the explorer has its own type, colours and global styles, which would clash with the
+ * site's. It shares the theme bootstrap and SEO tags, and its CSS/JS are external files (CSP).
+ */
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import hankenLatin from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import '../../styles/writing/gb300-superpod-explorer.css';
+import ThemeBootstrap from '../../components/ThemeBootstrap.astro';
+import HeadMeta from '../../components/HeadMeta.astro';
+import Icon from '../../components/Icon.astro';
+import { articles, articlePath } from '../../data/writing';
+import { profile } from '../../data/profile';
+import { site } from '../../data/site';
+import { formatPostDate } from '../../lib/feed';
+
+const meta = articles.find((a) => a.slug === 'gb300-superpod-explorer')!;
+const path = articlePath(meta.slug);
+const published = formatPostDate(meta.date);
+const disclaimer =
+  'Independent learning project, built from NVIDIA’s publicly available reference architectures and documentation. Not affiliated with or endorsed by NVIDIA or any vendor named here. Not an installation or safety reference.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: meta.title,
+  description: meta.summary,
+  datePublished: meta.date,
+  inLanguage: 'en',
+  url: new URL(path, site.url).href,
+  articleSection: [meta.category, meta.subcategory].filter(Boolean).join(' / '),
+  author: { '@type': 'Person', name: profile.name, url: site.url },
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ThemeBootstrap />
+    <HeadMeta
+      title={`${meta.title} · ${profile.name}`}
+      description={meta.summary}
+      path={path}
+      ogImage={`/og/${meta.slug}.png`}
+      ogImageAlt={meta.title}
+      ogType="article"
+      jsonLd={jsonLd}
+      noindex={false}
+    />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a19" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={hankenLatin} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">
+      Skip to content
+    </a>
+    <div class="site-bar band">
+      <div class="wrap">
+        <a href="/" class="brand">
+          <span class="mono" aria-hidden="true">
+            AM
+          </span>
+          {profile.name}
+        </a>
+        <nav aria-label="Site">
+          <a href="/#writing" class="back-link">
+            <span aria-hidden="true">←</span> Writing
+          </a>
+          <button
+            type="button"
+            class="theme-btn"
+            aria-label="Dark theme"
+            aria-pressed="false"
+            data-theme-toggle
+          >
+            <Icon name="moon" class="i-moon" />
+            <Icon name="sun" class="i-sun" />
+          </button>
+        </nav>
+      </div>
+    </div>
+    <main id="main" tabindex="-1">
+      <header class="band top">
+        <div class="wrap">
+          <p class="kick article-meta">
+            <span>{meta.category}</span>
+            {meta.subcategory && <span>{meta.subcategory}</span>}
+            <time datetime={meta.date}>{published}</time>
+            <span>{meta.language}</span>
+          </p>
+          <h1>{meta.title}</h1>
+          <p>
+            NVIDIA's reference drawing redrawn so you can explore it.{' '}
+            <b>Click any switch, rack, cloud or coloured line</b> to see what it is, why it's there, how it
+            works and what it connects to. Then break things in the failure simulator, and watch how different
+            AI workloads move data.
+          </p>
+          <p class="disclaimer">{disclaimer}</p>
+          <nav class="tabs" role="tablist" aria-label="Views">
+            <button role="tab" data-tab="explore" aria-selected="true">
+              Explore the parts
+            </button>
+            <button role="tab" data-tab="failures" aria-selected="false">
+              Failure simulator
+            </button>
+            <button role="tab" data-tab="traffic" aria-selected="false">
+              Traffic by workload
+            </button>
+            <button role="tab" data-tab="rack" aria-selected="false">
+              Rack &amp; NVLink
+            </button>
+            <button role="tab" data-tab="tray" aria-selected="false">
+              Compute tray
+            </button>
+            <button role="tab" data-tab="fabric" aria-selected="false">
+              GPU fabric
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <section class="band stage">
+        <div class="wrap">
+          <div class="ctrl" id="ctrl"></div>
+          <div class="figwrap" id="fw1">
+            <svg
+              id="net"
+              viewBox="0 0 1400 650"
+              role="img"
+              aria-label="DGX SuperPOD GB300 converged Ethernet and out-of-band network: spines on top; compute, storage, management and out-of-band leaves in the middle; GB300 racks, storage, management nodes and OOB switches below."
+            ></svg>
+          </div>
+          <div class="figwrap" id="fw2" hidden>
+            <svg
+              id="rkv"
+              viewBox="0 0 1400 640"
+              role="img"
+              aria-label="Front of a GB300 NVL72 rack and its NVLink domain: 18 compute trays with 4 GPUs each, wired through a copper NVLink spine to 18 NVLink switch chips in 9 switch trays."
+            ></svg>
+          </div>
+          <div class="figwrap" id="fw3" hidden>
+            <svg
+              id="tray"
+              viewBox="0 0 1240 560"
+              role="img"
+              aria-label="Logical design of one GB300 compute tray: 4 Blackwell Ultra GPUs, 2 Grace CPUs, 4 ConnectX-8 SuperNICs on 2 mezzanine boards, a BlueField-3 DPU, NVMe and M.2 drives, with PCIe, C2C, CLinks and NVLink connections."
+            ></svg>
+          </div>
+          <div class="figwrap" id="fw4" hidden>
+            <svg
+              id="fab"
+              viewBox="0 0 1400 630"
+              role="img"
+              aria-label="Rail-optimized compute fabric for one scalable unit: 4 rail groups, each with 8 leaves and 6 spines, cabled to 8 racks."
+            ></svg>
+          </div>
+          <p class="hint" id="hint">
+            Tip: on a phone, scroll the drawing sideways. Every labelled part and every line is clickable.
+          </p>
+          <div class="legend" id="legend"></div>
+        </div>
+      </section>
+
+      <section class="band panel" id="panel" aria-live="polite">
+        <div class="wrap" id="pw"></div>
+      </section>
+
+      <section class="band gloss">
+        <div class="wrap">
+          <h2>Words worth knowing first</h2>
+          <dl>
+            <div>
+              <dt>Leaf and spine</dt>
+              <dd>
+                Two layers of switches. Devices plug into leaves; every leaf plugs into every spine. Any
+                device reaches any other in leaf → spine → leaf, the same distance every time.
+              </dd>
+            </div>
+            <div>
+              <dt>North-south vs east-west</dt>
+              <dd>
+                North-south: traffic in and out of the compute nodes (storage, users, management). East-west:
+                GPU-to-GPU traffic between nodes during a job.
+              </dd>
+            </div>
+            <div>
+              <dt>ECMP</dt>
+              <dd>
+                Equal-cost multi-path. When there are several equally good paths (one per spine), the switches
+                spread flows across all of them.
+              </dd>
+            </div>
+            <div>
+              <dt>RDMA / RoCE</dt>
+              <dd>
+                Remote Direct Memory Access lets one machine write straight into another's memory without
+                bothering its CPU. RoCE is RDMA over Ethernet; InfiniBand has it built in.
+              </dd>
+            </div>
+            <div>
+              <dt>VXLAN / EVPN</dt>
+              <dd>
+                A way to run several isolated virtual networks (storage, in-band, OOB) over one physical
+                Ethernet fabric. EVPN is the control system that tells switches where everything is; EVPN
+                multihoming lets one server use two leaves at once.
+              </dd>
+            </div>
+            <div>
+              <dt>DPU (BlueField-3)</dt>
+              <dd>
+                A network card with its own processor cores. It moves data and can run networking, storage and
+                security functions so the main CPUs and GPUs don't have to.
+              </dd>
+            </div>
+            <div>
+              <dt>SuperNIC (ConnectX-8)</dt>
+              <dd>An 800 Gb/s network card built for GPU-to-GPU traffic between racks.</dd>
+            </div>
+            <div>
+              <dt>BMC</dt>
+              <dd>
+                Baseboard Management Controller: a tiny always-on computer on each server board, used to power
+                it on/off, read sensors and see its console remotely. Dell calls theirs iDRAC; HPE calls
+                theirs iLO.
+              </dd>
+            </div>
+            <div>
+              <dt>Out-of-band (OOB)</dt>
+              <dd>
+                A separate, slow, simple management network that still works when the main networks or the
+                servers themselves are broken.
+              </dd>
+            </div>
+            <div>
+              <dt>Oversubscription</dt>
+              <dd>
+                Having less uplink bandwidth than downlink bandwidth on a switch, because not every port is
+                busy at once. 1:1 means no bottleneck ("non-blocking").
+              </dd>
+            </div>
+            <div>
+              <dt>Checkpoint</dt>
+              <dd>
+                A saved snapshot of a model mid-training, so a crashed job can restart from there instead of
+                from zero.
+              </dd>
+            </div>
+            <div>
+              <dt>DR1</dt>
+              <dd>
+                A 100 Gb/s optical standard that uses one wavelength over single-mode fibre, reaching up to
+                500 m.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <footer class="band">
+        <div class="wrap">
+          <p>{disclaimer}</p>
+          <p>
+            Based on NVIDIA's published DGX SuperPOD and GB300 NVL72 reference architectures. The drawing is
+            simplified (2 of the spines and 1 of up to 16 scalable units are shown, as in the original); exact
+            switch, cable and port counts vary by deployment and fabric choice. Sources:{' '}
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/network-fabrics.html"
+            >
+              DGX SuperPOD network fabrics (GB200)
+            </a>{' '}
+            ·{' '}
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html"
+            >
+              GB300 NVL72 components
+            </a>{' '}
+            ·{' '}
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/networking-hardware.html"
+            >
+              GB300 networking hardware
+            </a>{' '}
+            ·{' '}
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://docs.nvidia.com/dgx-superpod/reference-architecture/scalable-infrastructure-b300-xdr/latest/dgx-superpod-components.html"
+            >
+              SuperPOD key components
+            </a>
+            .
+          </p>
+          <p class="sig">
+            © {profile.footer.year} <a href="/">{profile.name}</a> · <a href="/#writing">More writing</a>
+          </p>
+        </div>
+      </footer>
+    </main>
+    <script>
+      import '../../scripts/writing/gb300-superpod-explorer.js';
+      import { initThemeToggles } from '../../scripts/theme';
+      initThemeToggles();
+    </script>
+  </body>
+</html>
