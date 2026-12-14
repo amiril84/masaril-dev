@@ -65,7 +65,7 @@ changes are needed.
 title: My New App
 slug: my-new-app # must match the file name; becomes /portfolio/my-new-app/
 oneLiner: One sentence, 140 characters at most.
-category: learning # ai-infra | agents | learning | faith | media | professional
+category: learning # ai-infra | agents | learning | faith | media | research | professional
 visibility: public # public | private
 status: live # live | in-progress | archived
 liveUrl: https://myapp.masaril.dev
@@ -109,6 +109,21 @@ the tools used as `stack`. There is no separate page: the thumbnail (with its pl
 pop-up player on the same page (`VideoModal.astro`); nothing loads from YouTube before that
 click, and without JavaScript the links open the video on YouTube. To add one, copy an existing
 file and change the title, slug, oneLiner, `video`, `thumbnail`, `stack` and `order`.
+
+**Research reports** (`category: research`, e.g. `primer-on-the-ai-value-chain.md`): `caseStudy:
+false`, a `thumbnail` and a `download` block that points at a PDF in `public/reports/`:
+
+```yaml
+download:
+  href: /reports/my-report.pdf # lowercase, hyphens, .pdf
+  kind: slides # slides | pages
+  pages: 20
+```
+
+The card shows "Download sample" with "PDF · 20 slides · 698 KB" (the size is read from the file
+at build time). Before publishing a deck, export a clean public copy as PDF: no "Confidential" or
+"internal use only" labels, no watermarked stock images, author set to Amiril Muslimin. PDFs under
+`/reports/` are the only documents the site may link to (the CV stays email-only, FR-9).
 
 ### Logos (companies and certifications)
 
@@ -211,7 +226,8 @@ npx wrangler deploy        # needs `wrangler login` or a CLOUDFLARE_API_TOKEN in
   YouTube (`youtube-nocookie.com`) loads only after the visitor clicks play.
 - The email address is never in the HTML as one string: JS assembles it, and without JS the page
   shows `hi.amiril [at] gmail [dot] com`.
-- No phone number, no CV file, and no link to the `english-quiz` repository. Tests check all three.
+- No phone number, no CV file, and no link to the `english-quiz` repository. Tests check all three
+  (the only documents allowed are the sample reports under `/reports/`).
 
 ## Tests
 
