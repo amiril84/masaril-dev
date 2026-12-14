@@ -1,0 +1,24 @@
+---
+/**
+ * Interactive post: Deploying NVIDIA GB300 NVL72 at Scale (Technology › AI Infrastructure).
+ * Ported from the author's single-file HTML with the same steps as every interactive post:
+ * CSS and JS are external files, static style="" became classes, style="" built by the script
+ * is applied by ../scripts/data-style.js (CSP), and the hardware vendor is named "HW Vendor".
+ * The article markup lives in ../fragments/ and is inserted as-is. It uses system fonts.
+ */
+import '../styles/deploying-gb300-nvl72-at-scale.css';
+import markup from '../fragments/deploying-gb300-nvl72-at-scale.html?raw';
+import InteractivePostLayout from '../layouts/InteractivePostLayout.astro';
+
+const disclaimer =
+  'Independent learning project. The program, its numbers, team split and finance figures are an illustrative scenario, not a real deployment, customer, contract or vendor pricing. Built from publicly available NVIDIA documentation; not affiliated with or endorsed by NVIDIA or any vendor named here.';
+---
+
+<InteractivePostLayout slug="deploying-gb300-nvl72-at-scale" disclaimer={disclaimer}>
+  <Fragment set:html={markup} />
+  <p slot="footer">{disclaimer}</p>
+</InteractivePostLayout>
+
+<script>
+  import '../scripts/deploying-gb300-nvl72-at-scale.js';
+</script>

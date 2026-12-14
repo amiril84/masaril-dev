@@ -1,0 +1,291 @@
+<header class="top">
+  <div class="topbar">
+    <div class="brand">GB300 NVL72 Deployment Guide <span>· for the Program Manager</span></div>
+    <div class="spacer"></div>
+    <button class="tbtn" id="btnBeginner" aria-pressed="false" title="Expand the plain-language explanations">🎓 Beginner mode</button>
+    <button class="tbtn" id="btnSettings" aria-expanded="false" aria-controls="settings">⚙ Inputs &amp; assumptions</button>
+  </div>
+  <nav class="sections" aria-label="Sections">
+    <a href="#glance"><span class="n">1</span>Program at a Glance</a>
+    <a href="#rack"><span class="n">2</span>Meet the Rack</a>
+    <a href="#who"><span class="n">3</span>Who Does What</a>
+    <a href="#team"><span class="n">4</span>Team &amp; Scope Split</a>
+    <a href="#journey"><span class="n">5</span>The Rack Journey</a>
+    <a href="#sim"><span class="n">6</span>Rollout Simulator</a>
+    <a href="#risks"><span class="n">7</span>Risks &amp; Issues</a>
+    <a href="#dash"><span class="n">8</span>Dashboards</a>
+    <a href="#playbook"><span class="n">9</span>The Effective Approach</a>
+    <a href="#glossary"><span class="n">10</span>Glossary</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ================= 1. GLANCE ================= -->
+<section class="sec" id="glance">
+  <div class="hero">
+    <div>
+      <div class="sec-head"><span class="sec-num">01</span><span class="muted">Program at a Glance</span></div>
+      <h1>Deploying <span id="hRacks">500</span> <span class="t" data-k="gb300">GB300 NVL72</span> racks, one wave at a time</h1>
+      <p class="approach"><b>The approach in one sentence:</b> run the program as a <span class="t" data-k="wave">rolling wave</span> — one wave of racks per week moving through the same quality gates — and <b>never ship a rack to a row that is not certified site-ready</b>, while five workstream Project Managers each own one slice of the work across <i>every</i> wave and the Program Manager owns the whole chain through to customer acceptance.</p>
+      <div class="beginner">Think of it like a car assembly line, but the "cars" are 1.4-tonne AI supercomputer cabinets and the "factory floor" is a data hall owned by someone else. Every week a new batch of 50 racks enters the line. At any moment several batches are at different stations: one is being delivered, one is being plugged in, one is being cabled, one is being tested by NVIDIA. Your job as Program Manager is to keep the whole line flowing, not to turn every screw.</div>
+      <h3 class="ps-1">The four parties</h3>
+      <div class="grid g2" id="partyCards"></div>
+    </div>
+    <div>
+      <div class="grid g2" id="heroStats" aria-live="polite"></div>
+      <details class="calc card ps-2">
+        <summary>Show how these numbers are calculated</summary>
+        <table id="calcTable"></table>
+        <p class="footnote">All per-rack figures are approximate – verify against current NVIDIA/HW Vendor specifications. Change the inputs in <b>⚙ Inputs &amp; assumptions</b>; everything recalculates live.</p>
+      </details>
+    </div>
+  </div>
+  <div class="pmnote"><h4>Why this matters to the Program Manager</h4>
+    <p>The numbers on the right are your program's "physics". 500 racks at 50 per week means <b id="pmWaves">10</b> delivery waves, around <b id="pmDock">10</b> racks through the loading dock every working day, and roughly <b id="pmMW">68</b> MW of IT load that the colo must have energized and cooled <i>before</i> the racks arrive. Every schedule, budget and risk conversation you have will trace back to these few figures, so know them cold — and know which ones are approximate.</p>
+  </div>
+</section>
+
+<!-- ================= 2. RACK ================= -->
+<section class="sec" id="rack">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Meet the Rack</h2><span class="badge verify">⚠ approximate – verify against current NVIDIA/HW Vendor specs</span></div>
+  <p class="lead">A <span class="t" data-k="gb300">GB300 NVL72</span> is not a "server in a cabinet" — the whole 48U rack <i>is</i> one computer: 72 <span class="t" data-k="gpu">GPUs</span> and 36 <span class="t" data-k="grace">Grace CPUs</span> joined by <span class="t" data-k="nvlink">NVLink</span> into a single <span class="t" data-k="nvdomain">NVLink domain</span>. Click any component to see what it does and what typically goes wrong during deployment.</p>
+  <div class="beginner">A normal enterprise server rack uses 10–20 kW and is cooled by air conditioning. This rack uses roughly 135 kW — about the same as 60–90 homes — and is mostly cooled by water flowing through metal plates sitting directly on the chips. That is why the building has to be prepared so carefully before it arrives.</div>
+  <div class="rack-wrap">
+    <div class="card ps-3"><svg id="rackSvg" width="420" height="640" viewBox="0 0 420 640" role="group" aria-label="Interactive rack anatomy"></svg>
+      <p class="footnote ps-4">Illustrative layout (front view + rear features). Exact U positions vary by vendor build – verify against the delivered rack's documentation.</p></div>
+    <div class="stack">
+      <div class="card infopanel" id="rackInfo" aria-live="polite"></div>
+      <div class="card">
+        <h3>Key figures per rack <span class="badge verify">verify</span></h3>
+        <table class="tbl" id="rackSpecs"></table>
+      </div>
+    </div>
+  </div>
+  <h3 class="ps-5">What the rack needs from the building</h3>
+  <p class="muted">Five "inputs" must be ready at each rack position before the rack can be connected. Hover or focus a flow for detail. Values update with the kW/rack input.</p>
+  <div class="card"><svg id="inputsSvg" class="flowsvg" viewBox="0 0 1110 380" width="100%" role="img" aria-label="Building inputs to the rack: power, liquid, air, network, space and weight"></svg></div>
+  <div class="pmnote"><h4>Why this matters to the Program Manager</h4>
+    <ul>
+      <li>Each of these five inputs belongs to a different party (colo, customer, MEP contractor, HW Vendor). If any one is missing at a rack position, the rack cannot be commissioned — so <b>site readiness is a HW Vendor problem even though the building is not HW Vendor's</b>.</li>
+      <li>Liquid cooling is the newest and least forgiving input. A dirty or un-flushed loop can damage <span class="t" data-k="coldplate">cold plates</span> worth far more than the delay — insist on signed-off <span class="t" data-k="chemistry">coolant chemistry</span>.</li>
+      <li>The rack's weight and size drive the move-in path, floor-loading checks and the number of people needed per rack — all of which affect your crew plan and daily throughput.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 3. WHO ================= -->
+<section class="sec" id="who">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Who Does What</h2></div>
+  <p class="lead">Four companies touch every rack. Most delays happen in the gaps <i>between</i> them, which is why a clear <span class="t" data-k="raci">RACI</span> and two formal <span class="t" data-k="handover">handovers</span> matter so much.</p>
+  <div class="card"><svg id="stakeSvg" class="flowsvg" viewBox="0 0 1000 400" width="100%" role="img" aria-label="Stakeholder map"></svg></div>
+  <h3 class="ps-6">RACI matrix – key activities</h3>
+  <div class="row ps-7">
+    <span class="muted ps-8">Highlight a party:</span>
+    <div class="seg" id="raciFilter" role="group" aria-label="Filter RACI by party"></div>
+    <span class="legend ps-9"><span><b>R</b> Responsible (does it)</span><span><b>A</b> Accountable (one per row, signs off)</span><span><b>C</b> Consulted</span><span><b>I</b> Informed</span></span>
+  </div>
+  <div class="beginner">A RACI answers "who does this, and who owns the result?" for every activity. "R" is the doer; "A" is the single person whose neck is on the line. There must be exactly one "A" per row — two A's means nobody is really accountable.</div>
+  <div class="tblwrap"><table class="tbl raci" id="raciTable"></table></div>
+  <p class="footnote">Illustrative RACI – the actual split is set by the customer, colo and HW Vendor/NVIDIA contracts and statements of work. Confirm it in writing before Wave 1.</p>
+  <div class="pmnote"><h4>Why this matters to the Program Manager</h4>
+    <p>You will be asked "whose problem is this?" several times a day. A RACI signed by all four parties before Wave 1 turns those arguments into a lookup. Pay special attention to the rows where HW Vendor is <b>R</b> but someone else is <b>A</b> (for example, facility readiness): you do the checking, they own the fix — and you need an agreed escalation path when the fix is late.</p>
+  </div>
+</section>
+
+<!-- ================= 4. TEAM ================= -->
+<section class="sec" id="team">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Team &amp; Scope Split</h2></div>
+  <p class="lead">One Program Manager and five Project Managers. The five are split by <b>sub-scope (workstream)</b>, not by phase. Their scope ends at <span class="t" data-k="handover">Handover 1</span> to NVIDIA PS; the Program Manager stays accountable end-to-end through software validation and customer acceptance. Click a card for scope, deliverables, interfaces, KPIs, top risks and a mini-RACI.</p>
+  <div class="grid g6" id="wsCards"></div>
+  <div class="card ws-detail ps-1" id="wsDetail" aria-live="polite"></div>
+  <h3 class="ps-10">Why split by workstream instead of by phase?</h3>
+  <div class="row ps-11">
+    <div class="seg" id="splitToggle" role="group" aria-label="Compare team split models">
+      <button aria-pressed="true" data-v="ws">Split by workstream (recommended)</button>
+      <button aria-pressed="false" data-v="phase">Split by phase</button>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="card"><svg id="splitSvg" viewBox="0 0 560 330" width="100%" role="img" aria-label="Ownership pattern across waves and weeks"></svg></div>
+    <div class="card" id="splitText"></div>
+  </div>
+  <div class="pmnote"><h4>Why this matters to the Program Manager</h4>
+    <p>In a rolling-wave program, at steady state <b>every phase is running at the same time on different waves</b>. A workstream split gives each external interface exactly one HW Vendor owner and lets lessons from Wave 1 compound into Wave 10. Your integrating job is the seams between workstreams — that is where you spend your attention. Suggest a PMO analyst early: with five PMs, four parties and daily data, reporting alone is a part-time job.</p>
+  </div>
+</section>
+
+<!-- ================= 5. JOURNEY ================= -->
+<section class="sec" id="journey">
+  <div class="sec-head"><span class="sec-num">05</span><h2>The Rack Journey</h2></div>
+  <p class="lead">Every rack passes through the same 13 states. Black <span class="gate">GATE</span> tags are quality gates — a rack (or row, or <span class="t" data-k="su">Scalable Unit</span>) cannot move on until the exit criteria are met. Click a step for owner, entry/exit criteria and typical duration.</p>
+  <div class="journey" id="journeyRow" role="group" aria-label="Rack journey states"></div>
+  <div class="card" id="journeyDetail" aria-live="polite"></div>
+  <div class="card ps-1">
+    <h3>Why the handover unit is a full Scalable Unit, not a single rack</h3>
+    <div class="row ps-12">
+      <div class="ps-13">
+        <p>NVIDIA PS validates the <span class="t" data-k="fabric">compute fabric</span> and runs cluster-level <span class="t" data-k="perftest">performance tests</span>. Those tests only mean something when every rack, switch and cable in an <span class="t" data-k="su">SU</span> is present: a half-built SU can't be tested end-to-end, so handing over single racks just creates re-testing and arguments.</p>
+        <p>This page uses <b><span id="suRacksLbl">8</span> racks per SU</b> as an illustrative default (editable). With <span id="suRateLbl">50</span> racks/week that is about <b><span id="suPerWk">6.3</span> SUs handed over per week</b>, and <b><span id="suTotal">63</span> SUs</b> in total.</p>
+      </div>
+      <svg id="suSvg" width="360" height="130" viewBox="0 0 360 130" role="img" aria-label="Scalable unit illustration"></svg>
+    </div>
+  </div>
+  <div class="pmnote"><h4>Why this matters to the Program Manager</h4>
+    <p>The gates are your control points. Agree entry/exit criteria with the customer and NVIDIA PS <b>before Wave 1</b> and measure every wave against them. Handover 1 (to NVIDIA PS) closes your Project Managers' scope; Handover 2 (customer acceptance) closes yours — and usually triggers billing and revenue milestones, so it must be unambiguous.</p>
+  </div>
+</section>
+
+<!-- ================= 6. SIM ================= -->
+<section class="sec" id="sim">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Rollout Simulator</h2><span class="badge sim">simulated</span></div>
+  <p class="lead">Drag the week slider or press Play. Each bar is one wave's stage. Wave N's rows are certified site-ready by N−2, racks ship N−1, install in week N, cabling N→N+1, physical acceptance N+1, NVIDIA PS N+1→N+3, customer acceptance around N+3/N+4. Then inject a problem and watch the ripple.</p>
+  <div class="simbar" id="simbar">
+    <button class="tbtn" id="btnPlay" aria-pressed="false">▶ Play</button>
+    <span class="weeklbl" id="weekLbl">End of Week 0</span>
+    <input type="range" id="weekSlider" min="-4" max="16" step="1" value="0" aria-label="Simulation week">
+    <span class="muted ps-8" id="weekDate"></span>
+  </div>
+  <div class="card ps-2">
+    <div class="grid g4 ps-14">
+      <label class="f">What-if: inject a problem
+        <select id="whatIf">
+          <option value="none">None – baseline plan</option>
+          <option value="cooling">Cooling loop not commissioned (Wave 3 rows)</option>
+          <option value="optics">Optics / cable shortage (from Week 4)</option>
+          <option value="nvps">NVIDIA PS capacity constrained</option>
+        </select></label>
+      <label class="f" id="delayWrap">Delay size (weeks)
+        <select id="delayWk"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+      <label class="f" id="shipWrap">Shipping policy
+        <select id="shipPolicy"><option value="ready">Ship-to-readiness (recommended)</option><option value="plan">Ship-to-plan</option></select></label>
+      <label class="f" id="reseqWrap">Recovery
+        <select id="reseq"><option value="no">Hold the slot (no resequencing)</option><option value="yes">Pull next ready waves forward</option></select></label>
+    </div>
+    <div class="row ps-15">
+      <label class="row ps-16"><input type="checkbox" id="pilot"> <b>Pilot scenario:</b> run one <span class="t" data-k="foak">first-of-a-kind</span> SU before full rate</label>
+    </div>
+    <div id="ripple" class="pmnote ps-17" aria-live="polite"></div>
+  </div>
+  <div class="grid g6 ps-2" id="simKpis"></div>
+  <div class="card ps-2">
+    <div class="row ps-18"><h3 class="ps-19">Rolling-wave pipeline (Gantt)</h3><span class="simwatermark">simulated data</span></div>
+    <div class="legend" id="ganttLegend"></div>
+    <div class="ps-20"><svg id="gantt" class="chart" role="img" aria-label="Rolling wave Gantt chart"></svg></div>
+  </div>
+  <div class="card ps-2">
+    <div class="row ps-18"><h3 class="ps-19">Burn-up: cumulative racks reaching each state</h3><span class="simwatermark">simulated data</span></div>
+    <div class="legend" id="burnLegend"></div>
+    <svg id="burnup" class="chart" role="img" aria-label="Burn-up chart"></svg>
+  </div>
+  <div class="pmnote"><h4>Why this matters to the Program Manager</h4>
+    <ul>
+      <li>At steady state, <b>5–6 waves are in flight at once</b> (shipped but not yet customer-accepted). That is why one integrated master schedule and a daily cross-workstream huddle are non-negotiable.</li>
+      <li>The <b>readiness buffer</b> (weeks of site-ready rows ahead of installation) is your best leading indicator. When it drops below 2 weeks, act — don't wait for the installation crew to stand idle.</li>
+      <li>Try the what-ifs: a facility delay with <i>ship-to-plan</i> fills the dock with racks that cannot be installed; NVIDIA PS capacity problems don't hurt installation numbers at all but quietly push out customer acceptance — and revenue.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 7. RISKS ================= -->
+<section class="sec" id="risks">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Risks &amp; Issues</h2></div>
+  <div class="grid g2">
+    <div class="card"><h3>Risk vs Issue – what's the difference?</h3>
+      <p><b>A risk</b> is something that <i>might</i> happen (e.g. "the optics shipment might be late"). You manage it with <b>PREVENT</b> actions — mitigation done <i>before</i> it happens — and you watch its early-warning signals.</p>
+      <p><b>An issue</b> is a risk that <i>has</i> happened (e.g. "the optics shipment is late"). You manage it with <b>RESPOND</b> actions — the contingency plan — and you escalate when it hits the trigger.</p>
+      <p class="muted ps-21">Score = Likelihood (1–5) × Impact (1–5). 15+ is red, 8–14 amber, under 8 green. Scores and statuses below are illustrative starting points for your own register.</p>
+    </div>
+    <div class="card"><h3>Heat map <small class="muted">(click a cell to filter)</small></h3><div class="hm" id="heatmap" role="grid" aria-label="5 by 5 risk heat map"></div></div>
+  </div>
+  <div class="row ps-22">
+    <label class="f">Category<select id="fCat"></select></label>
+    <label class="f">Owner<select id="fOwner"></select></label>
+    <label class="f">Status<select id="fStatus"></select></label>
+    <button class="tbtn ps-23" id="fReset">Reset filters</button>
+    <span class="muted ps-24" id="riskCount"></span>
+  </div>
+  <div class="split">
+    <div class="tblwrap"><table class="tbl" id="riskTable"></table></div>
+    <div class="card risk-detail" id="riskDetail" aria-live="polite"></div>
+  </div>
+  <div class="pmnote"><h4>Why this matters to the Program Manager</h4>
+    <p>In rack deployments most risks are <b>predictable and recurring</b> — they hit Wave 1 and then every wave after, unless the fix is systemic. Review the register weekly with the workstream owners, convert every recurring issue into a PREVENT action for the next wave, and pre-agree escalation triggers with SteerCo so you don't have to negotiate authority mid-crisis.</p>
+  </div>
+</section>
+
+<!-- ================= 8. DASHBOARDS ================= -->
+<section class="sec" id="dash">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Dashboards</h2><span class="badge sim">all data simulated</span></div>
+  <p class="lead">Three views of the same program, all driven by the simulator week and scenario above. Use them as templates for what to report and to whom.</p>
+  <div class="simbar ps-25">
+    <span class="weeklbl" id="dWeekLbl">End of Week 0</span>
+    <input type="range" id="dWeekSlider" min="-4" max="16" step="1" value="0" aria-label="Dashboard week (synced with simulator)">
+    <span class="muted ps-8" id="dScenarioLbl"></span>
+  </div>
+  <div class="tabs ps-2" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="dExec" id="tabExec">a) Executive SteerCo</button>
+    <button role="tab" aria-selected="false" data-tab="dWork" id="tabWork">b) Working Level</button>
+    <button role="tab" aria-selected="false" data-tab="dFin" id="tabFin">c) HW Vendor Internal – Finance &amp; Cost</button>
+  </div>
+  <div id="dExec" role="tabpanel"></div>
+  <div id="dWork" role="tabpanel" class="hidden"></div>
+  <div id="dFin" role="tabpanel" class="hidden"></div>
+  <div class="pmnote"><h4>Why this matters to the Program Manager</h4>
+    <p>Different audiences need different altitudes. SteerCo wants RAG, forecast and the decisions they must make. The working level needs today's blockers and next week's look-ahead. HW Vendor Finance needs cost, billing and margin — and that view <b>never leaves HW Vendor</b>. Build all three from one data source (the rack tracker) so the numbers always reconcile.</p>
+  </div>
+</section>
+
+<!-- ================= 9. PLAYBOOK ================= -->
+<section class="sec" id="playbook">
+  <div class="sec-head"><span class="sec-num">09</span><h2>The Effective Approach – Playbook</h2></div>
+  <p class="lead">Ten principles that separate smooth rack-scale programs from painful ones.</p>
+  <div class="grid g2" id="principles"></div>
+  <h3 class="ps-10">Governance cadence</h3>
+  <div class="row ps-7"><div class="seg" id="calToggle"><button aria-pressed="true" data-v="A">Week A (SteerCo week)</button><button aria-pressed="false" data-v="B">Week B</button></div><span class="muted ps-8">Illustrative times – adapt to site time zone and shift pattern.</span></div>
+  <div class="card"><div class="cal" id="cal"></div></div>
+  <h3 class="ps-10">First 30 days as Program Manager</h3>
+  <div class="card"><div class="row ps-18"><b id="f30lbl">0 of 0 done</b><span class="muted ps-26">Ticks are kept in this browser only.</span></div><div class="prog ps-27"><div id="f30bar"></div></div><div class="grid g4" id="first30"></div></div>
+  <div class="pmnote"><h4>Why this matters to the Program Manager</h4>
+    <p>The playbook is what you bring to the kickoff. Most of these principles must be <b>agreed with the other parties before Wave 1</b> — readiness gates, joint acceptance criteria and the cable map in particular. Once racks are rolling it is much harder to change the rules.</p>
+  </div>
+</section>
+
+<!-- ================= 10. GLOSSARY ================= -->
+<section class="sec" id="glossary">
+  <div class="sec-head"><span class="sec-num">10</span><h2>Glossary</h2></div>
+  <div class="row ps-28"><input class="ps-29" type="search" id="glSearch" placeholder="Search terms… e.g. CDU, busbar, RMA" aria-label="Search glossary"><span class="muted" id="glCount"></span></div>
+  <dl class="gl-list" id="glList"></dl>
+</section>
+
+<p class="footnote ps-10">Accuracy notes: technical figures are approximate and must be verified against current NVIDIA and HW Vendor documentation. Workstream names, milestone structures, RACI splits, budgets and all dashboard data are illustrative/simulated and are not HW Vendor or NVIDIA process names, prices or contract terms.</p>
+</main>
+
+<!-- ================= SETTINGS ================= -->
+<div id="scrim"></div>
+<aside id="settings" aria-label="Inputs and assumptions" aria-hidden="true">
+  <div class="row ps-18"><h3 class="ps-19">⚙ Inputs &amp; assumptions</h3><button class="tbtn" id="btnCloseSettings">✕ Close</button></div>
+  <p class="muted ps-8">Every dependent number, chart and dashboard recalculates live.</p>
+  <h4>Program scope</h4>
+  <div class="grid g2">
+    <label class="f">Total racks<input type="number" id="inTotal" min="8" max="5000" step="1" value="500"></label>
+    <label class="f">Racks per week<input type="number" id="inRate" min="4" max="200" step="1" value="50"></label>
+    <label class="f">Working days / week<input type="number" id="inDays" min="4" max="7" step="1" value="5"></label>
+    <label class="f">Racks per SU (illustrative)<input type="number" id="inSU" min="1" max="32" step="1" value="8"></label>
+    <label class="f">Week 1 start (Monday)<input type="date" id="inStart" value="2027-03-01"></label>
+  </div>
+  <h4 class="ps-1">Rack figures <span class="badge verify">verify</span></h4>
+  <div class="grid g2">
+    <label class="f">kW per rack (planning)<input type="number" id="inKW" min="100" max="200" step="1" value="135"></label>
+    <label class="f">Liquid share of heat (%)<input type="number" id="inLiq" min="70" max="95" step="1" value="87"></label>
+    <label class="f">Fabric links per rack<input type="number" id="inLinks" min="18" max="144" step="1" value="72"></label>
+  </div>
+  <h4 class="ps-1">Finance <span class="badge illus">illustrative</span></h4>
+  <div class="grid g2">
+    <label class="f">HW Vendor services budget, BAC ($M)<input type="number" id="inBAC" min="1" max="500" step="0.5" value="12"></label>
+    <label class="f">Target margin (%)<input type="number" id="inMargin" min="0" max="50" step="1" value="15"></label>
+  </div>
+  <p class="footnote">The budget and margin are placeholders for the simulation only – not HW Vendor pricing. Replace with your program's real figures in your own tools.</p>
+  <button class="tbtn ps-15" id="btnResetInputs">↺ Reset to defaults</button>
+</aside>
+<div id="tip" role="tooltip"></div>
