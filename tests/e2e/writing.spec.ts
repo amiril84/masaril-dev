@@ -9,7 +9,7 @@ test.describe('Writing (§6.9, decision 11)', () => {
     const first = items.first();
     await expect(first.getByRole('link')).toHaveAttribute(
       'href',
-      'https://blog.masaril.dev/deploying-gb300-nvl72-at-scale/',
+      'https://blog.masaril.dev/earned-value-for-software/',
     );
     await expect(first.locator('p')).not.toBeEmpty();
     // Title and summary only: no images, no "coming soon" card.

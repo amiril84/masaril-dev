@@ -2,6 +2,7 @@ import type { Page } from '@playwright/test';
 
 /** Newest first, as the index lists them. */
 export const POSTS = [
+  'earned-value-for-software',
   'deploying-gb300-nvl72-at-scale',
   'ai-pod-power-cooling-explorer',
   'gb300-superpod-explorer',
@@ -9,6 +10,7 @@ export const POSTS = [
 export const PAGES = [
   '/',
   '/category/technology/',
+  '/category/project-management/',
   '/category/islam/',
   '/category/daily-life/',
   ...POSTS.map((s) => `/${s}/`),

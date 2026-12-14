@@ -47,15 +47,17 @@ test.describe('blog pages', () => {
     expect(await items.getByRole('link').evaluateAll((a) => a.map((x) => x.getAttribute('href')))).toEqual(
       POSTS.map((s) => `/${s}/`),
     );
-    const first = items.first();
-    await expect(first).toContainText('Technology');
-    await expect(first).toContainText('AI Infrastructure');
+    await expect(items.first()).toContainText('Project Management');
+    await expect(items.nth(1)).toContainText('Technology');
+    await expect(items.nth(1)).toContainText('AI Infrastructure');
     await expect(page.locator('main img')).toHaveCount(0);
   });
 
   test('category pages filter posts', async ({ page }) => {
     await page.goto('/category/technology/');
-    await expect(page.locator('[data-post-list] li')).toHaveCount(POSTS.length);
+    await expect(page.locator('[data-post-list] li')).toHaveCount(3);
+    await page.goto('/category/project-management/');
+    await expect(page.locator('[data-post-list] li')).toHaveCount(1);
     await page.goto('/category/islam/');
     await expect(page.locator('[data-post-list] li')).toHaveCount(0);
     await expect(page.getByText('No posts here yet.')).toBeVisible();
@@ -70,7 +72,7 @@ test.describe('blog pages', () => {
     const item = feed.items[0];
     expect(item.url).toBe(`https://blog.masaril.dev/${POSTS[0]}/`);
     expect(item.summary.length).toBeLessThanOrEqual(160);
-    expect(item.tags).toContain('Technology');
+    expect(item.tags).toContain('Project Management');
     expect(item.language).toBe('en');
     expect(Date.parse(item.date_published)).not.toBeNaN();
   });
@@ -152,6 +154,28 @@ test.describe('interactive post: AI pod power and cooling explorer', () => {
     await page.locator('#bNext').click();
     await expect(page.locator('#pHead')).toHaveText('Utility A drops');
     expect(await page.evaluate(() => document.fonts.check('16px Barlow'))).toBe(true);
+    expect(await page.locator('[data-style]').count()).toBe(0);
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe('interactive post: Earned Value Management for software', () => {
+  test('the calculator, quiz and cheat sheet work, with self-hosted Geist', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/earned-value-for-software/');
+    await expect(page.locator('.ip-meta')).toContainText('Project Management');
+    await expect(page.locator('.ip-disclaimer')).toHaveCount(0);
+    await expect(page.locator('#cout')).toContainText('0.83');
+    await page.locator('#cac').fill('150000');
+    await page.locator('#cac').dispatchEvent('input');
+    await expect(page.locator('#cout')).toContainText('1.00');
+    const q = page.locator('#quiz fieldset').first();
+    await q.locator('button').first().click();
+    await expect(q.locator('button').first()).toHaveClass(/right|wrong/);
+    await page.locator('#csview').click();
+    await expect(page.locator('body')).toHaveClass(/\bcs\b/);
+    expect(await page.locator('.stack td[data-l]').count()).toBeGreaterThan(0);
+    expect(await page.evaluate(() => document.fonts.check('16px Geist'))).toBe(true);
     expect(await page.locator('[data-style]').count()).toBe(0);
     expect(errors).toEqual([]);
   });
