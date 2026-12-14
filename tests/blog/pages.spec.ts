@@ -42,8 +42,10 @@ test.describe('blog pages', () => {
     await page.goto('/');
     const items = page.locator('[data-post-list] li');
     await expect(items).toHaveCount(POSTS.length);
+    expect(await items.getByRole('link').evaluateAll((a) => a.map((x) => x.getAttribute('href')))).toEqual(
+      POSTS.map((s) => `/${s}/`),
+    );
     const first = items.first();
-    await expect(first.getByRole('link')).toHaveAttribute('href', '/gb300-superpod-explorer/');
     await expect(first).toContainText('Technology');
     await expect(first).toContainText('AI Infrastructure');
     await expect(page.locator('main img')).toHaveCount(0);
@@ -51,7 +53,7 @@ test.describe('blog pages', () => {
 
   test('category pages filter posts', async ({ page }) => {
     await page.goto('/category/technology/');
-    await expect(page.locator('[data-post-list] li')).toHaveCount(1);
+    await expect(page.locator('[data-post-list] li')).toHaveCount(POSTS.length);
     await page.goto('/category/islam/');
     await expect(page.locator('[data-post-list] li')).toHaveCount(0);
     await expect(page.getByText('No posts here yet.')).toBeVisible();
@@ -64,7 +66,7 @@ test.describe('blog pages', () => {
     expect(feed.version).toBe('https://jsonfeed.org/version/1.1');
     expect(feed.items.length).toBe(POSTS.length);
     const item = feed.items[0];
-    expect(item.url).toBe('https://blog.masaril.dev/gb300-superpod-explorer/');
+    expect(item.url).toBe(`https://blog.masaril.dev/${POSTS[0]}/`);
     expect(item.summary.length).toBeLessThanOrEqual(160);
     expect(item.tags).toContain('Technology');
     expect(item.language).toBe('en');
@@ -74,7 +76,8 @@ test.describe('blog pages', () => {
   test('rss.xml lists the posts', async ({ request }) => {
     const res = await request.get('/rss.xml');
     expect(res.status()).toBe(200);
-    expect(await res.text()).toContain('<link>https://blog.masaril.dev/gb300-superpod-explorer/</link>');
+    const xml = await res.text();
+    for (const slug of POSTS) expect(xml).toContain(`<link>https://blog.masaril.dev/${slug}/</link>`);
   });
 
   test('the CSP and security headers are served', async ({ request }) => {
@@ -113,5 +116,42 @@ test.describe('interactive post: GB300 SuperPOD explorer', () => {
   test('links back to the blog index', async ({ page }) => {
     await page.goto('/gb300-superpod-explorer/');
     await expect(page.getByRole('link', { name: 'All posts' })).toHaveAttribute('href', '/');
+  });
+});
+
+test.describe('interactive post: Deploying GB300 NVL72 at scale', () => {
+  test('is interactive, with the disclaimer, and never names the hardware vendor', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/deploying-gb300-nvl72-at-scale/');
+    await expect(page.locator('.ip-disclaimer')).toContainText('illustrative scenario');
+    expect(await page.content()).not.toMatch(/dell/i);
+    await expect(page.locator('#partyCards')).toContainText('HW Vendor');
+    await page.locator('#btnSettings').click();
+    await expect(page.locator('#settings')).toHaveAttribute('aria-hidden', 'false');
+    await page.locator('#btnCloseSettings').click();
+    await page.locator('#btnBeginner').click();
+    await expect(page.locator('body')).toHaveClass(/beginner-on/);
+    await page.locator('[data-theme-toggle]').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    // style="" attributes are blocked by the CSP; the port applies them through the CSSOM instead.
+    expect(await page.locator('[data-style]').count()).toBe(0);
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe('interactive post: AI pod power and cooling explorer', () => {
+  test('is interactive, with the disclaimer and self-hosted fonts', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/ai-pod-power-cooling-explorer/');
+    await expect(page.locator('.ip-disclaimer')).toContainText('Not affiliated with or endorsed by NVIDIA');
+    await page.locator('#dia [data-id="rack:T3"]').click();
+    await expect(page.locator('#ex')).toContainText('Compute rack T3');
+    await page.locator('[data-run="grid"]').click();
+    await expect(page.locator('#player')).toBeVisible();
+    await page.locator('#bNext').click();
+    await expect(page.locator('#pHead')).toHaveText('Utility A drops');
+    expect(await page.evaluate(() => document.fonts.check('16px Barlow'))).toBe(true);
+    expect(await page.locator('[data-style]').count()).toBe(0);
+    expect(errors).toEqual([]);
   });
 });

@@ -1,6 +1,11 @@
 import type { Page } from '@playwright/test';
 
-export const POSTS = ['gb300-superpod-explorer'];
+/** Newest first, as the index lists them. */
+export const POSTS = [
+  'deploying-gb300-nvl72-at-scale',
+  'ai-pod-power-cooling-explorer',
+  'gb300-superpod-explorer',
+];
 export const PAGES = [
   '/',
   '/category/technology/',

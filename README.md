@@ -55,6 +55,7 @@ src/
 blog/                        # blog.masaril.dev (second Astro site, its own Worker)
 ├── src/content/posts/*.md   # one file per post (schema: src/lib/posts.ts)
 ├── src/pages/               # /, /category/<cat>/, /<slug>/, interactive posts, feed.json, rss.xml
+├── src/fragments/           # markup of ported HTML articles (inserted as-is)
 ├── astro.config.mjs
 └── wrangler.jsonc           # Worker "masaril-blog", custom domain blog.masaril.dev
 scripts/                     # build-headers (CSP), lighthouse, generate-icons
@@ -153,15 +154,25 @@ language: en # en | id
 The post body, in Markdown.
 ```
 
-**Uploaded HTML articles** (interactive pages, like `gb300-superpod-explorer`) get the same
+**Uploaded HTML articles** (interactive pages, like `deploying-gb300-nvl72-at-scale`) get the same
 Markdown file with `interactive: true` and no body, plus their own page
-`blog/src/pages/<slug>.astro`. The page does not use `BlogLayout`, so the article's own global
-styles do not clash with the site's. Rules for the port: CSS to `blog/src/styles/<slug>.css`, JS to
-`blog/src/scripts/<slug>.js`, fonts self-hosted (`@fontsource-variable/*`, never Google Fonts), and
-no `style=""` in markup (the CSP blocks it; the explorer's script writes `data-style` and applies
-it through the CSSOM). Keep `ThemeBootstrap` and `HeadMeta` (with `siteUrl={BLOG_URL}`), and add a
-disclaimer when the subject is a vendor's product. Add the slug to `POSTS` in
-`tests/blog/helpers.ts`. A unit test fails if an interactive post has no page.
+`blog/src/pages/<slug>.astro` built on `blog/src/layouts/InteractivePostLayout.astro`. That layout
+adds only the site bar, the post's category/date/language with a disclaimer, the footer, SEO tags and
+the theme bootstrap; its CSS is prefixed `ip-`, so the article keeps its own design. Port steps:
+
+- CSS to `blog/src/styles/<slug>.css`, JS to `blog/src/scripts/<slug>.js` (first line:
+  `import './data-style.js';`), the body markup to `blog/src/fragments/<slug>.html`, inserted with
+  `<Fragment set:html={markup} />` (fragments are not reformatted by Prettier).
+- No `style=""` anywhere (the CSP blocks it): static ones become classes in the post's CSS;
+  ones the script builds are written as `data-style` and `data-style.js` applies them via the CSSOM.
+- Fonts self-hosted (`@fontsource/*`), never Google Fonts. Remove the article's own theme button:
+  the site toggle in the bar sets `data-theme`.
+- Never the current employer's name: a hardware vendor is "HW Vendor".
+- A disclaimer when the subject is a vendor's product; check that nothing scrolls sideways at 360 px.
+- Add the slug to `POSTS` (newest first) in `tests/blog/helpers.ts`. Same-day posts sort by the time
+  in `date` (e.g. `2026-12-14T13:00:00+07:00`).
+
+A unit test fails if an interactive post has no page.
 
 Code blocks in posts are highlighted with Prism (classes), not Shiki: Shiki writes `style=""`
 attributes, which the CSP blocks and the build refuses.
