@@ -4,6 +4,7 @@ export const PRIVATE_HOSTS = ['english.masaril.dev', 'spellingbee.masaril.dev', 
 export const CASE_STUDIES = [
   'gb300-nvl72-learning-series',
   'nca-aiio-study-site',
+  'nca-aiio-quiz',
   'english-olympiad-practice',
   'spelling-bee-coach',
   'hafalanku',

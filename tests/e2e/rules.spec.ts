@@ -57,6 +57,10 @@ test.describe('content rules (FR-3, FR-8, FR-9, privacy)', () => {
     await expect(
       page.getByText('Unofficial study material. Not affiliated with NVIDIA or Coursera.'),
     ).toBeVisible();
+    await page.goto('/portfolio/nca-aiio-quiz/');
+    await expect(
+      page.getByText('Unofficial study material. Not affiliated with, sponsored by or endorsed by NVIDIA.'),
+    ).toBeVisible();
   });
 
   test('email is assembled by JS with a default subject (FR-8)', async ({ page }) => {
