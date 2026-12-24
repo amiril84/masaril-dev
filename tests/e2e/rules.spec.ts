@@ -63,6 +63,21 @@ test.describe('content rules (FR-3, FR-8, FR-9, privacy)', () => {
     ).toBeVisible();
   });
 
+  test('AI Data Center in 3D has a disclaimer and Sources, and never names the employer', async ({
+    page,
+  }) => {
+    const disclaimer = 'Not made, checked or sponsored by NVIDIA or any other company named in the course.';
+    await page.goto('/');
+    const card = page.locator('article', { hasText: 'AI Data Center in 3D' });
+    await expect(card.getByText(disclaimer)).toBeVisible();
+    await expect(card.locator('a[href^="https://aidc.masaril.dev"]')).toBeVisible();
+    await expect(card).not.toContainText(/Dell/i);
+    await page.goto('/portfolio/ai-data-center-in-3d/');
+    await expect(page.getByText(disclaimer).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Sources' })).toBeVisible();
+    await expect(page.locator('main')).not.toContainText(/Dell/i);
+  });
+
   test('email is assembled by JS with a default subject (FR-8)', async ({ page }) => {
     await page.goto('/');
     const btn = page.getByRole('link', { name: 'Email me' });

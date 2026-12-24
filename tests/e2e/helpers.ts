@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 export const PRIVATE_HOSTS = ['english.masaril.dev', 'spellingbee.masaril.dev', 'hafalanku.masaril.dev'];
 export const CASE_STUDIES = [
   'gb300-nvl72-learning-series',
+  'ai-data-center-in-3d',
   'nca-aiio-study-site',
   'nca-aiio-quiz',
   'english-olympiad-practice',
